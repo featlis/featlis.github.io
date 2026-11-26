@@ -629,6 +629,7 @@ function buildPaletteItems() {
         { type: 'link', label: 'アプリ配布ページ', href: resolveAppUrl('featlis-apps'), hint: 'PAGE', cls: 'c-lavender', kw: 'apps windows' },
         { type: 'link', label: 'Discord Bot 配布ページ', href: resolveAppUrl('featlis-discordbot'), hint: 'PAGE', cls: 'c-pink', kw: 'bot discord' },
         { type: 'link', label: 'ClipFlyout 詳細', href: resolveAppUrl('clipflyout'), hint: 'APP', cls: 'c-blue', kw: 'clipboard' },
+        { type: 'link', label: 'Project Tsubomi（つぼみ）', href: resolveAppUrl('tsubomi'), hint: 'AI', cls: 'c-mint', kw: 'ai tsubomi つぼみ' },
         { type: 'link', label: 'トレンド検索 Bot (FindTrends)', href: resolveAppUrl('find-trends'), hint: 'BOT', cls: 'c-mint', kw: 'trends news' },
         { type: 'link', label: 'ツイート印刷 Bot (PrintTweet)', href: resolveAppUrl('print-tweet'), hint: 'BOT', cls: 'c-lavender', kw: 'tweet print' },
         { type: 'link', label: '時報 Bot (TimeSignal)', href: resolveAppUrl('time-signal'), hint: 'BOT', cls: 'c-yellow', kw: 'time signal' },
@@ -638,7 +639,6 @@ function buildPaletteItems() {
         { type: 'action', label: 'Discord ID をコピー (featlis)', action: 'copy-discord', hint: 'CMD', cls: 'c-lavender', kw: 'discord id copy コピー' },
         { type: 'action', label: '入場演出をもう一度見る', action: 'replay-intro', hint: 'CMD', cls: 'c-pink', kw: 'intro loading 演出' },
         { type: 'action', label: 'ページの先頭へ戻る', action: 'scroll-top', hint: 'CMD', cls: 'c-blue', kw: 'top scroll 先頭' },
-        { type: 'link', label: 'Project Tsubomi 紹介', href: 'https://featlis.github.io/Project-Tsubomi/', hint: 'EXT', cls: 'c-mint', ext: true, kw: 'ai tsubomi' },
         { type: 'link', label: 'GitHub (@featlis)', href: 'https://github.com/featlis', hint: 'EXT', cls: 'c-blue', ext: true, kw: 'github' },
         { type: 'link', label: 'Discord プロフィール', href: 'https://discord.com/users/533128660044218408', hint: 'EXT', cls: 'c-lavender', ext: true, kw: 'discord contact' },
     ];
@@ -854,6 +854,49 @@ function updateActiveNav(urlStr = location.href) {
     });
 }
 
+function syncAccordionToggleButton(accordion) {
+    if (!accordion || !accordion.id) return;
+    const btn = document.querySelector(`[commandfor="${CSS.escape(accordion.id)}"][command="--toggle-all"]`);
+    if (!btn) return;
+    const items = accordion.querySelectorAll(':scope > details');
+    btn.setAttribute('aria-expanded', String(items.length > 0 && Array.prototype.every.call(items, (d) => d.open)));
+}
+
+function initAccordionCommandsOnce() {
+    const toggleAll = (container, trigger) => {
+        if (!container || !trigger) return;
+        const expand = trigger.getAttribute('aria-expanded') !== 'true';
+        for (const details of container.querySelectorAll(':scope > details')) {
+            details.open = expand;
+        }
+        syncAccordionToggleButton(container);
+    };
+
+    document.addEventListener('command', (event) => {
+        if (event.command !== '--toggle-all') return;
+        toggleAll(event.target, event.source);
+    }, { capture: true });
+
+    // Invoker commands 非対応ブラウザ向けフォールバック（MWG accordion 準拠）
+    if (!Object.hasOwn(HTMLButtonElement.prototype, 'commandForElement')) {
+        document.addEventListener('click', (event) => {
+            const btn = event.target.closest('button[command="--toggle-all"][commandfor]');
+            if (!btn) return;
+            const target = document.getElementById(btn.getAttribute('commandfor'));
+            toggleAll(target, btn);
+        });
+    }
+
+    document.addEventListener('toggle', (event) => {
+        const details = event.target;
+        if (!(details instanceof HTMLDetailsElement)) return;
+        const accordion = details.parentElement;
+        if (accordion && accordion.classList.contains('phase-accordion')) {
+            syncAccordionToggleButton(accordion);
+        }
+    }, { capture: true });
+}
+
 function initChromeOnce() {
     window.addEventListener('scroll', updateScrollUi, { passive: true });
     window.addEventListener('resize', updateStatusTelemetry, { passive: true });
@@ -861,6 +904,7 @@ function initChromeOnce() {
     if (toTop) {
         toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: isReduced() ? 'auto' : 'smooth' }));
     }
+    initAccordionCommandsOnce();
     updateScrollUi();
     updateActiveNav(location.href);
 }
@@ -940,6 +984,7 @@ function initPage() {
     initSkillFilter();
     initCopyButtons();
     initGithubConsole();
+    document.querySelectorAll('.phase-accordion').forEach(syncAccordionToggleButton);
     initReveal();
     const y = document.getElementById('year');
     if (y) y.textContent = new Date().getFullYear();

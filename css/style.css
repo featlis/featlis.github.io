@@ -633,3 +633,190 @@ html[data-intro="skip"] #intro { display: none; }
 .ic { width: 1em; height: 1em; fill: currentColor; display: inline-block; vertical-align: -0.12em; flex-shrink: 0; }
 .card-icon .ic { width: 1.5em; height: 1.5em; }
 .topbar .tbtn.icon .ic { width: 1.05em; height: 1.05em; vertical-align: -0.18em; }
+
+/* --- Project Tsubomi 固有・拡張コンポーネント --- */
+.tsubomi-hero-frame {
+    background: var(--surface); border: 1.5px solid var(--ink); border-radius: 22px;
+    box-shadow: var(--shadow); padding: 12px; overflow: hidden;
+}
+.tsubomi-hero-img {
+    display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line);
+}
+.phase-name {
+    font-family: var(--font-mono); font-weight: 700; display: inline-block;
+    margin-right: 6px; color: var(--accent-color);
+}
+.status-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--font-mono); font-size: .74rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--ink);
+    white-space: nowrap; line-height: 1.4;
+}
+.status-done { background: var(--mint); color: #2b2440; }
+.status-now { background: var(--pink); color: #2b2440; }
+.status-plan { background: var(--surface-2); color: var(--ink); }
+
+/* レスポンシブテーブル（MWG responsive-table 準拠） */
+.app-table-container.is-responsive-table {
+    container-type: inline-size;
+    overflow: auto;
+    max-inline-size: 100%;
+    border-radius: 16px;
+    border: 1.5px solid var(--ink);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.responsive-stack-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 0;
+}
+.responsive-stack-table th,
+.responsive-stack-table td {
+    border: none;
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    padding: 11px 14px;
+    vertical-align: top;
+}
+.responsive-stack-table th:last-child,
+.responsive-stack-table td:last-child { border-right: none; }
+.responsive-stack-table tbody tr:last-child th,
+.responsive-stack-table tbody tr:last-child td { border-bottom: none; }
+.responsive-stack-table thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+}
+.responsive-stack-table thead th {
+    background: var(--surface-2);
+    border-bottom: 1.5px solid var(--ink);
+}
+.responsive-stack-table tbody th {
+    position: sticky;
+    inset-inline-start: 0;
+    background: var(--surface);
+    font-family: var(--font-head);
+    font-weight: 800;
+}
+@container (width < 600px) {
+    .responsive-stack-table,
+    .responsive-stack-table thead,
+    .responsive-stack-table tbody,
+    .responsive-stack-table tr,
+    .responsive-stack-table th,
+    .responsive-stack-table td {
+        display: block;
+    }
+    .responsive-stack-table thead { display: none; }
+    .responsive-stack-table tr {
+        margin-block-end: 12px;
+        border: 1.5px solid var(--ink);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--surface);
+    }
+    .responsive-stack-table tbody tr:last-child { margin-block-end: 0; }
+    .responsive-stack-table th,
+    .responsive-stack-table td {
+        border-right: none;
+        border-bottom: 1px dashed var(--line);
+        padding: 10px 14px;
+    }
+    .responsive-stack-table tbody td:last-child { border-bottom: none; }
+    .responsive-stack-table tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: var(--surface-2);
+        border-bottom: 1.5px solid var(--ink);
+    }
+    .responsive-stack-table td:nth-child(2)::before {
+        content: var(--label-2) ": ";
+        font-family: var(--font-mono); font-size: .74rem; font-weight: 700;
+        color: var(--ink-soft); display: block; margin-bottom: 3px;
+    }
+    .responsive-stack-table td:nth-child(3)::before {
+        content: var(--label-3) ": ";
+        font-family: var(--font-mono); font-size: .74rem; font-weight: 700;
+        color: var(--ink-soft); margin-right: 8px;
+    }
+}
+
+/* ネイティブ <details> アコーディオン（MWG accordion 準拠） */
+.accordion-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+}
+.accordion-head h2 { margin-bottom: 0; flex: 1 1 auto; }
+[command="--toggle-all"][aria-expanded="true"] .expand,
+[command="--toggle-all"][aria-expanded="false"] .collapse {
+    display: none;
+}
+.phase-accordion { display: flex; flex-direction: column; gap: 14px; }
+.phase-accordion > details {
+    background: var(--surface); border: 1.5px solid var(--ink);
+    border-radius: 20px; box-shadow: var(--shadow); overflow: hidden;
+}
+.phase-accordion > details > summary {
+    list-style: none;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 18px 22px; cursor: pointer;
+    font-family: var(--font-head); font-weight: 800; font-size: 1.05rem; color: var(--ink);
+}
+.phase-accordion > details > summary::-webkit-details-marker { display: none; }
+.phase-accordion > details > summary:hover { background: var(--surface-2); }
+.phase-accordion > details > summary::before {
+    content: "";
+    inline-size: 1em;
+    block-size: 1em;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+    rotate: -90deg;
+}
+.phase-accordion > details[open] > summary::before { rotate: 0deg; }
+.accordion-summary-status { margin-left: auto; }
+.phase-accordion > details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+}
+.phase-accordion > details:not([open])::details-content { block-size: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .phase-accordion > details > summary::before { transition: rotate .2s ease; }
+    .phase-accordion > details::details-content {
+        transition: block-size .28s ease-in-out, content-visibility .28s ease-in-out, display .28s ease-in-out;
+        transition-behavior: allow-discrete;
+    }
+}
+.phase-accordion-body {
+    padding: 16px 22px 20px; border-top: 1px dashed var(--line);
+}
+.milestone-list { list-style: none; padding-left: 0; margin: 0; color: var(--ink); }
+.milestone-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 11px 0; border-top: 1px dashed var(--line);
+}
+.milestone-list li:first-child { border-top: none; padding-top: 0; }
+.milestone-list li:last-child { padding-bottom: 0; }
+.milestone-badge {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 1.5px solid var(--ink);
+    display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px; color: #2b2440;
+    background: var(--mint);
+}
+.milestone-badge.is-now { background: var(--pink); }
+
+/* 設計の約束リスト */
+.promise-list { list-style: none; padding-left: 0; margin: 0; color: var(--ink); }
+.promise-list li {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px 0; border-top: 1px dashed var(--line);
+}
+.promise-list li:first-child { border-top: none; padding-top: 0; }
+.promise-list li:last-child { padding-bottom: 0; }
+.promise-list .ic { color: var(--accent-color); margin-top: 4px; }

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Tsubomi（つぼみ） - 観察して育つボトムアップ型AI | Featlis</title>
+    <meta name="color-scheme" content="light dark">
+    <script>(function(){try{var d=document.documentElement,m=document.querySelector('meta[name="color-scheme"]'),t=localStorage.getItem("theme");if(t==="dark"||t==="light"){d.setAttribute("data-theme",t);if(m)m.content=t;}else if(window.matchMedia("(prefers-color-scheme: dark)").matches){d.setAttribute("data-theme","dark");}var a=localStorage.getItem("accent");if(a)d.setAttribute("data-accent",a);}catch(e){}})();</script>
+    <meta name="description" content="PCの操作と画面を観察し、その経験と記憶から少しずつ育っていくボトムアップ型AI「Project Tsubomi（つぼみ）」の紹介・進捗ページです。">
+    <link rel="canonical" href="https://featlis.github.io/tsubomi">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Featlis's Portfolio">
+    <meta property="og:title" content="Project Tsubomi（つぼみ） - 観察して育つボトムアップ型AI | Featlis">
+    <meta property="og:description" content="PCの操作と画面を観察し、その経験と記憶から少しずつ育っていくボトムアップ型AI「Project Tsubomi（つぼみ）」の紹介・進捗ページです。">
+    <meta property="og:url" content="https://featlis.github.io/tsubomi">
+    <meta property="og:image" content="https://featlis.github.io/assets/tsubomi/hero.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="./favicon.png?v=2">
+    <link rel="apple-touch-icon" href="./favicon.png?v=2">
+</head>
+
+<body class="p-mint">
+    <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+    <div id="progressBar"></div>
+    <header class="topbar">
+        <a class="logo" href="./">featlis<b>@</b>portfolio</a>
+        <nav aria-label="メインメニュー">
+            <a href="./">トップ</a>
+            <a href="featlis-apps">アプリ</a>
+            <a href="featlis-discordbot">Bot</a>
+            <a href="clipflyout">ClipFlyout</a>
+            <a href="tsubomi">Tsubomi</a>
+        </nav>
+        <button class="tbtn kbd" id="paletteBtn" type="button" aria-haspopup="dialog" aria-controls="palette"><span class="kbd-desktop">Ctrl K で移動</span><span class="kbd-mobile">移動</span></button>
+        <button class="tbtn icon" id="themeToggle" type="button" aria-label="テーマ切替"><svg class="ic" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></svg></button>
+    </header>
+
+    <div class="container">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+            <a href="./">トップ</a><span class="sep" aria-hidden="true">/</span>
+            <a href="featlis-apps">アプリ</a><span class="sep" aria-hidden="true">/</span>
+            <span aria-current="page">Project Tsubomi</span>
+        </nav>
+
+        <header class="fade-in">
+            <div style="text-align: center; margin-bottom: 10px;">
+                <img src="assets/tsubomi/app-icon.webp" width="84" height="84" alt="Project Tsubomi Icon" class="app-icon-img" decoding="async">
+            </div>
+            <h1>Project Tsubomi</h1>
+            <p class="subtitle">PCの操作と画面を観察して育つ、ボトムアップ型AIプロジェクト</p>
+            <div style="margin-top: 25px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <a href="featlis-apps" class="btn btn-portfolio">
+                    <svg class="ic" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z"/></svg> アプリ一覧に戻る
+                </a>
+                <a href="./" class="btn btn-back">
+                    <svg class="ic" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M575.8 255.5c0 18-15 32.1-32 32.1l-32 0 .7 160.2c0 2.7-.2 5.4-.5 8.1l0 16.2c0 22.1-17.9 40-40 40l-16 0c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1L416 512l-24 0c-22.1 0-40-17.9-40-40l0-24 0-64c0-17.7-14.3-32-32-32l-64 0c-17.7 0-32 14.3-32 32l0 64 0 24c0 22.1-17.9 40-40 40l-24 0-31.9 0c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2l-16 0c-22.1 0-40-17.9-40-40l0-112c0-.9 0-1.9 .1-2.8l0-69.7-32 0c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></svg> ポートフォリオへ
+                </a>
+            </div>
+        </header>
+
+        <div class="with-sidebar">
+            <nav class="side-nav" aria-label="サブメニュー">
+                <a href="featlis-apps"><svg class="ic" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z"/></svg> アプリ一覧</a>
+                <a href="clipflyout"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M364.2 83.8c-24.4-24.4-64-24.4-88.4 0l-184 184c-42.1 42.1-42.1 110.3 0 152.4s110.3 42.1 152.4 0l152-152c10.9-10.9 28.7-10.9 39.6 0s10.9 28.7 0 39.6l-152 152c-64 64-167.6 64-231.6 0s-64-167.6 0-231.6l184-184c46.3-46.3 121.3-46.3 167.6 0s46.3 121.3 0 167.6l-176 176c-28.6 28.6-75 28.6-103.6 0s-28.6-75 0-103.6l144-144c10.9-10.9 28.7-10.9 39.6 0s10.9 28.7 0 39.6l-144 144c-6.7 6.7-6.7 17.7 0 24.4s17.7 6.7 24.4 0l176-176c24.4-24.4 24.4-64 0-88.4z"/></svg> ClipFlyout</a>
+                <a href="tsubomi" class="active" aria-current="page"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M512 32c0 113.6-84.6 207.5-194.2 222c-7.1-53.4-30.6-101.6-65.3-139.3C290.8 46.3 364 0 448 0l32 0c17.7 0 32 14.3 32 32zM0 96C0 78.3 14.3 64 32 64l32 0c123.7 0 224 100.3 224 224l0 32 0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160C100.3 320 0 219.7 0 96z"/></svg> Project Tsubomi</a>
+                <a href="featlis-discordbot"><svg class="ic" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z"/></svg> Discord Bot</a>
+                <a href="./" class="portfolio"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg> ポートフォリオへ戻る</a>
+            </nav>
+
+            <main id="main" class="side-main">
+                <!-- About Hero Section -->
+                <section class="card fade-in-up app-hero" id="about" style="margin-bottom: 35px;">
+                    <h2 style="border-bottom: none; margin-top: 0; font-size: 1.8rem;">つぼみについて</h2>
+                    <p class="text-soft" style="max-width: 700px; margin: 0 auto 15px;">
+                        Project Tsubomi（つぼみ）は、PC の操作と画面を観察し、その経験と記憶から少しずつ育っていく
+                        「ボトムアップ型 AI」を目指す個人開発プロジェクトです。<br>
+                        あらかじめ賢く作り込むのではなく、見て、覚えて、確かめながら育てる。
+                        観察と経験の蓄積そのものを「育つ」過程として設計しています。
+                    </p>
+
+                    <div class="badges" style="margin: 10px 0 20px; justify-content: center;">
+                        <span class="badge-link"><img src="https://img.shields.io/badge/Status-Phase%203%20%E9%80%B2%E8%A1%8C%E4%B8%AD-ff8fab.svg?style=flat-square" alt="Status: Phase 3 進行中" width="142" height="26" decoding="async"></span>
+                        <span class="badge-link"><img src="https://img.shields.io/badge/Platform-Windows-0078D4.svg?style=flat-square&logo=windows&logoColor=white" alt="Windows" width="106" height="26" decoding="async"></span>
+                        <span class="badge-link"><img src="https://img.shields.io/badge/.NET-9.0%20WPF-512BD4.svg?style=flat-square&logo=dotnet&logoColor=white" alt=".NET 9.0 WPF" width="120" height="26" decoding="async"></span>
+                        <span class="badge-link"><img src="https://img.shields.io/badge/Repository-Private-555555.svg?style=flat-square&logo=github&logoColor=white" alt="Repository: Private" width="128" height="26" decoding="async"></span>
+                    </div>
+
+                    <div class="download-cta-group">
+                        <a href="#features" class="btn btn-mint">
+                            <svg class="ic" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M512 32c0 113.6-84.6 207.5-194.2 222c-7.1-53.4-30.6-101.6-65.3-139.3C290.8 46.3 364 0 448 0l32 0c17.7 0 32 14.3 32 32zM0 96C0 78.3 14.3 64 32 64l32 0c123.7 0 224 100.3 224 224l0 32 0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-160C100.3 320 0 219.7 0 96z"/></svg> 特徴を見る
+                        </a>
+                        <a href="#phases" class="btn btn-detail">
+                            <svg class="ic" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M264.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 149.8C37.4 145.8 32 137.3 32 128s5.4-17.9 13.9-21.8L264.5 5.2zM476.9 209.6l53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 277.8C37.4 273.8 32 265.3 32 256s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0l152-70.2zm-152 198.2l152-70.2 53.2 24.6c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L45.9 405.8C37.4 401.8 32 393.3 32 384s5.4-17.9 13.9-21.8l53.2-24.6 152 70.2c23.4 10.8 50.4 10.8 73.8 0z"/></svg> 開発フェーズ
+                        </a>
+                        <a href="#progress" class="btn btn-portfolio">
+                            <svg class="ic" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M152.1 38.2c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 113C-2.3 103.6-2.3 88.4 7 79s24.6-9.4 33.9 0l22.1 22.1 55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zm0 160c9.9 8.9 10.7 24 1.8 33.9l-72 80c-4.4 4.9-10.6 7.8-17.2 7.9s-12.9-2.4-17.6-7L7 273c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l22.1 22.1 55.1-61.2c8.9-9.9 24-10.7 33.9-1.8zM224 96c0-17.7 14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32zm0 160c0-17.7 14.3-32 32-32l224 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-224 0c-17.7 0-32-14.3-32-32zM160 416c0-17.7 14.3-32 32-32l288 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-288 0c-17.7 0-32-14.3-32-32zM48 368a48 48 0 1 1 0 96 48 48 0 1 1 0-96z"/></svg> 進捗を見る
+                        </a>
+                        <a href="https://github.com/featlis" target="_blank" rel="noopener noreferrer" class="btn btn-github">
+                            <svg class="ic" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg> GitHub (@featlis)
+                        </a>
+                    </div>
+                    <p class="note-small">
+                        ※ 本体リポジトリは非公開で開発中です。このページは公開用の紹介ページです。
+                    </p>
+                </section>
+
+                <!-- Visual -->
+                <section class="fade-in-up" id="visual" style="margin-bottom: 40px;">
+                    <h2>ビジュアル</h2>
+                    <div class="tsubomi-hero-frame">
+                        <img src="assets/tsubomi/hero.png" width="2736" height="912" alt="ピンクのつぼみから淡い緑の葉が芽吹くProject Tsubomiのビジュアル" class="tsubomi-hero-img" fetchpriority="high" decoding="async">
+                    </div>
+                    <p class="note-small" style="text-align: center;">
+                        ピンクのつぼみから、淡い緑の葉が芽吹く。プロジェクトの名前とテーマカラーです。
+                    </p>
+                </section>
+
+                <!-- Features -->
+                <section class="fade-in-up" id="features" style="margin-bottom: 40px;">
+                    <h2>主な特徴と考え方</h2>
+                    <div class="feature-grid">
+                        <div class="feature-item">
+                            <h3><svg class="ic" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"/></svg> 全体観察の3層構造</h3>
+                            <p>DXGI Desktop Duplication の画面フレーム、低レベルフックの操作イベント（マウス軌跡サンプリングを含む）、UI Automation の要素情報を時刻で結びつけて記録します。「画面がどう変わり、何を操作したか」を後から辿れる形にします。</p>
+                        </div>
+                        <div class="feature-item">
+                            <h3><svg class="ic" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0zm0 66.8l0 378.1C394 378 431.1 230.1 432 141.4L256 66.8s0 0 0 0z"/></svg> 安全マスク</h3>
+                            <p>パスワード欄の入力は記録せず、除外したアプリはフレーム上でも黒塗りにします。一時停止ホットキーと画面ロック検知も備え、マスクは保存される前に必ず適用されます。</p>
+                        </div>
+                        <div class="feature-item">
+                            <h3><svg class="ic" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M184 0c30.9 0 56 25.1 56 56l0 400c0 30.9-25.1 56-56 56c-28.9 0-52.7-21.9-55.7-50.1c-5.2 1.4-10.7 2.1-16.3 2.1c-35.3 0-64-28.7-64-64c0-7.4 1.3-14.6 3.6-21.2C21.4 367.4 0 338.2 0 304c0-31.9 18.7-59.5 45.8-72.3C37.1 220.8 32 207 32 192c0-30.7 21.6-56.3 50.4-62.6C80.8 123.9 80 118 80 112c0-29.9 20.6-55.1 48.3-62.1C131.3 21.9 155.1 0 184 0zM328 0c28.9 0 52.7 21.9 55.7 50.1c5.2-1.4 10.7-2.1 16.3-2.1c35.3 0 64 28.7 64 64c0 7.4-1.3 14.6-3.6 21.2C490.6 144.6 512 173.8 512 208c0 31.9-18.7 59.5-45.8 72.3c8.7 10.9 13.8 24.7 13.8 39.7c0 30.7-21.6 56.3-50.4 62.6c1.6 5.5 2.4 11.4 2.4 17.4c0 29.9-20.6 55.1-48.3 62.1c-3 28-26.8 49.9-55.7 49.9c-30.9 0-56-25.1-56-56l0-400c0-30.9 25.1-56 56-56z"/></svg> 知識化と長期記憶</h3>
+                            <p>ローカル LLM を用いて観察記録からエピソード・意味知識・スキル候補を抽出し、長期記憶へ統合します。すべての知識に根拠イベントを必須とし、環境プロファイルによる移植や本人の訂正最優先のルールを備えます。</p>
+                        </div>
+                        <div class="feature-item">
+                            <h3><svg class="ic" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M234.5 5.7c13.9-5 29.1-5 43.1 0l192 68.6C495 83.4 512 107.5 512 134.6l0 242.9c0 27-17 51.2-42.5 60.3l-192 68.6c-13.9 5-29.1 5-43.1 0l-192-68.6C17 428.6 0 404.5 0 377.4L0 134.6c0-27 17-51.2 42.5-60.3l192-68.6zM256 66L82.3 128 256 190l173.7-62L256 66zm32 368.6l160-57.1 0-188L288 246.6l0 188z"/></svg> サンドボックスで模倣</h3>
+                            <p>見て覚えたスキルはネットワーク遮断済みの仮想マシン内でのみ試行します。学習した人間のマウス機序で操作し、完了条件と失敗分類を機械判定して、条件を変えても成功して初めて獲得と数えます。</p>
+                        </div>
+                        <div class="feature-item">
+                            <h3><svg class="ic" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M47.6 300.4L228.3 469.1c7.5 7 17.4 10.9 27.7 10.9s20.2-3.9 27.7-10.9L464.4 300.4c30.4-28.3 47.6-68 47.6-109.5v-5.8c0-69.9-50.5-129.5-119.4-141C347 36.5 300.6 51.4 268 84L256 96 244 84c-32.6-32.6-79-47.5-124.6-39.9C50.5 55.6 0 115.2 0 185.1v5.8c0 41.5 17.2 81.2 47.6 109.5z"/></svg> 内部状態と自己モデル</h3>
+                            <p>起きていた時間や未整理の記憶量など実測できる値だけをコンディションとして保持します。解釈の出自と確定状態を厳密に分け、自身の記録だけから作る解釈構造を並行運用で少しずつ育てます。</p>
+                        </div>
+                        <div class="feature-item">
+                            <h3><svg class="ic" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path d="M208 352c114.9 0 208-78.8 208-176S322.9 0 208 0S0 78.8 0 176c0 38.6 14.7 74.3 39.6 103.4c-3.5 9.4-8.7 17.7-14.2 24.7c-4.8 6.2-9.7 11-13.3 14.3c-1.8 1.6-3.3 2.9-4.3 3.7c-.5 .4-.9 .7-1.1 .8l-.2 .2s0 0 0 0s0 0 0 0C1 327.2-1.4 334.4 .8 340.9S9.1 352 16 352c21.8 0 43.8-5.6 62.1-12.5c9.2-3.5 17.8-7.4 25.2-11.4C134.1 343.3 169.8 352 208 352zM448 176c0 112.3-99.1 196.9-216.5 207C255.8 457.4 336.4 512 432 512c38.2 0 73.9-8.7 104.7-23.9c7.5 4 16 7.9 25.2 11.4c18.3 6.9 40.3 12.5 62.1 12.5c6.9 0 13.1-4.5 15.2-11.1c2.1-6.6-.2-13.8-5.8-17.9c0 0 0 0 0 0l-.2-.2c-.2-.2-.6-.4-1.1-.8c-1-.8-2.5-2-4.3-3.7c-3.6-3.3-8.5-8.1-13.3-14.3c-5.5-7-10.7-15.4-14.2-24.7c24.9-29 39.6-64.7 39.6-103.4c0-92.8-84.9-168.9-192.6-175.5c.4 5.1 .6 10.3 .6 15.5z"/></svg> 対話・計画提案と自律調査</h3>
+                            <p>意味が分からない操作は推測せず文脈つきで質問します。実 PC への手順提案はハッシュ凍結された承認制のチェックリストのみに限定し、知識の穴は本人承認のうえで検疫付き Web リサーチから補います。</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Phases Table -->
+                <section class="fade-in-up" id="phases" style="margin-bottom: 40px;">
+                    <h2>開発フェーズ</h2>
+                    <p class="text-soft" style="margin-bottom: 15px;">観察 → 知識化 → 模倣 → 汎化と自律試行、の順に一段ずつ進めています。Phase 0〜2 の基盤実装を完了し、現在は Phase 3 を進めています。</p>
+
+                    <div class="app-table-container is-responsive-table" tabindex="0" role="region" aria-labelledby="phases-caption">
+                        <table class="app-table responsive-stack-table" style="--label-1: 'フェーズ'; --label-2: '内容'; --label-3: '状態';">
+                            <caption id="phases-caption" class="sr-only">Project Tsubomi の開発フェーズ一覧</caption>
+                            <thead>
+                                <tr>
+                                    <th style="width: 26%;">フェーズ</th>
+                                    <th style="width: 52%;">内容</th>
+                                    <th style="width: 22%;">状態</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row"><span class="phase-name">Phase 0</span> 全体観察</th>
+                                    <td>画面・操作・マウス軌跡・UI 要素を時刻で結びつけ、安全マスク付きで記録する観察レコーダー</td>
+                                    <td><span class="status-chip status-done">完了</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><span class="phase-name">Phase 1</span> 知識化</th>
+                                    <td>記録からエピソード・意味知識・スキル候補を抽出し、訂正・振り返り・移植を含めて長期記憶へ統合する</td>
+                                    <td><span class="status-chip status-done">完了</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><span class="phase-name">Phase 2</span> 模倣</th>
+                                    <td>オフライン仮想マシン内で人間のマウス機序によりスキルを試行し、完了判定・昇格・環境移行再検証を行う</td>
+                                    <td><span class="status-chip status-done">完了</span></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row"><span class="phase-name">Phase 3</span> 汎化と自律試行</th>
+                                    <td>自己解釈構造の育成、条件バリエーションとライフサイクル管理、実 PC 計画提案・承認制 Web リサーチを進める</td>
+                                    <td><span class="status-chip status-now">進行中</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Progress (Native <details> Accordion) -->
+                <section class="fade-in-up" id="progress" aria-labelledby="progress-heading" style="margin-bottom: 40px;">
+                    <div class="accordion-head">
+                        <h2 id="progress-heading">開発進捗（マイルストーン）</h2>
+                        <button type="button" class="copy-btn accordion-toggle-all" commandfor="tsubomiProgressAccordion" command="--toggle-all" aria-expanded="false">
+                            <span class="expand">すべて開く</span>
+                            <span class="collapse">すべて閉じる</span>
+                        </button>
+                    </div>
+
+                    <div class="phase-accordion" id="tsubomiProgressAccordion">
+                        <details open>
+                            <summary>
+                                <span>Phase 3：汎化・自律試行・自己解釈（B1 / G1〜G4 / R1）</span>
+                                <span class="status-chip status-now accordion-summary-status">進行中</span>
+                            </summary>
+                            <div class="phase-accordion-body">
+                                <ul class="milestone-list">
+                                    <li>
+                                        <span class="milestone-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>
+                                        <div>
+                                            <strong>B1（第1〜3段）：出自の印付けと自己解釈構造の育成</strong> <span class="status-chip status-done">完了</span><br>
+                                            解釈に出自と確定状態を付与し、LLM を使わない彼女自身の解釈構造を並行運用で育成。実績が十分についた境界領域のみ段階的に正を切り替えるゲート機構を実装。
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="milestone-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>
+                                        <div>
+                                            <strong>G1・G2：条件バリエーション評価 &amp; スキルライフサイクル</strong> <span class="status-chip status-done">完了</span><br>
+                                            ウィンドウ最大化やテーマ違い等の条件変種による汎化スコア計測と、候補・検証済み・安定・降格・退役の版管理および自動ドリフト検知を導入。
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="milestone-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>
+                                        <div>
+                                            <strong>G3：練習課題の自動生成と予算つき自律試行</strong> <span class="status-chip status-done">完了</span><br>
+                                            過去の記録から組み合わせ変種・スキル連結・再挑戦課題を決定的に生成し、回数と時間の予算・連続停止ガードのもとで VM 内練習を実施。
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="milestone-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>
+                                        <div>
+                                            <strong>G4：実 PC への計画提案と承認フロー</strong> <span class="status-chip status-done">完了</span><br>
+                                            実機操作を行うコード経路を完全に遮断したうえで、ハッシュ凍結された手順計画を通知・ダイアログで提示し、承認後に Markdown チェックリストを出力。
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="milestone-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>
+                                        <div>
+                                            <strong>R1：自律的な調査（承認制 Web リサーチ）</strong> <span class="status-chip status-done">完了</span><br>
+                                            知識の穴から個人情報を含まない検索語を生成し、本人承認後のみ検疫領域へ取得・無害化。主張のみを長期記憶へ統合し出典単位での巻き戻しに対応。
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="milestone-badge is-now" aria-hidden="true"><svg class="ic" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M32 0C14.3 0 0 14.3 0 32S14.3 64 32 64l0 11c0 42.4 16.9 83.1 46.9 113.1L146.7 256 78.9 323.9C48.9 353.9 32 394.6 32 437l0 11c-17.7 0-32 14.3-32 32s14.3 32 32 32l32 0 256 0 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-11c0-42.4-16.9-83.1-46.9-113.1L237.3 256l67.9-67.9c30-30 46.9-70.7 46.9-113.1l0-11c17.7 0 32-14.3 32-32s-14.3-32-32-32L320 0 64 0 32 0zM96 75l0-11 192 0 0 11c0 19-5.6 37.4-16 53L112 128c-10.3-15.6-16-34-16-53zm16 309c3.5-5.3 7.6-10.3 12.1-14.9L192 301.3l67.9 67.9c4.6 4.6 8.6 9.6 12.1 14.9L112 384z"/></svg></span>
+                                        <div>
+                                            <strong>残りの Phase 3 機能（統合 UI・配布設計など）</strong> <span class="status-chip status-now">設計・準備中</span><br>
+                                            設定や状態確認を単一ウィンドウで扱える GUI 要件の整理と、クリーンな配布構成に向けた整備を進めています。
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>
+                                <span>Phase 2：サンドボックスで模倣（P1〜P5・P2.5）</span>
+                                <span class="status-chip status-done accordion-summary-status">完了</span>
+                            </summary>
+                            <div class="phase-accordion-body">
+                                <ul class="milestone-list">
+                                    <li>
+                                        <span class="milestone-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>
+                                        <div>
+                                            <strong>P1：仮想マシン隔離環境と試行の枠組み</strong> <span class="status-chip status-done">完了</span><br>
+                                            VirtualBox によるネットワーク完全遮断の Windows ゲスト環境、スナップショット復元・状態確認・試行予算管理を構築。
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="milestone-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>
+                                        <div>
+                                            <strong>P2 &amp; P2.5：スキル実行エンジン &amp; 人間のマウス機序</strong> <span class="status-chip status-done">完了</span><br>
+                                            UIA 待機つき要素探索と二重パスワード遮断を実装。実作業から学習した人間のカーソル軌跡・Fitts 則に基づく操作機序を統合。
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="milestone-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>
+                                        <div>
+                                            <strong>P3・P4・P5：検証・失敗分類・昇格・環境移行再検証</strong> <span class="status-chip status-done">完了</span><br>
+                                            完了条件の機械判定と失敗の自動分類、連続成功に基づく検証済み台帳への昇格、別環境クローンでの無操作読み取り・要素再特定検証まで完了。
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>
+                                <span>Phase 1：知識化と長期記憶ストア（N1〜N6）</span>
+                                <span class="status-chip status-done accordion-summary-status">完了</span>
+                            </summary>
+                            <div class="phase-accordion-body">
+                                <ul class="milestone-list">
+                                    <li>
+                                        <span class="milestone-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>
+                                        <div>
+                                            <strong>N1・N2：セッション分割 &amp; ローカル LLM 理解</strong> <span class="status-chip status-done">完了</span><br>
+                                            連続観察記録を操作境界でエピソード候補へ分割し、ローカルモデルで目的・手順・結論を根拠イベント付きで構造化。
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="milestone-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>
+                                        <div>
+                                            <strong>N3・N4：記憶ストア &amp; 確認・訂正レビュー</strong> <span class="status-chip status-done">完了</span><br>
+                                            追記専用の版管理ログで根拠なしの知識を機械検証で弾き、本人からの確定・訂正を最優先に反映するレビュー仕組みを構築。
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="milestone-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>
+                                        <div>
+                                            <strong>N5・N6：振り返りバッチ &amp; 環境プロファイル移植</strong> <span class="status-chip status-done">完了</span><br>
+                                            反復手順からのスキル候補合成、確信度減衰・忘却候補スコア付け、生データを除いた記憶パッケージ書き出し・環境間統合を実装。
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <details>
+                            <summary>
+                                <span>Phase 0：全体観察レコーダー（M1〜M6）</span>
+                                <span class="status-chip status-done accordion-summary-status">完了</span>
+                            </summary>
+                            <div class="phase-accordion-body">
+                                <ul class="milestone-list">
+                                    <li>
+                                        <span class="milestone-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>
+                                        <div>
+                                            <strong>M1〜M3：画面フレーム・入力イベント・UIA 詳細記録</strong> <span class="status-chip status-done">完了</span><br>
+                                            DXGI 変化ベース録画、低レベル入力イベント、クリック地点の UIA 要素スナップショット、原寸切り出し、IME 確定文字列記録を実装。
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="milestone-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>
+                                        <div>
+                                            <strong>M4・M5：安全マスク &amp; 注釈・読み取り専用ビューア</strong> <span class="status-chip status-done">完了</span><br>
+                                            パスワード入力遮断、除外アプリ黒塗り、画面ロック検知と一時停止ホットキー、注釈付与と時系列ビューアを整備し受け入れ確認に合格。
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="milestone-badge" aria-hidden="true"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"/></svg></span>
+                                        <div>
+                                            <strong>M6：マウス軌跡のサンプリング記録</strong> <span class="status-chip status-done">完了</span><br>
+                                            Phase 2.5 で人間のカーソル運動を学ぶための軽量な時間・距離ハイブリッド軌跡ロガーを追加。
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- Design promises -->
+                <section class="fade-in-up" id="design" style="margin-bottom: 40px;">
+                    <h2>設計の約束</h2>
+                    <div class="card" style="padding: 25px;">
+                        <ul class="promise-list">
+                            <li>
+                                <svg class="ic" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
+                                <span>画面データや記録ファイルを外部へ送信しない。知識化と自己解釈の処理はローカルで完結させる</span>
+                            </li>
+                            <li>
+                                <svg class="ic" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
+                                <span>パスワード欄の入力は記録せず、除外したアプリや認証画面はフレームでも黒塗り・停止する</span>
+                            </li>
+                            <li>
+                                <svg class="ic" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
+                                <span>送信・削除・共有・支払いのような元に戻せない操作は、自律実行や計画提案の対象から明確に除外する</span>
+                            </li>
+                            <li>
+                                <svg class="ic" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
+                                <span>画面や Web 上のテキストは常にデータとして扱い、AI への指示文としては解釈しない</span>
+                            </li>
+                            <li>
+                                <svg class="ic" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>
+                                <span>試行はネットワーク遮断済みのサンドボックス VM 内に限り、実 PC では承認制の計画チェックリスト出力のみを行う</span>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Tech stack & notes -->
+                <section class="fade-in-up" id="stack" style="margin-bottom: 40px;">
+                    <h2>技術スタック &amp; 公開について</h2>
+                    <div class="card" style="padding: 25px;">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                            <div>
+                                <h3 style="margin-top: 0; color: var(--accent-color);"><svg class="ic" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M176 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40c-35.3 0-64 28.7-64 64l-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0c0 35.3 28.7 64 64 64l0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40c35.3 0 64-28.7 64-64l40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0c0-35.3-28.7-64-64-64l0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40zM160 128l192 0c17.7 0 32 14.3 32 32l0 192c0 17.7-14.3 32-32 32l-192 0c-17.7 0-32-14.3-32-32l0-192c0-17.7 14.3-32 32-32zm192 32l-192 0 0 192 192 0 0-192z"/></svg> 技術スタック</h3>
+                                <ul class="text-soft" style="padding-left: 20px;">
+                                    <li><strong>言語 / 基盤</strong>: C# / .NET 9（WPF）</li>
+                                    <li><strong>画面取得</strong>: Vortice（Direct3D11 / DXGI Desktop Duplication）</li>
+                                    <li><strong>入力取得</strong>: Win32 低レベルフック / ハイブリッド軌跡サンプラー</li>
+                                    <li><strong>要素情報</strong>: UI Automation</li>
+                                    <li><strong>知識化・隔離環境</strong>: ローカル LLM（Ollama） / VirtualBox オフライン VM</li>
+                                    <li><strong>保存形式</strong>: JSON / JSONL（人が読めるテキストを正本とする）</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 style="margin-top: 0; color: var(--accent-color);"><svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M144 144l0 48 160 0 0-48c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192l0-48C80 64.5 144.5 0 224 0s144 64.5 144 144l0 48 16 0c35.3 0 64 28.7 64 64l0 192c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 256c0-35.3 28.7-64 64-64l16 0z"/></svg> 公開について</h3>
+                                <p class="text-soft" style="font-size: 0.95em;">
+                                    本体リポジトリは非公開で開発中です。観察された記録データそのものが外部に公開されることはありません。<br>
+                                    このページの内容は開発の進捗に合わせて更新され、予告なく変わることがあります。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Back navigation -->
+                <div style="text-align: center; margin: 40px 0 20px;">
+                    <a href="featlis-apps" class="btn btn-portfolio">
+                        <svg class="ic" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-306.7 0L214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg> アプリ一覧に戻る
+                    </a>
+                    <a href="./" class="btn btn-back" style="margin-left: 10px;">
+                        <svg class="ic" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M575.8 255.5c0 18-15 32.1-32 32.1l-32 0 .7 160.2c0 2.7-.2 5.4-.5 8.1l0 16.2c0 22.1-17.9 40-40 40l-16 0c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1L416 512l-24 0c-22.1 0-40-17.9-40-40l0-24 0-64c0-17.7-14.3-32-32-32l-64 0c-17.7 0-32 14.3-32 32l0 64 0 24c0 22.1-17.9 40-40 40l-24 0-31.9 0c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2l-16 0c-22.1 0-40-17.9-40-40l0-112c0-.9 0-1.9 .1-2.8l0-69.7-32 0c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></svg> ポートフォリオへ
+                    </a>
+                </div>
+            </main>
+        </div>
+
+        <footer class="site-foot">
+            <p>© <span id="year">2026</span> featlis — Featlis's Portfolio</p>
+        </footer>
+    </div>
+
+    <dialog id="palette" closedby="any" aria-label="クイック移動">
+        <div class="palette-box">
+            <div class="palette-head">
+                <input id="paletteInput" type="text" placeholder="ページやコマンドを検索..." autocomplete="off" aria-label="ページやコマンドを検索">
+                <button type="button" class="palette-close" id="paletteClose" aria-label="閉じる">Esc</button>
+            </div>
+            <div class="palette-list" id="paletteList" role="listbox" aria-label="検索結果"></div>
+        </div>
+    </dialog>
+    <div id="toastRegion" role="region" aria-label="通知"></div>
+    <div id="toastLive" class="sr-only" aria-live="polite"></div>
+    <button id="toTop" type="button" aria-label="トップへ戻る"><svg class="ic" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2 160 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></button>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
