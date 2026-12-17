@@ -1,266 +1,1155 @@
 <!DOCTYPE html>
-<html lang="ja">
-
+<html lang="ja" data-theme="light" data-scene="asa">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Featlis's Portfolio</title>
-    <meta name="description" content="Featlisのポートフォリオ。Windowsアプリ『ClipFlyout』やDiscord Bot、開発中のボトムアップ型AI『Project Tsubomi』などを紹介しています。">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Featlis's Portfolio">
-    <meta property="og:title" content="Featlis's Portfolio">
-    <meta property="og:description" content="Featlisのポートフォリオ。Windowsアプリ『ClipFlyout』やDiscord Bot、開発中のボトムアップ型AI『Project Tsubomi』などを紹介しています。">
-    <meta property="og:url" content="https://featlis.github.io/">
-    <meta property="og:image" content="https://featlis.github.io/favicon.png">
-    <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/png" href="./favicon.png?v=2">
-    <link rel="apple-touch-icon" href="./favicon.png?v=2">
-    <link
-        href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&family=Nunito:wght@400;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>featlis — Portfolio</title>
+<meta name="description" content="featlisのポートフォリオ。Windowsユーティリティ、Discord Bot、育てるAI「つぼみ」。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 23v-8M13 15C13 10 10 7.5 5.5 7.5c0 4.5 2.5 7.5 7.5 7.5ZM13 12c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5Z' fill='none' stroke='%230d6a4e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="featlis — Portfolio">
+<meta property="og:description" content="featlisのポートフォリオ。Windowsユーティリティ、Discord Bot、育てるAI「つぼみ」。">
+<meta property="og:url" content="https://featlis.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+ --bg:#f4fbff;--ink:#26313f;--muted:#3f5068;
+ --hair:rgba(90,140,180,.38);--hair-soft:rgba(110,160,195,.22);
+ --pink:#a82652;--pink-soft:rgba(255,183,213,.38);--mint:#0d6a4e;--mint-soft:rgba(158,232,200,.38);
+ --sky:#145a96;--sky-soft:rgba(165,216,255,.40);--lemon:#755504;--lemon-soft:rgba(255,231,150,.42);
+ --lav:#5a4190;--lav-soft:rgba(205,190,255,.36);
+ --accent:#a82652;--note:#9c2b57;--halo:rgba(248,253,255,.92);--glow:rgba(127,196,245,.55);
+ --g1:rgba(96,175,240,.9);--g2:rgba(80,200,160,.9);--g3:rgba(238,196,84,.95);--g4:rgba(247,140,180,.9);
+ --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+ --display:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+ --gothic:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+ --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif}
+html[data-theme="dark"]{color-scheme:dark;
+ --bg:#0a1524;--ink:#f2f8ff;--muted:#c9daec;
+ --hair:rgba(150,200,240,.34);--hair-soft:rgba(150,200,240,.18);
+ --pink:#ffb3cd;--pink-soft:rgba(255,150,190,.24);--mint:#9fe8c6;--mint-soft:rgba(110,230,190,.20);
+ --sky:#a8d8ff;--sky-soft:rgba(120,190,255,.22);--lemon:#ffe58a;--lemon-soft:rgba(255,220,130,.20);
+ --lav:#d3bfff;--lav-soft:rgba(190,165,255,.22);
+ --accent:#ffb3cd;--note:#ffb3cd;--halo:rgba(8,18,34,.92)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--gothic);font-weight:500;font-size:17px;line-height:1.8;overflow-x:hidden;
+ background:linear-gradient(180deg,#f8fdff,#eef9ff 30%,#fdf6fa 62%,#f1fbf5);transition:background 1s}
+html[data-theme="dark"] body{background:linear-gradient(180deg,#081222,#0b1c30 36%,#101a30 68%,#0a1c26)}
+/* 漂う光のかたまり：白い芯＋色のにじみ。文字の面ではなく、空気のほうに置く */
+body::before{content:"";position:fixed;inset:-18vmax;z-index:0;pointer-events:none;opacity:.82;
+ background:
+  radial-gradient(circle at 14% 12%,rgba(255,255,255,.95) 0 3vmax,rgba(255,170,205,.50) 9vmax,transparent 34vmax),
+  radial-gradient(circle at 86% 9%,rgba(255,255,255,.95) 0 3vmax,rgba(150,210,255,.50) 10vmax,transparent 36vmax),
+  radial-gradient(circle at 80% 58%,rgba(255,255,255,.9) 0 2.4vmax,rgba(255,232,160,.44) 8vmax,transparent 30vmax),
+  radial-gradient(circle at 10% 74%,rgba(255,255,255,.9) 0 2.8vmax,rgba(155,235,205,.48) 9vmax,transparent 34vmax),
+  radial-gradient(circle at 54% 97%,rgba(255,255,255,.85) 0 2.4vmax,rgba(200,190,255,.40) 8vmax,transparent 32vmax);
+ filter:blur(26px) saturate(1.05);animation:lightDrift 22s ease-in-out infinite alternate}
+html[data-theme="dark"] body::before{background:
+  radial-gradient(circle at 14% 12%,rgba(255,230,242,.9) 0 2vmax,rgba(255,130,180,.32) 8vmax,transparent 32vmax),
+  radial-gradient(circle at 86% 9%,rgba(230,245,255,.9) 0 2vmax,rgba(90,170,255,.36) 9vmax,transparent 34vmax),
+  radial-gradient(circle at 80% 58%,rgba(255,248,225,.85) 0 1.8vmax,rgba(255,210,120,.24) 7vmax,transparent 28vmax),
+  radial-gradient(circle at 10% 74%,rgba(230,255,245,.85) 0 2vmax,rgba(80,220,190,.30) 8vmax,transparent 32vmax),
+  radial-gradient(circle at 54% 97%,rgba(240,235,255,.8) 0 1.8vmax,rgba(150,140,255,.28) 7vmax,transparent 30vmax)}
+@keyframes lightDrift{from{transform:translate3d(-1.4%,-1%,0) scale(1)}to{transform:translate3d(1.4%,1.2%,0) scale(1.06)}}
+html[data-hidden="true"] *,html[data-hidden="true"] *::before,html[data-hidden="true"] *::after{animation-play-state:paused!important}
+::selection{background:var(--pink-soft);color:var(--ink)}
+a{color:var(--sky);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+#sparkleCanvas{position:fixed;inset:0;z-index:1;pointer-events:none}
+#trailLayer{position:fixed;inset:0;z-index:65;pointer-events:none;overflow:hidden}
+.trail-bubble{position:absolute;pointer-events:none;transform:translate(-50%,-50%);animation:dotFade .95s ease-out forwards}
+.trail-bubble{border-radius:50%;background:radial-gradient(circle,#fff 0 16%,rgba(255,190,220,.72) 42%,rgba(165,216,255,0) 72%)}
+@keyframes dotFade{0%{opacity:1;scale:.55}100%{opacity:0;scale:1.45;translate:0 -20px}}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);
+ border:2px solid rgba(255,255,255,.95);box-shadow:0 0 18px 4px rgba(255,170,205,.62),inset 0 0 18px rgba(165,216,255,.52);
+ animation:rippleOut .85s ease-out forwards}
+@keyframes rippleOut{from{width:8px;height:8px;opacity:1}to{width:160px;height:160px;opacity:0}}
+.gather-dot{position:absolute;width:10px;height:10px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);
+ background:radial-gradient(circle,#fff 0 25%,rgba(255,190,220,.85) 55%,transparent 76%);
+ transition:transform .7s cubic-bezier(.2,.8,.3,1),opacity .7s}
+
+/* ページ全体を貫く一本の光のリボン */
+#page{position:relative;z-index:2;overflow-x:clip}
+#ribbon{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+#ribbon path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#ribbon .halo{stroke:url(#ribbonGrad);stroke-width:46;opacity:.34;filter:url(#ribbonSoft)}
+#ribbon .color{stroke:url(#ribbonGrad);stroke-width:8;opacity:.82}
+#ribbon .core{stroke:#fff;stroke-width:2.2;opacity:.96}
+#ribbon .travel-halo{stroke:url(#ribbonGrad);stroke-width:24;opacity:.55;filter:url(#ribbonSoft)}
+#ribbon .travel{stroke:#fff;stroke-width:5;opacity:.95}
+#ribbon stop.s1{stop-color:#7fc4f5}#ribbon stop.s2{stop-color:#b7a6f2}
+#ribbon stop.s3{stop-color:#f7a8c4}#ribbon stop.s4{stop-color:#ffd98a}#ribbon stop.s5{stop-color:#9fe3c6}
+html[data-theme="dark"] #ribbon .halo{opacity:.42}
+html[data-theme="dark"] #ribbon .color{opacity:.9}
+#ribbonSun{position:absolute;left:0;top:0;z-index:1;width:0;height:0;pointer-events:none;will-change:transform}
+#ribbonSun span{display:block;width:58px;height:58px;border-radius:50%;transform:translate(-50%,-50%);
+ background:radial-gradient(circle,#fff 0 18%,#ffe9b8 38%,rgba(255,190,220,.42) 62%,rgba(165,216,255,0) 78%);
+ animation:sunPulse 3.6s ease-in-out infinite}
+@keyframes sunPulse{0%,100%{scale:.92;opacity:.88}50%{scale:1.1;opacity:1}}
+
+/* 柱も面も置かない。題字と章名と明暗だけを、紙の上端に置く */
+header{position:absolute;left:0;right:0;top:0;z-index:60;padding:26px clamp(20px,4.5vw,72px)}
+.bar{display:flex;align-items:baseline;gap:2.2rem;flex-wrap:wrap}
+.logo{font-family:var(--gothic);font-weight:900;letter-spacing:.14em;display:inline-flex;align-items:center;gap:.55rem;
+ text-decoration:none;color:var(--ink);margin-right:auto;text-shadow:0 0 14px var(--halo)}
+.logo svg{width:23px;height:23px;stroke:var(--mint);fill:var(--mint-soft);stroke-width:1.8;
+ filter:drop-shadow(0 0 6px rgba(110,230,190,.8))}
+nav{display:flex;gap:1.7rem;flex-wrap:wrap}
+nav a{position:relative;font-size:.95rem;font-weight:700;text-decoration:none;color:var(--ink);padding:.45rem 0;min-height:44px;
+ display:inline-flex;align-items:center;gap:.45rem;text-shadow:0 0 14px var(--halo)}
+nav a small{color:var(--pink);font-size:.66rem;font-family:var(--mono);font-weight:600}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:.28rem;height:3px;border-radius:2px;transform:scaleX(0);transform-origin:left;
+ background:linear-gradient(90deg,#7fc4f5,#f7a8c4,#ffd98a);box-shadow:0 0 12px var(--glow);transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+nav a:hover::after,nav a.active::after{transform:scaleX(1)}
+#themeBtn2{font-family:var(--gothic);font-weight:700;font-size:.88rem;background:none;color:var(--ink);border:0;
+ border-bottom:2px solid var(--lemon);padding:.45rem .1rem;cursor:pointer;min-height:44px;text-shadow:0 0 14px var(--halo);
+ transition:color .25s,transform .25s,text-shadow .25s}
+#themeBtn2:hover{color:var(--pink);transform:translateY(-2px);text-shadow:0 0 18px rgba(255,217,138,.9)}
+
+main{position:relative;z-index:2;padding:0 clamp(20px,4.5vw,72px)}
+.sheet{position:relative;max-width:1560px;margin:0 auto;padding:20vh 0 14vh;scroll-margin-top:24px}
+.sheet-head{position:relative;z-index:1;margin-bottom:12vh}
+/* 見出しは元の角ゴシックで、手前は黒い輪郭線に白塗り。
+   夜（暗テーマ）では塗りを暗い紺、輪郭を白にして浮かせない。芽は名前だけに添える */
+.sheet-head h2{position:relative;font-family:var(--gothic);font-weight:900;font-size:clamp(2.8rem,7vw,6.2rem);line-height:.95;
+ letter-spacing:-.03em;margin:0;color:#fff;-webkit-text-fill-color:#fff;
+ -webkit-text-stroke:2.4px #26313f;text-shadow:0 0 26px var(--halo)}
+html[data-theme="dark"] .sheet-head h2{color:#101f33;-webkit-text-fill-color:#101f33;
+ -webkit-text-stroke-color:#f2f8ff}
+/* 見出しの輪郭だけの複写を、パステル4色で右上へ段階的にずらして後ろに重ねる */
+.sheet-head h2 .ghost{position:absolute;inset:0;pointer-events:none;user-select:none;text-align:inherit;
+ color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.1px var(--gc);
+ text-shadow:none;z-index:calc(var(--i) * -1);
+ transform:translate(calc(var(--i) * .045em),calc(var(--i) * -.045em));
+ transition:-webkit-text-stroke-color .6s}
+.sheet-head h2 .ghost:nth-child(1){--gc:var(--g1)}
+.sheet-head h2 .ghost:nth-child(2){--gc:var(--g2)}
+.sheet-head h2 .ghost:nth-child(3){--gc:var(--g3)}
+.sheet-head h2 .ghost:nth-child(4){--gc:var(--g4)}
+.sheet-sub{font-family:var(--mincho);font-weight:600;font-size:1.02rem;letter-spacing:.18em;color:var(--pink);margin:.9rem 0 0}
+#about .sheet-head{margin-left:2%}
+#projects .sheet-head{text-align:right;margin-right:2%}
+#projects h2{font-size:clamp(2.8rem,7vw,6.2rem)}
+#skills .sheet-head{margin-left:7%}
+#skills h2{font-size:clamp(2.8rem,7vw,6.2rem)}
+#contact .sheet-head{margin-left:3%}
+.sheet-body{position:relative;z-index:1;min-width:0}
+.reveal .sheet-head h2{transform:translateY(20px);transition:transform .9s cubic-bezier(.2,.8,.3,1)}
+.reveal.in .sheet-head h2{transform:none}
+p.body{max-width:42em;line-height:1.9}
+
+/* 表紙：題字そのものが絵で、リボンはその右を曲がって下りていく */
+.hero{min-height:108svh;padding-top:17vh}
+.kicker{position:absolute;right:5%;top:3rem;writing-mode:vertical-rl;white-space:nowrap;font-family:var(--mono);font-size:.74rem;
+ font-weight:600;letter-spacing:.34em;color:var(--pink);margin:0}
+h1{font-family:var(--gothic);font-size:clamp(4.6rem,17vw,16.5rem);font-weight:900;letter-spacing:-.045em;
+ line-height:.94;margin:0 0 0 -.03em;text-shadow:0 0 34px var(--halo),0 8px 48px var(--glow)}
+h1 .ltr{display:inline-block;animation:letterRise 1s cubic-bezier(.2,.9,.3,1.15) both}
+h1 .ltr:nth-child(2n){--ty:.045em;--rot:-1.1deg}h1 .ltr:nth-child(3n){--ty:-.03em;--rot:.8deg}
+@keyframes letterRise{from{transform:translateY(34px);opacity:0}to{transform:translateY(var(--ty,0)) rotate(var(--rot,0));opacity:1}}
+/* 名前：等幅で、手前は黒い輪郭線に白塗り（夜は紺塗りに白輪郭）、芽を添え、
+   後ろにパステル4色の細い輪郭を右上へ段階的にずらして重ねる。
+   色は場面の --g1〜--g4 / --glow に連動する */
+h1{position:relative;display:inline-block;font-family:var(--mono);font-weight:600;letter-spacing:-.03em}
+h1 .name-main{position:relative;z-index:5}
+h1 .ghost{position:absolute;inset:0;white-space:nowrap;pointer-events:none;user-select:none;
+ color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.1px var(--gc);
+ text-shadow:none;z-index:calc(4 - var(--i));
+ transform:translate(calc(var(--i) * .045em),calc(var(--i) * -.045em))}
+h1 .ghost .ltr{color:transparent;-webkit-text-fill-color:transparent}
+h1 .ghost:nth-of-type(1){--gc:var(--g1)}
+h1 .ghost:nth-of-type(2){--gc:var(--g2)}
+h1 .ghost:nth-of-type(3){--gc:var(--g3)}
+h1 .ghost:nth-of-type(4){--gc:var(--g4)}
+h1 .name-main .ltr{color:#fff;-webkit-text-fill-color:#fff;
+ -webkit-text-stroke:2.6px #26313f;text-shadow:0 0 26px var(--halo)}
+html[data-theme="dark"] h1 .name-main .ltr{color:#101f33;-webkit-text-fill-color:#101f33;
+ -webkit-text-stroke-color:#f2f8ff}
+h1 .name-sprout{position:absolute;right:-.04em;top:-.2em;width:max(.34em,28px);z-index:6;pointer-events:none;
+ transform-origin:50% 92%;animation:sproutSway 4.8s ease-in-out infinite}
+h1 .name-sprout svg{width:100%;height:auto;display:block;stroke:var(--mint);fill:var(--mint-soft);
+ stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+ filter:drop-shadow(0 0 8px rgba(110,230,190,.8))}
+@keyframes sproutSway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media (max-width:700px){
+ h1 .ghost{-webkit-text-stroke-width:.8px;
+  transform:translate(calc(var(--i) * .04em),calc(var(--i) * -.04em))}
+ h1 .name-main .ltr{-webkit-text-stroke-width:1.9px}
+}
+.hero .sub{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,2rem);font-weight:700;line-height:1.55;
+ margin:3rem 0 0 37%;max-width:none}
+.hero .lead{margin:1.2rem 0 0 59%;width:min(37ch,37%);font-size:1.08rem;line-height:1.9}
+.hero .mono-line{font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;color:var(--sky);margin:3.2rem 0 0 8%}
+.row-flex{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin-top:1rem;align-items:center}
+.hero .row-flex{margin-left:8%}
+.btn,.chip{position:relative;display:inline-flex;align-items:center;gap:.45rem;font-family:var(--gothic);font-weight:700;
+ font-size:.97rem;text-decoration:none;color:var(--ink);background:none;border:0;border-bottom:2px solid var(--hair);
+ padding:.55rem .15rem;min-height:44px;cursor:pointer;transition:transform .28s,color .28s,border-color .28s,text-shadow .28s}
+.btn:hover,.chip:hover{transform:translateY(-2px);color:var(--pink);border-bottom-color:var(--pink);
+ text-shadow:0 0 18px var(--glow)}
+.btn.solid{color:var(--pink);border-bottom:3px solid var(--pink)}
+.figs{position:relative;width:min(24vw,320px);margin:5vh 0 0 8%;pointer-events:none}
+.fig{margin:0;position:relative}
+.fig svg{width:100%;height:auto;display:block;overflow:visible}
+.fig figcaption{font-family:var(--mincho);font-size:.86rem;color:var(--muted);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.draw path,.draw circle,.draw rect,.draw line{stroke:var(--mint);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.draw .leaf{fill:var(--mint-soft)} .draw .pot{fill:var(--pink-soft);stroke:var(--pink)}
+.draw .thin{stroke-width:1.3;stroke:var(--muted)} .draw .dash{stroke-dasharray:2 7;stroke:var(--hair);stroke-width:2.2}
+.draw .acc{stroke:var(--pink)} .draw text{fill:var(--muted);font-family:var(--gothic);font-weight:700;font-size:11px;stroke:none}
+.draw .anim{stroke-dasharray:600;stroke-dashoffset:600;animation:drawline 2s ease forwards}
+.draw .d1{animation-delay:.15s}.draw .d2{animation-delay:.5s}.draw .d3{animation-delay:.9s}.draw .d4{animation-delay:1.25s}
+@keyframes drawline{to{stroke-dashoffset:0}}
+.sway{transform-origin:160px 168px;animation:sway 4.8s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.7deg)}50%{transform:rotate(1.7deg)}}
+
+/* About：本文は右の静かな場所、事実は左下、数字は斜めに散らす */
+#about .sheet-body{display:grid;grid-template-columns:repeat(12,1fr);column-gap:2rem}
+#about p.body{grid-column:8/13;font-size:1.1rem;margin:0}
+.facts{grid-column:1/6;margin-top:11vh}
+.facts p{margin:.8rem 0;line-height:1.85}
+.facts .k{display:inline-block;min-width:7.5em;margin-right:.9em;font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.1em;color:var(--pink)}
+
+code{font-family:var(--mono);font-size:.88em;background:var(--lemon-soft);padding:.05em .35em}
+
+input[type="text"],textarea,select{width:100%;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--hair);
+ border-radius:0;padding:.65rem .1rem;font-family:var(--gothic);font-size:1rem;min-height:48px}
+input[type="text"]:focus,textarea:focus,select:focus{border-bottom-color:var(--pink);outline:none;
+ box-shadow:0 16px 20px -16px var(--glow)}
+textarea{min-height:104px;resize:vertical;font-family:var(--mono);font-size:.9rem;line-height:1.75}
+/* Skills：表ではなく文章の中に置く */
+.skill-prose p{font-size:1.12rem;line-height:2;margin:0}
+.skill-prose p:nth-child(1){width:42%;margin-left:4%}
+.skill-prose p:nth-child(2){width:40%;margin:11vh 0 0 56%}
+.skill-prose p:nth-child(3){width:38%;margin:11vh 0 0 8%}
+.skill-prose strong{font-family:var(--display);font-size:1.3em;font-weight:900;color:var(--pink)}
+.skill-prose p:nth-child(2) strong{color:var(--sky)}
+.skill-prose p:nth-child(3) strong{color:var(--mint)}
+
+/* Contact：挨拶を右へ大きく、連絡先は文字の行で */
+#contact p.body{width:38%;margin:0 0 0 4%;font-size:1.06rem}
+.contact-links{margin:11vh 0 0 52%}
+.contact-links p{margin:1.5rem 0;font-family:var(--display);font-size:clamp(1.45rem,3vw,2.25rem);font-weight:700;line-height:1.4}
+.contact-links .k{display:block;font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.16em;color:var(--pink)}
+.contact-links a{color:var(--ink);text-decoration-color:var(--pink);text-decoration-thickness:3px}
+.contact-links .chip{font-family:var(--display);font-size:clamp(1.45rem,3vw,2.25rem);border-bottom:3px solid var(--pink);color:var(--ink)}
+#contact .row-flex{margin:13vh 0 0 4%}
+footer{position:relative;z-index:2;font-size:.86rem;color:var(--muted)}
+footer .in{max-width:1560px;margin:0 auto;padding:6vh clamp(20px,4.5vw,72px) calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ display:flex;flex-wrap:wrap;gap:1rem 2.5rem;justify-content:space-between;align-items:baseline}
+#toast{position:fixed;left:50%;transform:translate(-50%,18px);bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+ z-index:70;color:var(--ink);font-weight:700;border-bottom:3px solid var(--pink);padding:.45rem .2rem;opacity:0;pointer-events:none;
+ text-shadow:0 0 14px var(--halo),0 0 28px var(--halo);transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.3,1.2);
+ max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+
+/* 場面：朝・桜・夜。空と光の色と、差し色一色が場面ごとに変わる */
+html[data-scene="asa"]{--pink:#145a96;--accent:#145a96;--note:#145a96;--glow:rgba(127,196,245,.55);--g1:rgba(96,175,240,.9);--g2:rgba(80,200,160,.9);--g3:rgba(238,196,84,.95);--g4:rgba(247,140,180,.9)}
+html[data-scene="sakura"]{--pink:#a82652;--accent:#a82652;--note:#9c2b57;--glow:rgba(247,140,180,.65);--g1:rgba(247,140,180,.95);--g2:rgba(175,150,235,.9);--g3:rgba(96,175,240,.9);--g4:rgba(80,200,160,.9)}
+html[data-scene="yoru"]{--pink:#ffd98a;--accent:#ffd98a;--note:#ffd98a;--glow:rgba(255,217,138,.55);--g1:rgba(255,217,138,.95);--g2:rgba(255,170,205,.9);--g3:rgba(205,190,255,.9);--g4:rgba(150,210,255,.9)}
+html[data-scene="sakura"] body{background:linear-gradient(180deg,#fff9fb,#fdf0f5 34%,#f6f2fd 68%,#fdf6ec)}
+html[data-scene="sakura"] body::before{background:
+  radial-gradient(circle at 14% 12%,rgba(255,255,255,.95) 0 3vmax,rgba(255,170,205,.58) 9vmax,transparent 34vmax),
+  radial-gradient(circle at 86% 9%,rgba(255,255,255,.95) 0 3vmax,rgba(255,205,225,.52) 10vmax,transparent 36vmax),
+  radial-gradient(circle at 80% 58%,rgba(255,255,255,.9) 0 2.4vmax,rgba(205,190,255,.42) 8vmax,transparent 30vmax),
+  radial-gradient(circle at 10% 74%,rgba(255,255,255,.9) 0 2.8vmax,rgba(255,190,215,.5) 9vmax,transparent 34vmax),
+  radial-gradient(circle at 54% 97%,rgba(255,255,255,.85) 0 2.4vmax,rgba(255,232,160,.4) 8vmax,transparent 32vmax)}
+.scene-switch{display:inline-flex;gap:.35rem;align-items:center}
+.scene-switch .scene-lab{font-family:var(--mincho);font-size:.86rem;color:var(--muted);margin-right:.2rem}
+.scene-switch button{font-family:var(--gothic);font-weight:700;font-size:.95rem;background:none;color:var(--ink);border:0;
+ border-bottom:3px solid transparent;padding:.45rem .55rem;cursor:pointer;min-height:44px;min-width:44px;
+ text-shadow:0 0 14px var(--halo);transition:color .25s,border-color .25s,transform .25s}
+.scene-switch button:hover{color:var(--pink);transform:translateY(-2px)}
+.scene-switch button[aria-pressed="true"]{color:var(--pink);border-bottom-color:var(--pink);
+ box-shadow:0 14px 18px -14px var(--glow)}
+
+/* 章ごとの余白は意図的に不揃いに */
+#about{padding:15vh 0 11vh}
+#projects{padding:21vh 0 15vh}
+#skills{padding:13vh 0 16vh}
+#contact{padding:18vh 0 13vh}
+
+.project-note{width:min(44ch,42%);margin:0 0 8vh 2%;color:var(--muted);line-height:1.9}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-bottom:.6rem}
+/* 作品ステージ：タブで切り替えて、その場で触れる。実演が主役、説明はそばに */
+[hidden]{display:none!important}
+.stage-tabs{display:flex;flex-wrap:wrap;gap:.4rem 2.4rem;margin:0 0 7vh 2%}
+.stage-tab{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);cursor:pointer;
+ font-family:var(--display);font-weight:900;font-size:clamp(1.25rem,2.4vw,1.8rem);line-height:1.25;
+ padding:.55rem .1rem;min-height:52px;text-align:left;transition:color .25s,border-color .25s,transform .3s}
+.stage-tab small{display:block;font-family:var(--mono);font-weight:600;font-size:.66rem;letter-spacing:.13em;color:var(--muted)}
+.stage-tab:hover{color:var(--ink);transform:translateY(-2px)}
+.stage-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--pink);
+ box-shadow:0 16px 20px -16px var(--glow);text-shadow:0 0 20px var(--halo)}
+.stage-panel{display:grid;grid-template-columns:5fr 6fr;gap:3rem 5vw;align-items:start;margin-left:2%}
+.stage-panel.flip{grid-template-columns:6fr 5fr}
+.stage-panel.flip .work-demo{order:-1}
+.stage-panel .work-name{font-family:var(--display);font-weight:900;line-height:1.08;margin:.2rem 0 0;
+ text-shadow:0 0 26px var(--halo),0 10px 36px var(--glow)}
+#stagePanel0 .work-name{font-size:clamp(2.9rem,6.4vw,5.6rem)}
+#stagePanel1 .work-name{font-size:clamp(2.5rem,5vw,4.4rem)}
+#stagePanel2 .work-name{font-size:clamp(2.7rem,5.8vw,5rem)}
+#stagePanel3 .work-name{font-size:clamp(2.2rem,4.4vw,3.9rem)}
+.work-type{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.13em;color:var(--muted)}
+.work-catch{font-family:var(--mincho);font-size:1.28rem;font-weight:600;color:var(--pink);margin:.7rem 0 0}
+.work-text p.body{margin:1.3rem 0 0;line-height:1.9}
+.mono-frags{list-style:none;margin:1.8rem 0 0;padding:0}
+.mono-frags li{font-family:var(--mono);font-size:.86rem;line-height:1.75;padding:.55rem 0;
+ border-bottom:1px solid var(--hair-soft);overflow-wrap:anywhere}
+.work-demo{position:relative;padding:clamp(1.3rem,3vw,2.2rem);border:1px solid var(--hair-soft);
+ border-radius:34px 12px 34px 12px;background:rgba(255,255,255,.4);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 26px 50px -28px rgba(120,170,210,.55)}
+html[data-theme="dark"] .work-demo{background:rgba(16,32,52,.46);
+ box-shadow:inset 0 1px 0 rgba(200,230,255,.22),0 26px 50px -28px rgba(0,0,0,.7)}
+.work-demo h4{font-family:var(--display);font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:900;margin:0 0 .4rem;line-height:1.35}
+.work-demo label{font-weight:700;font-size:.92rem;display:block;margin:1rem 0 .3rem}
+.work-demo .demo-note{color:var(--muted);font-size:.94rem;line-height:1.8;margin:.2rem 0 1rem}
+.work-demo textarea{min-height:64px}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;margin:.6rem 0}
+.seg button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);cursor:pointer;
+ font-family:var(--gothic);font-weight:700;font-size:.97rem;padding:.55rem .1rem;min-height:48px;
+ transition:color .25s,border-color .25s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--pink);
+ box-shadow:0 14px 18px -14px var(--glow)}
+.seg button:disabled{opacity:.38;cursor:default}
+.chip:disabled{opacity:.38;cursor:default;transform:none}
+.stage-status{font-family:var(--mono);font-size:.84rem;line-height:1.8;margin:1rem 0 0;overflow-wrap:anywhere}
+.out-type{font-family:var(--mono);font-weight:600;font-size:.8rem;letter-spacing:.1em;color:var(--pink);margin:1.1rem 0 .2rem}
+#clipOut{margin:0;line-height:1.85;overflow-wrap:anywhere}
+.stage-pre{font-family:var(--mono);font-size:.84rem;line-height:1.8;margin:1rem 0 0;padding:1rem 1.1rem;
+ border:1px solid var(--hair-soft);border-radius:6px 22px 6px 22px;background:rgba(255,255,255,.34);
+ white-space:pre-wrap;overflow-wrap:anywhere}
+html[data-theme="dark"] .stage-pre{background:rgba(10,22,38,.5)}
+.layers{list-style:none;margin:1rem 0;padding:0}
+.layers li{display:flex;gap:1rem;align-items:baseline;padding:.6rem 0;border-bottom:1px solid var(--hair-soft);
+ line-height:1.8;transition:opacity .35s}
+.layers .ln{font-family:var(--mono);font-weight:600;font-size:.78rem;color:var(--pink);flex:none}
+.layers li.dim{opacity:.45}
+.mock-win{margin:1.1rem 0;padding:1rem 1.1rem;border:1px solid var(--hair-soft);border-radius:22px 8px 22px 8px;
+ background:rgba(255,255,255,.36);line-height:1.85}
+html[data-theme="dark"] .mock-win{background:rgba(10,22,38,.5)}
+.mock-win .mw-k{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.1em;color:var(--muted)}
+.mask-bar{display:inline-block;background:#26313f;color:#fff;font-family:var(--mono);font-size:.8rem;
+ padding:.1rem .7rem;border-radius:4px;margin-left:.6rem;box-shadow:0 8px 20px rgba(38,49,63,.4)}
+.tweet{margin:1.1rem 0;padding:1.15rem 1.25rem;border:1px solid var(--hair);border-radius:20px 8px 20px 8px;
+ line-height:1.8;transition:background .45s,color .45s,border-color .45s;overflow-wrap:anywhere}
+.tweet[data-tweet-theme="light"]{background:#ffffff;color:#26313f}
+.tweet[data-tweet-theme="dark"]{background:#15202b;color:#f2f8ff;border-color:rgba(150,200,240,.4)}
+.tweet[data-tweet-theme="black"]{background:#000000;color:#f2f8ff;border-color:rgba(150,200,240,.4)}
+.tweet .tw-head{font-family:var(--mono);font-size:.78rem;opacity:.75}
+.tweet p{margin:.5rem 0}
+.tweet .tw-foot{font-size:.86rem;opacity:.75}
+.stage{position:relative}
+.stage-panel{position:relative;z-index:1}
+.stage-progress{width:min(540px,100%);height:5px;margin:-4.5vh 0 5.5vh 2%;background:var(--hair-soft);overflow:hidden}
+.stage-progress span{display:block;width:25%;height:100%;border-radius:3px;
+ background:linear-gradient(90deg,#7fc4f5,#b7a6f2,#f7a8c4,#ffd98a);
+ box-shadow:0 0 14px var(--glow);transition:transform .65s cubic-bezier(.2,.8,.3,1)}
+.mono-frags li::before{content:"> ";color:var(--pink);font-weight:600}
+.next-work{margin-top:2.2rem}
+.dist-line{margin:11vh 0 0 46%;width:48%}
+.dist-line h3{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;margin:0}
+.dist-line p{color:var(--muted);line-height:1.9;margin:.6rem 0 0}
+.dist-line .row-flex{margin-top:.6rem}
+@media (max-width:1020px){
+ .stage-tabs{margin-left:0;width:calc(100% - 78px);gap:.2rem 1.4rem}
+ .stage-tab{font-size:1.15rem}
+ .stage-panel,.stage-panel.flip{display:block;margin-left:0;width:calc(100% - 78px)}
+ .stage-panel .work-demo{margin-top:2.4rem}
+ .dist-line{margin-left:9%;width:calc(91% - 78px)}
+ .scene-switch .scene-lab{display:none}
+ /* 狭い画面ではリボンを右の余白へ寄せ、本文はその左で読む */
+ main{padding:0 20px}
+ header{padding:20px 58px 20px 20px}
+ nav{order:3;flex-basis:100%;gap:1.15rem}
+ nav a{font-size:.86rem}nav a small{display:none}
+ .sheet{padding:15vh 0 11vh;scroll-margin-top:110px}
+ .hero{min-height:auto;padding-top:168px}
+ .kicker{right:38px;top:132px}
+ h1{font-size:clamp(3.9rem,17vw,7.5rem)}
+ .hero .sub{margin-left:6%;width:calc(94% - 78px);max-width:none;font-size:clamp(1.28rem,6.2vw,1.65rem)}
+ .hero .lead{margin-left:0;width:calc(100% - 78px)}
+ .hero .mono-line,.hero .row-flex{margin-left:0}
+ .figs{position:relative;left:auto;top:auto;width:min(76vw,340px);margin:3.4rem 0 0 7%}
+ .sheet-head{margin-bottom:9vh}
+ #about .sheet-body{display:block}
+ #about p.body,.facts{width:calc(100% - 78px)}
+ .facts{margin-top:8vh}
+ .project-note{width:calc(100% - 78px);margin-left:0}
+ .skill-prose p:nth-child(n){width:calc(100% - 78px);margin-left:0}
+ .skill-prose p:nth-child(2){margin-left:9%;width:calc(91% - 78px)}
+ .skill-prose p:nth-child(3){margin-left:4%;width:calc(96% - 78px)}
+  #contact p.body{width:calc(100% - 78px);margin-left:0}
+ .contact-links{margin-left:9%}
+ #contact .row-flex{margin-left:0}
+ footer .in{padding-left:20px;padding-right:58px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .reveal .sheet-head h2{transform:none}
+ .draw .anim{stroke-dashoffset:0}
+ #sparkleCanvas,#trailLayer,#ribbonSun,#ribbon .travel,#ribbon .travel-halo{display:none}
+ .stage-progress span{transition:none}
+}
+
+/* スマホ（〜700px）：リボンのための余白をやめ、本文を全幅で読む。装飾は端へ退ける */
+@media (max-width:700px){
+ html,body{overflow-x:clip}
+ body{font-size:17px;line-height:1.85}
+ body::before{opacity:.46;filter:none}
+ #sparkleCanvas{opacity:.38}
+ #ribbon{opacity:.4}
+ #ribbon .halo{stroke-width:16}
+ #ribbon .halo,#ribbon .travel-halo{filter:none}
+ #ribbon .color{stroke-width:3.5}
+ #ribbonSun span{width:34px;height:34px;opacity:.75}
+ header{position:sticky;top:0;z-index:60;padding:10px 20px 6px;
+  background:rgba(248,253,255,.86);-webkit-backdrop-filter:blur(8px) saturate(1.15);backdrop-filter:blur(8px) saturate(1.15)}
+ html[data-theme="dark"] header{background:rgba(10,21,36,.86)}
+ .bar{gap:2px 14px;align-items:center}
+ .logo{font-size:1rem;min-height:44px}
+ .scene-switch{gap:2px}
+ .scene-switch button{min-width:44px;min-height:44px;font-size:1rem;padding:.4rem .3rem}
+ nav{order:3;flex-basis:100%;flex-wrap:nowrap;justify-content:space-between;gap:.3rem}
+ nav a{font-size:.9rem;min-height:44px;padding:.4rem .1rem;white-space:nowrap}
+ main{padding:0 20px}
+ .sheet,#about,#projects,#skills,#contact{padding:72px 0 56px;scroll-margin-top:118px}
+ .kicker{display:none}
+ .sheet-head{margin:0 0 40px!important;text-align:left!important}
+ .sheet-head h2,#projects h2,#skills h2{font-size:2.65rem;line-height:1.05}
+ .sheet-head h2{-webkit-text-stroke-width:1.9px}
+ .sheet-head h2 .ghost{-webkit-text-stroke-width:.8px;transform:translate(calc(var(--i) * .04em),calc(var(--i) * -.04em))}
+ .sheet-sub{margin-top:.45rem}
+ /* 最初の画面：名前・何を作る人か・作品への入口までを一望に */
+ .hero{min-height:auto;padding:34px 0 60px}
+ h1{font-size:clamp(3.1rem,15.5vw,4.1rem)}
+ .hero .sub{margin:22px 0 0;width:100%;font-size:1.42rem;line-height:1.55}
+ .hero .lead{margin:16px 0 0;width:100%;font-size:1rem;line-height:1.85}
+ .hero .mono-line{margin:26px 0 0;font-size:.72rem;letter-spacing:.12em}
+ .hero .row-flex{margin:10px 0 0;gap:.4rem 1.6rem}
+ .btn,.chip{min-height:52px;font-size:1.02rem;padding:.6rem .15rem}
+ .figs{width:min(58vw,230px);margin:30px auto 0}
+ /* 全幅化：78pxの予約を全部解除 */
+ #about p.body,.facts,.project-note,
+ .skill-prose p:nth-child(n),
+ #contact p.body,.stage-tabs,.stage-panel,.stage-panel.flip,.dist-line{
+  width:100%;max-width:100%;margin-left:0;margin-right:0}
+ #about p.body{font-size:1.05rem}
+ .facts{margin-top:44px}
+ .facts .k{display:block;min-width:0;margin:0 0 .15rem}
+ .project-note{margin-bottom:40px}
+ /* 作品ステージ：タブは2列で全部見せて、指で押せる大きさに */
+ .stage-progress{margin:-26px 0 34px}
+ .stage-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin-bottom:44px}
+ .stage-tab{min-height:62px;font-size:1.08rem;padding:.55rem .1rem;overflow-wrap:anywhere}
+ .stage-tab small{font-size:.62rem;margin-top:.2rem}
+ .stage-panel .work-demo{margin-top:36px}
+ #stagePanel0 .work-name,#stagePanel1 .work-name,#stagePanel2 .work-name,#stagePanel3 .work-name{font-size:2.45rem}
+ .work-catch{font-size:1.16rem}
+ .work-demo{padding:22px 17px;border-radius:26px 12px 26px 12px}
+ .work-demo h4{font-size:1.32rem}
+ .seg{gap:.2rem 1.1rem}
+ .seg button{min-height:50px;padding:.6rem .3rem;font-size:1rem}
+ input[type="text"],textarea,select{font-size:16px;min-height:54px}
+ .stage-pre,.mock-win,.tweet{padding:15px 14px}
+ .layers li{gap:.7rem}
+ .dist-line{margin-top:60px}
+ .skill-prose p{font-size:1.05rem;line-height:1.95}
+ .skill-prose p:nth-child(n){margin-top:36px}
+ .skill-prose p:nth-child(1){margin-top:0}
+  .contact-links{margin:44px 0 0}
+ .contact-links p,.contact-links .chip{font-size:1.32rem;overflow-wrap:anywhere}
+ #contact .row-flex{margin:52px 0 0}
+ footer .in{padding:36px 20px calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ pre,svg,img{max-width:100%}
+}
+@media (pointer:coarse){#trailLayer{display:none}}
+
+</style>
+
 </head>
-
 <body>
-    <canvas id="particles"></canvas>
-    <div class="container">
-        <header class="fade-in">
-            <h1 class="typing-effect">Featlis's Portfolio</h1>
-            <div class="subtitle">ソフトウェア開発 / VRChatクリエイター（？）</div>
-        </header>
-
-        <section class="fade-in">
-            <h2>About Me</h2>
-            <div style="text-align: center; margin: 20px 0;">
-                <img src="https://raw.githubusercontent.com/SAWARATSUKI/KawaiiLogos/main/IamSeries/png/IamProgrammer!.png"
-                    class="float-anim" style="width: 350px; max-width: 100%; height: auto;" alt="I am Programmer">
-            </div>
-            <p>
-                情報工学やデータサイエンスの勉強をしています。<br>
-                プログラミングはまだ勉強中で未熟ですが、少しずつソフトウェア開発にも挑戦しています。<br>
-                また、VRChatのワールド作成やUnityを使ったアバター改変など、VRの世界で遊ぶことも好きです。
-            </p>
-            <div
-                style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 15px; margin-top: 30px;">
-                <a href="https://github.com/featlis" target="_blank" class="contact-card"
-                    style="margin: 5px; padding: 15px; height: 150px; width: 150px; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
-                    <img src="https://img.icons8.com/fluency/96/github.png" height="55" alt="GitHub">
-                    <div class="contact-info"
-                        style="margin-left: 0; margin-top: 8px; text-align: center; display: flex; flex-direction: column; align-items: center;">
-                        <span class="service-name" style="font-size: 1.1em; font-weight: bold;">GitHub</span>
-                        <span class="account-id" style="font-size: 0.9em;">featlis</span>
-                    </div>
-                </a>
-                <img src="https://github-stats-extended.vercel.app/api?username=featlis&show_icons=true&hide_border=true&bg_color=ffffff&title_color=ff6584&text_color=333333&icon_color=ff6584"
-                    class="stats-card" height="150" alt="GitHub Stats" style="margin: 5px; max-width: 100%;">
-                <img src="https://github-stats-extended.vercel.app/api/top-langs/?username=featlis&layout=compact&hide_border=true&bg_color=ffffff&title_color=ff6584&text_color=333333&icon_color=ff6584"
-                    class="stats-card" height="150" alt="Top Languages" style="margin: 5px; max-width: 100%;">
-            </div>
-
-            <div style="text-align: center; margin-top: 30px;">
-                <p style="margin-bottom: 15px; font-size: 0.95em;">もし私の活動を応援していただける場合は、GitHub Sponsorsからのご支援をお待ちしております！
-                </p>
-                <iframe src="https://github.com/sponsors/featlis/card" title="Sponsor featlis" height="80" width="600"
-                    style="border: 0; max-width: 100%; border-radius: 6px;"></iframe>
-            </div>
-        </section>
-
-        <section class="fade-in">
-            <h2>Projects</h2>
-
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 30px;">
-                <div class="card highlight-card app-highlight" style="margin-top: 0;">
-                    <h3 style="color: #8e44ad; font-size: 1.4em; margin-top: 0;">💻 アプリケーション配布ページ</h3>
-                    <p>自作Windowsデスクトップアプリ（ClipFlyout等）の機能紹介やダウンロードはこちら！</p>
-                    <a href="featlis-apps" class="app-page-btn">アプリ配布ページへ行く ✨</a>
-                </div>
-
-                <div class="card highlight-card" style="margin-top: 0;">
-                    <h3 style="color: var(--accent-color); font-size: 1.4em; margin-top: 0;">🤖 Discord BOT 配布ページ</h3>
-                    <p>自作Discord BOTの導入リンクや、詳細な使い方・設定方法はこちらの専用ページに！</p>
-                    <a href="featlis-discordbot" class="bot-page-btn">Bot配布ページへ行く ✨</a>
-                </div>
-            </div>
-
-            <div class="card" style="margin-bottom: 30px;">
-                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 12px; flex-wrap: wrap;">
-                    <img src="assets/clipflyout/app-icon.png" alt="ClipFlyout Icon" style="width: 48px; height: 48px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-                    <h3 style="margin: 0; font-size: 1.4em;">ClipFlyout</h3>
-                </div>
-                <p>Windows 11 Fluent Design（本物のアクリル効果）に最適化された、クリップボード連携・即時アクションユーティリティ。作業中のウィンドウからフォーカスを奪わず、1クリックでカラー変換・JSON整形・タイムスタンプ変換などを実行可能です。</p>
-
-                <div class="badges">
-                    <a href="https://dotnet.microsoft.com/" target="_blank" class="badge-link">
-                        <img src="https://img.shields.io/badge/.NET-9.0%20WPF-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 9.0">
-                    </a>
-                    <a href="https://learn.microsoft.com/dotnet/csharp/" target="_blank" class="badge-link">
-                        <img src="https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white" alt="C#">
-                    </a>
-                    <a href="https://github.com/featlis/ClipFlyout" target="_blank" class="badge-link">
-                        <img src="https://img.shields.io/badge/Windows_11-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 11">
-                    </a>
-                    <a href="https://github.com/featlis/ClipFlyout/blob/main/LICENSE" target="_blank" class="badge-link">
-                        <img src="https://img.shields.io/badge/License-GPLv3-green.svg?style=for-the-badge" alt="GPLv3">
-                    </a>
-                </div>
-
-                <ul>
-                    <li><strong>本物のアクリル効果 & タスクバーウィジェット</strong>: Windows 11 DWM トランジェントアクリルを採用。タスクバー近傍にシームレスに最新コピー内容を表示し、ワンクリックで展開。</li>
-                    <li><strong>13種類以上のデータ型自動判定</strong>: HEXカラー、Unixタイムスタンプ、JSON、Web URL、クリーンURL、Base64、CSV/TSV等の即時変換と「自動ペースト連携」。</li>
-                    <li><strong>完全ローカル処理 & プライバシー保護</strong>: パスワード管理ツール（1Password, Bitwarden, KeePass等）からのコピーは自動検知して除外。</li>
-                </ul>
-
-                <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
-                    <a href="clipflyout" class="btn btn-detail" style="background-color: #8e44ad;">
-                        <i class="fa-solid fa-circle-info"></i> 詳細・ダウンロードページ
-                    </a>
-                    <a href="https://github.com/featlis/ClipFlyout" target="_blank" class="btn btn-github">
-                        <i class="fa-brands fa-github"></i> GitHub
-                    </a>
-                </div>
-            </div>
-
-            <div class="card" style="margin-bottom: 30px;">
-                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 12px; flex-wrap: wrap;">
-                    <img src="https://featlis.github.io/Project-Tsubomi/assets/app-icon.webp" alt="Project Tsubomi Icon" style="width: 48px; height: 48px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
-                    <h3 style="margin: 0; font-size: 1.4em;">Project Tsubomi（つぼみ）</h3>
-                </div>
-                <p>PCの操作と画面を観察し、その経験と記憶から少しずつ育っていく「ボトムアップ型AI」を目指す個人開発プロジェクト。あらかじめ賢く作るのではなく、見て、覚えて、確かめながら育てることを設計の軸にしています。</p>
-
-                <div class="badges">
-                    <span class="badge-link"><img src="https://img.shields.io/badge/.NET-9.0%20WPF-512BD4?style=for-the-badge&logo=dotnet&logoColor=white" alt=".NET 9.0"></span>
-                    <span class="badge-link"><img src="https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white" alt="C#"></span>
-                    <span class="badge-link"><img src="https://img.shields.io/badge/Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Windows"></span>
-                    <span class="badge-link"><img src="https://img.shields.io/badge/Status-Phase%200%20%E5%8F%97%E3%81%91%E5%85%A5%E3%82%8C%E7%A2%BA%E8%AA%8D%E4%B8%AD-ff8fab?style=for-the-badge" alt="Phase 0 受け入れ確認中"></span>
-                </div>
-
-                <ul>
-                    <li><strong>全体観察の3層構造</strong>: DXGI Desktop Duplication の画面フレーム、低レベルフックの操作イベント、UI Automation の要素情報を時刻で結びつけて記録。</li>
-                    <li><strong>安全マスク</strong>: パスワード欄は記録せず、除外アプリはフレームでも黒塗り。マスクは保存前に必ず適用されます。</li>
-                    <li><strong>知識化と自己モデル</strong>: 記録からエピソード・意味知識・スキル候補を抽出（Phase 1以降）。分からないことは推測せず本人に聞く設計です。</li>
-                </ul>
-
-                <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-                    <a href="https://featlis.github.io/Project-Tsubomi/" target="_blank" class="btn btn-detail" style="background: linear-gradient(135deg, #ff8fab, #5ea768);">
-                        <i class="fa-solid fa-seedling"></i> 紹介ページ
-                    </a>
-                    <span style="font-size: 0.85em; color: #888;">※ 本体リポジトリは非公開で開発中です</span>
-                </div>
-            </div>
-
-            <div class="card">
-                <h3>PrintTweet for Discord</h3>
-                <p>Twitter(X)のURLから、ツイートのスクリーンショット画像をDiscordに送信する小さなBotを作ってみました。</p>
-
-                <div class="badges">
-                    <a href="https://www.python.org/" target="_blank" class="badge-link">
-                        <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"
-                            alt="Python">
-                    </a>
-                    <a href="https://discordpy.readthedocs.io/" target="_blank" class="badge-link">
-                        <img src="https://img.shields.io/badge/Discord.py-5865F2?style=for-the-badge&logo=discord&logoColor=white"
-                            alt="Discord">
-                    </a>
-                    <a href="https://github.com/Xacnio/tweetcapture" target="_blank" class="badge-link">
-                        <img src="https://img.shields.io/badge/tweetcapture-000000?style=for-the-badge&logo=github&logoColor=white"
-                            alt="tweetcapture">
-                    </a>
-                </div>
-
-                <ul>
-                    <li><strong>高品質な画像生成</strong>: <code>tweetcapture</code> を用いて、RT・いいね数なども含めたツイートのスクリーンショットを生成します。
-                    </li>
-                    <li><strong>柔軟なテーマ対応</strong>: スラッシュコマンド（<code>/print</code>）の引数でライトモード / ダークモード /
-                        ブラックモードのテーマ選択が可能です。</li>
-                </ul>
-            </div>
-
-            <div class="card">
-                <h3>Twitter Translate BOT for Discord</h3>
-                <p>Discordでのコミュニケーションを少し便利にしたくて、X(Twitter)のリンクを検知して翻訳するBotを作成しました。</p>
-
-                <div class="badges">
-                    <a href="https://www.python.org/" target="_blank" class="badge-link">
-                        <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"
-                            alt="Python">
-                    </a>
-                    <a href="https://discordpy.readthedocs.io/" target="_blank" class="badge-link">
-                        <img src="https://img.shields.io/badge/Discord.py-5865F2?style=for-the-badge&logo=discord&logoColor=white"
-                            alt="Discord">
-                    </a>
-                    <a href="https://docs.aiohttp.org/" target="_blank" class="badge-link">
-                        <img src="https://img.shields.io/badge/aiohttp-2C5BB4?style=for-the-badge&logo=aiohttp&logoColor=white"
-                            alt="aiohttp">
-                    </a>
-                </div>
-
-                <ul>
-                    <li><strong>非同期処理</strong>:
-                        ユーザーのメッセージからリンクを抽出し、非同期HTTPクライアント（<code>aiohttp</code>）を用いてAPIから翻訳結果を取得します。</li>
-                    <li><strong>UIの実装</strong>: <code>discord.ui.View</code>
-                        を活用したボタンUIを実装し、チャット上で直感的に翻訳先の言語を切り替えられるようにしました。</li>
-                    <li><strong>ローカライゼーション</strong>: ユーザーのDiscordクライアント言語設定を判定し、メッセージを翻訳する仕組みを取り入れました。</li>
-                    <li><strong>設定の永続化</strong>: スラッシュコマンドで変更したサーバー設定を <code>bot_config.json</code> に保存するようにしました。</li>
-                </ul>
-            </div>
-        </section>
-
-        <section class="fade-in">
-            <h2>Skills & Interests</h2>
-            <div class="skills-container">
-                <div class="skill-category">
-                    <h3>💻 プログラミング / 開発</h3>
-                    <ul>
-                        <li>C# / .NET (WPF デスクトップアプリ開発)</li>
-                        <li>Python (データ分析、Discord Bot開発)</li>
-                        <li>Unity (VRChatワールド構築、アバター改変)</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>📚 学習領域</h3>
-                    <ul>
-                        <li>情報理論、離散数学、複素解析</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>🎨 趣味・活動</h3>
-                    <ul>
-                        <li>デジタルイラスト制作 (CLIP STUDIO PAINT, Affinity Photo)</li>
-                        <li>ゲーム、読書</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="fade-in" style="animation-delay: 0.7s;">
-            <h2>Contact</h2>
-            <div style="text-align: center; margin: 30px 0;">
-                <p>ご連絡はこちらまでお気軽にどうぞ！</p>
-                <a href="https://discord.com/users/533128660044218408" target="_blank" class="contact-card">
-                    <img src="https://img.icons8.com/fluency/96/discord-logo.png" height="40" alt="Discord">
-                    <div class="contact-info">
-                        <span class="service-name">Discord</span>
-                        <span class="account-id">featlis</span>
-                    </div>
-                </a>
-            </div>
-        </section>
-
-        <footer
-            style="margin-top: 50px; padding-top: 20px; border-top: 1px solid var(--border-color); font-size: 0.9em; color: #8b949e; text-align: center;">
-            <p>Credits & License:</p>
-            <ul style="list-style: none; padding: 0;">
-                <li>Logos by <a href="https://github.com/SAWARATSUKI/KawaiiLogos" target="_blank"
-                        style="color: var(--accent-color); text-decoration: none;">SAWARATSUKI</a> (CC BY-NC 4.0)</li>
-                <li>Stats Cards by <a href="https://github.com/anuraghazra/github-readme-stats" target="_blank"
-                        style="color: var(--accent-color); text-decoration: none;">anuraghazra</a> (MIT)</li>
-                <li>Typing SVG by <a href="https://github.com/DenverCoder1/readme-typing-svg" target="_blank"
-                        style="color: var(--accent-color); text-decoration: none;">DenverCoder1</a> (MIT)</li>
-            </ul>
-        </footer>
+<canvas id="sparkleCanvas" aria-hidden="true"></canvas>
+<div id="trailLayer" aria-hidden="true"></div>
+<div id="page">
+<svg id="ribbon" viewBox="0 0 1000 10000" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="ribbonGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop class="s1" offset="0"/><stop class="s2" offset=".27"/><stop class="s3" offset=".52"/>
+      <stop class="s4" offset=".78"/><stop class="s5" offset="1"/>
+    </linearGradient>
+    <filter id="ribbonSoft" x="-20%" y="-5%" width="140%" height="110%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+  </defs>
+  <path class="halo" d=""/>
+  <path class="color" d=""/>
+  <path class="travel-halo" d=""/>
+  <path class="core" d=""/>
+  <path class="travel" d=""/>
+</svg>
+<div id="ribbonSun" aria-hidden="true"><span></span></div>
+<header>
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="featlis 最初へ">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 23v-8M13 15C13 10 10 7.5 5.5 7.5c0 4.5 2.5 7.5 7.5 7.5ZM13 12c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5Z"/></svg>
+      <span>FEATLIS</span>
+    </a>
+    <nav aria-label="章">
+      <a href="#about"><small>01</small>About</a>
+      <a href="#projects"><small>02</small>Projects</a>
+      <a href="#skills"><small>03</small>Skills</a>
+      <a href="#contact"><small>04</small>Contact</a>
+    </nav>
+    <div class="scene-switch" role="group" aria-label="場面">
+      <span class="scene-lab" aria-hidden="true">場面</span>
+      <button type="button" data-scene-btn="asa" aria-pressed="true">朝</button>
+      <button type="button" data-scene-btn="sakura" aria-pressed="false">桜</button>
+      <button type="button" data-scene-btn="yoru" aria-pressed="false">夜</button>
     </div>
-    <script src="js/script.js"></script>
-</body>
+  </div>
+</header>
+<main id="main">
+<section class="sheet hero" id="top" aria-label="表紙">
+  <div class="sheet-body">
+    <div>
+      <p class="kicker">PORTFOLIO</p>
+      <h1><span class="ghost" style="--i:1" aria-hidden="true">FEATLIS</span><span class="ghost" style="--i:2" aria-hidden="true">FEATLIS</span><span class="ghost" style="--i:3" aria-hidden="true">FEATLIS</span><span class="ghost" style="--i:4" aria-hidden="true">FEATLIS</span><span class="name-sprout" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M13 23v-8M13 15C13 10 10 7.5 5.5 7.5c0 4.5 2.5 7.5 7.5 7.5ZM13 12c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5Z"/></svg></span><span class="name-main">FEATLIS</span></h1>
+      <p class="sub">ソフトウェア開発と、<br>VRChatクリエイター（？）</p>
+      <p class="lead">コピーした色コードをすぐ変換したくてClipFlyout、Xのリンクを画像にしたくてPrintTweet。作るものは、だいたい自分の「これ面倒だな」から始まります。いまは経験から育つAI「つぼみ」を育てています。</p>
+      <p class="mono-line">SOFTWARE / VRCHAT / TSUBOMI</p>
+      <div class="row-flex">
+        <a class="btn solid" href="#projects">作品を見る ↓</a>
+        <a class="btn" href="https://github.com/featlis" target="_blank" rel="noopener">GitHub — featlis</a>
+      </div>
+    </div>
+    <div class="figs">
+      <figure class="fig">
+        <svg class="draw" id="heroSprout" viewBox="0 0 320 190" role="img" aria-label="苗。茎と二枚の葉がゆらゆら揺れ、そばで光がにじんでいる">
+          <defs><radialGradient id="sunGlow"><stop offset="0%" stop-color="#ffffff"/><stop offset="32%" stop-color="#ffe9b8"/><stop offset="68%" stop-color="rgba(255,217,138,.45)"/><stop offset="100%" stop-color="rgba(255,217,138,0)"/></radialGradient></defs><circle cx="238" cy="52" r="42" style="fill:url(#sunGlow);stroke:none"/>
+          <g class="sway">
+          <path class="anim d1" d="M160 168 C160 130 160 105 160 78"/>
+          <path class="anim d2 leaf" d="M160 108 C138 108 118 94 112 66 C140 66 158 82 160 108Z"/>
+          <path class="anim d3 leaf" d="M160 88 C182 88 200 74 206 48 C180 48 162 62 160 88Z"/>
+          <path class="pot" d="M118 146 h84 l-9 34 h-66 Z"/></g>
+        </svg>
+        <figcaption><span>つぼみ</span><span>経験から育つ</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
+<section class="sheet reveal" id="about">
+  <div class="sheet-head"><h2><span class="ghost" style="--i:1" aria-hidden="true">About</span><span class="ghost" style="--i:2" aria-hidden="true">About</span><span class="ghost" style="--i:3" aria-hidden="true">About</span><span class="ghost" style="--i:4" aria-hidden="true">About</span>About</h2><p class="sheet-sub">自己紹介</p></div>
+  <div class="sheet-body">
+    <p class="body">情報工学とデータサイエンスを勉強中。WindowsのユーティリティはC# / .NET、Discord Botとデータ分析はPythonで書いています。VRChatではワールドを作ったり、アバターを改変したり。作るものはだいたい「自分が毎日使うもの」から始まります。支援はGitHub Sponsorsからどうぞ。</p>
+    <div class="facts" aria-label="自己紹介">
+      <p><span class="k">GITHUB</span><a href="https://github.com/featlis" target="_blank" rel="noopener">featlis</a></p>
+      <p><span class="k">DISCORD</span><b>featlis</b></p>
+      <p><span class="k">作っているもの</span>Windowsアプリ / Discord Bot / 育てるAI</p>
+      <p><span class="k">遊んでいるもの</span>VRChat / Unity</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet reveal" id="projects">
+  <div class="sheet-head"><h2><span class="ghost" style="--i:1" aria-hidden="true">Projects</span><span class="ghost" style="--i:2" aria-hidden="true">Projects</span><span class="ghost" style="--i:3" aria-hidden="true">Projects</span><span class="ghost" style="--i:4" aria-hidden="true">Projects</span>Projects</h2><p class="sheet-sub">作ったもの</p></div>
+  <div class="sheet-body">
+    <p class="project-note">タブで切り替えて、その場で触れる作品ステージです。サンプルを選んだりボタンを押したりすると、結果もその場で変わります。</p>
+    <div class="stage-tabs" role="tablist" aria-label="作品">
+      <button class="stage-tab" type="button" role="tab" id="stageTab0" aria-controls="stagePanel0" aria-selected="true">ClipFlyout<small>CLIPBOARD / WINDOWS</small></button>
+      <button class="stage-tab" type="button" role="tab" id="stageTab1" aria-controls="stagePanel1" aria-selected="false" tabindex="-1">Tsubomi<small>つぼみ / BOTTOM-UP AI</small></button>
+      <button class="stage-tab" type="button" role="tab" id="stageTab2" aria-controls="stagePanel2" aria-selected="false" tabindex="-1">PrintTweet<small>DISCORD BOT</small></button>
+      <button class="stage-tab" type="button" role="tab" id="stageTab3" aria-controls="stagePanel3" aria-selected="false" tabindex="-1">Twitter Translate<small>DISCORD BOT</small></button>
+    </div>
+    <div class="stage-progress" aria-hidden="true"><span id="stageProgress"></span></div>
+    <div class="stage">
+      <article class="stage-panel" role="tabpanel" id="stagePanel0" aria-labelledby="stageTab0" tabindex="0">
+        <div class="work-text">
+          <span class="work-type">CLIPBOARD / WINDOWS</span>
+          <h3 class="work-name">ClipFlyout</h3>
+          <p class="work-catch">コピーしたら、すぐ使える</p>
+          <p class="body">コピーした色コードやJSONを、貼る前に変換したい。ClipFlyoutはクリップボードの中身を見て、合ったアクションをその場に出すWindowsのユーティリティです。作業中のウィンドウからフォーカスは奪いません。選んだら、そのまま貼り付けまで進みます。</p>
+          <ul class="mono-frags">
+            <li>13種類以上のデータ型を自動判定</li>
+            <li>#b8326a → rgb(184, 50, 106)</li>
+            <li>1735689600 → 日時に変換</li>
+            <li>処理は完全ローカル。パスワード管理ツールからのコピーは自動検知して除外</li>
+          </ul>
+          <div class="row-flex"><a class="btn" href="./clipflyout.html">ClipFlyout 配布ページ →</a></div>
+        </div>
+        <div class="work-demo">
+          <h4>データ型判定を触ってみる</h4>
+          <p class="demo-note">サンプルを選ぶか、下に貼ってみてください。色コードなら、このページの差し色にも反映できます。入力はこのページの中だけです。</p>
+          <div class="chips">
+            <button class="chip" type="button" data-sample="#b8326a">#b8326a</button>
+            <button class="chip" type="button" data-sample="#1664a6">#1664a6</button>
+            <button class="chip" type="button" data-sample="1735689600">1735689600</button>
+            <button class="chip" type="button" data-sample='{"name":"featlis","works":4}'>JSON</button>
+            <button class="chip" type="button" data-sample="https://github.com/featlis">URL</button>
+            <button class="chip" type="button" data-sample="aGVsbG8sIHdvcmxkIQ==">Base64</button>
+            <button class="chip" type="button" data-sample="a,b,c
+1,2,3">CSV</button>
+          </div>
+          <label for="clipIn">クリップボードの中身</label>
+          <textarea id="clipIn" rows="2" placeholder="ここに貼ってみてください" autocomplete="off"></textarea>
+          <div aria-live="polite">
+            <p class="out-type" id="clipType">まだ判定していません</p>
+            <p id="clipOut">サンプルを選ぶか、貼ってみてください。</p>
+            <pre class="stage-pre" id="clipPre" hidden></pre>
+          </div>
+          <div class="row-flex">
+            <button class="chip" type="button" id="clipCopy" disabled>結果をコピー</button>
+            <button class="chip" type="button" id="clipApply" disabled>差し色に反映</button>
+            <button class="chip" type="button" id="clipReset">色を戻す</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="stage-panel flip" role="tabpanel" id="stagePanel1" aria-labelledby="stageTab1" tabindex="0" hidden>
+        <div class="work-text">
+          <span class="work-type">つぼみ / BOTTOM-UP AI / PRIVATE REPO</span>
+          <h3 class="work-name">Tsubomi</h3>
+          <p class="work-catch">見て、覚えて、育つ</p>
+          <p class="body">PCの画面と操作を見て、経験として残す。教え込むのではなく、見て、覚えて、分からないことは推測せず本人に聞く。そういう育ち方をしています。記録する前に、守るものを伏せます。本体リポジトリは非公開で開発中です。</p>
+          <ul class="mono-frags">
+            <li>DXGI 画面フレーム</li>
+            <li>low-level hook 操作イベント</li>
+            <li>UI Automation 要素情報</li>
+            <li>時刻で結びつけて記録（いつ・何を見て・何をしたか）</li>
+          </ul>
+        </div>
+        <div class="work-demo">
+          <h4>観察3層と保存前マスク</h4>
+          <p class="demo-note">ボタンを切り替えると、安全マスクが効く様子が変わります。</p>
+          <ol class="layers">
+            <li id="layerObserve"><span class="ln">01 観察</span><span>画面フレーム＋操作イベント＋UI要素を、時刻で結びつけて取得</span></li>
+            <li id="layerMask" class="dim"><span class="ln">02 安全マスク</span><span id="maskDesc">通常記録モード（除外対象外）</span></li>
+            <li id="layerEpisode"><span class="ln">03 エピソード</span><span>経験として整理。分からなければ本人に聞く</span></li>
+          </ol>
+          <div class="mock-win" aria-label="観察対象のウィンドウの例">
+            <div><span class="mw-k">ウィンドウ（例）</span><br><span id="tsubomiWin">メモ帳</span></div>
+            <div style="margin-top:.6rem"><span class="mw-k" id="tsubomiFieldLab">入力欄</span><br><span id="tsubomiField">買い物メモを書いている</span><span class="mask-bar" id="maskBar" hidden>記録しない</span></div>
+          </div>
+          <div class="seg" role="group" aria-label="観察モード">
+            <button type="button" id="tsubomiNormal" aria-pressed="true">通常操作を観察</button>
+            <button type="button" id="tsubomiPass" aria-pressed="false">パスワード欄を検知</button>
+          </div>
+          <p class="stage-status" id="tsubomiStatus" aria-live="polite">状態：通常の操作を、時刻付きのエピソードとして記録中。</p>
+          <pre class="stage-pre" id="tsubomiEpisode">episode { window: "メモ帳", action: "入力", masked: false }</pre>
+        </div>
+      </article>
+
+      <article class="stage-panel" role="tabpanel" id="stagePanel2" aria-labelledby="stageTab2" tabindex="0" hidden>
+        <div class="work-text">
+          <span class="work-type">DISCORD BOT</span>
+          <h3 class="work-name">PrintTweet</h3>
+          <p class="work-catch">URLを貼るだけ</p>
+          <p class="body">XのURLを渡すと、ツイートを画像にしてDiscordへ送るBotです。tweetcaptureで、RT・いいね数まで含めて生成します。テーマはコマンドの引数で切り替えます。</p>
+          <ul class="mono-frags">
+            <li>/print theme:light</li>
+            <li>/print theme:dark</li>
+            <li>/print theme:black</li>
+            <li>tweetcapture で画像を生成</li>
+          </ul>
+          <div class="row-flex"><a class="btn" href="./print-tweet.html">PrintTweet 配布ページ →</a></div>
+        </div>
+        <div class="work-demo">
+          <h4>/print のテーマ切り替え</h4>
+          <p class="demo-note">テーマを押すと、コマンドとプレビューの見た目が変わります。URLを入れると検知もします（中身の取得はしません）。</p>
+          <label for="printUrl">XのURL</label>
+          <input type="text" id="printUrl" placeholder="https://x.com/featlis/status/…" autocomplete="off">
+          <div class="seg" role="group" aria-label="出力テーマ">
+            <button type="button" data-tweet-theme-btn="light" aria-pressed="true">Light</button>
+            <button type="button" data-tweet-theme-btn="dark" aria-pressed="false">Dark</button>
+            <button type="button" data-tweet-theme-btn="black" aria-pressed="false">Black</button>
+          </div>
+          <p class="stage-status" id="printCmd">/print theme:light</p>
+          <div class="tweet" id="tweetCard" data-tweet-theme="light">
+            <div class="tw-head">@featlis · tweetcapture render</div>
+            <p id="tweetText">URLを貼るだけで、ツイートを画像にしてDiscordへ送ります。</p>
+            <div class="tw-foot">RT・いいね数も含めて画像化（数字は実物から取得）</div>
+          </div>
+          <p class="stage-status" id="printStatus" aria-live="polite">テーマ：light</p>
+        </div>
+      </article>
+
+      <article class="stage-panel flip" role="tabpanel" id="stagePanel3" aria-labelledby="stageTab3" tabindex="0" hidden>
+        <div class="work-text">
+          <span class="work-type">DISCORD BOT</span>
+          <h3 class="work-name">Twitter Translate</h3>
+          <p class="work-catch">リンクを検知して翻訳</p>
+          <p class="body">Xのリンクが貼られたら検知して、ボタンで翻訳先を切り替えるBotです。クライアントの言語を見て、サーバーごとの設定はファイルに残します。</p>
+          <ul class="mono-frags">
+            <li>aiohttp（非同期HTTP）</li>
+            <li>discord.ui.View（ボタンUI）</li>
+            <li>bot_config.json（サーバー設定を保存）</li>
+          </ul>
+          <div class="row-flex"><a class="btn" href="./twitter-translate-bot.html">Twitter Translate 配布ページ →</a></div>
+        </div>
+        <div class="work-demo">
+          <h4>リンク検知とボタンUI</h4>
+          <p class="demo-note">メッセージからXのリンクを消すと、翻訳ボタンが止まります。戻すとまた使えます。</p>
+          <label for="transIn">メッセージ（サンプル入り）</label>
+          <input type="text" id="transIn" value="見て！ https://x.com/featlis/status/…" autocomplete="off">
+          <p class="stage-status" id="transStatus" aria-live="polite">リンクを検知しました。翻訳先を選べます。</p>
+          <div class="seg" role="group" aria-label="翻訳先言語">
+            <button type="button" data-lang-btn="ja" aria-pressed="true">日本語</button>
+            <button type="button" data-lang-btn="en" aria-pressed="false">English</button>
+            <button type="button" data-lang-btn="ko" aria-pressed="false">한국어</button>
+          </div>
+          <div class="mock-win">
+            <div class="mw-k" id="transLabel">TRANSLATED — JA（サンプル文）</div>
+            <p id="transOut" style="margin:.4rem 0 0">朝の光がきれいなVRChatワールドを作っています！</p>
+          </div>
+          <p class="stage-status" id="transConfig">bot_config.json ← lang: "ja"</p>
+        </div>
+      </article>
+    </div>
+    <div class="row-flex next-work">
+      <button class="btn" type="button" id="nextWork">次の作品：Tsubomi →</button>
+    </div>
+    <div class="dist-line">
+      <h3>配布ページ</h3>
+      <p>アプリケーション配布ページ（ClipFlyout等）と、Discord BOT配布ページ（導入リンク・使い方・設定）。<span class="mono">FindTrends / TimeSignal</span> もこちらから。</p>
+      <div class="row-flex">
+        <a class="btn" href="./featlis-apps.html">アプリケーション配布ページ →</a>
+        <a class="btn" href="./featlis-discordbot.html">Discord BOT配布ページ →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet reveal" id="skills">
+  <div class="sheet-head"><h2><span class="ghost" style="--i:1" aria-hidden="true">Skills</span><span class="ghost" style="--i:2" aria-hidden="true">Skills</span><span class="ghost" style="--i:3" aria-hidden="true">Skills</span><span class="ghost" style="--i:4" aria-hidden="true">Skills</span>Skills</h2><p class="sheet-sub">技能と興味</p></div>
+  <div class="sheet-body">
+    <div class="skill-prose">
+      <p>Windowsアプリは <strong>C# / .NET</strong> で、WPFを使って作っています。データ分析とDiscord Botは <strong>Python</strong> の担当です。</p>
+      <p>遊ぶ側では <strong>Unity</strong> でVRChatのワールドを作ったり、アバターを改変したり。勉強のほうは <strong>情報理論・離散数学・複素解析</strong> を進めています。</p>
+      <p>絵も描きます。<strong>CLIP STUDIO PAINT</strong> と <strong>Affinity Photo</strong> でデジタルイラストを。あとはゲームと読書、遊ぶことも好きです。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sheet reveal" id="contact">
+  <div class="sheet-head"><h2><span class="ghost" style="--i:1" aria-hidden="true">Contact</span><span class="ghost" style="--i:2" aria-hidden="true">Contact</span><span class="ghost" style="--i:3" aria-hidden="true">Contact</span><span class="ghost" style="--i:4" aria-hidden="true">Contact</span>Contact</h2><p class="sheet-sub">連絡先</p></div>
+  <div class="sheet-body">
+    <p class="body">連絡はDiscordでどうぞ。感想も、不具合の報告も歓迎です。コードと配布物はGitHubに、支援はGitHub Sponsorsから。</p>
+    <div class="contact-links">
+      <p><span class="k">DISCORD</span><button class="chip" type="button" id="copyDiscord">featlis（コピー）</button></p>
+      <p><span class="k">GITHUB</span><a href="https://github.com/featlis" target="_blank" rel="noopener">github.com/featlis</a></p>
+      <p><span class="k">SPONSORS</span><a href="https://github.com/sponsors/featlis" target="_blank" rel="noopener">GitHub Sponsors</a></p>
+    </div>
+    <div class="row-flex"><a class="btn" href="#top">最初に戻る ↑</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="in">
+    <span>featlis — Portfolio</span>
+    <button id="themeBtn2" type="button">場面：朝（押すと桜）</button>
+  </div>
+</footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var isFine=window.matchMedia("(pointer: fine)").matches;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}
+function copyText(s,msg){
+  function done(){toast(msg)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,function(){fallback()})}else{fallback()}
+  function fallback(){var ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("コピーできませんでした: "+s)}ta.remove()}
+}
+/* 場面：朝・桜・夜。夜だけ暗版になり、差し色は場面ごとに一色へ戻る */
+var SCENES=["asa","sakura","yoru"],SCENE_NAMES={asa:"朝",sakura:"桜",yoru:"夜"};
+function clearAccent(){
+  ["--accent","--note","--pink","--glow"].forEach(function(v){document.documentElement.style.removeProperty(v)});
+}
+function setScene(name){
+  if(SCENES.indexOf(name)<0)name="asa";
+  document.documentElement.setAttribute("data-scene",name);
+  document.documentElement.setAttribute("data-theme",name==="yoru"?"dark":"light");
+  clearAccent();
+  document.querySelectorAll("[data-scene-btn]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-scene-btn")===name?"true":"false")});
+  var next=SCENES[(SCENES.indexOf(name)+1)%SCENES.length];
+  var fb=$("themeBtn2");if(fb)fb.textContent="場面："+SCENE_NAMES[name]+"（押すと"+SCENE_NAMES[next]+"）";
+}
+document.querySelectorAll("[data-scene-btn]").forEach(function(b){
+  b.addEventListener("click",function(){setScene(b.getAttribute("data-scene-btn"))});
+});
+if($("themeBtn2"))$("themeBtn2").addEventListener("click",function(){
+  var cur=document.documentElement.getAttribute("data-scene")||"asa";
+  setScene(SCENES[(SCENES.indexOf(cur)+1)%SCENES.length]);
+});
+/* 光の粒だけが漂う。記号的な装飾（星・花びら）は置かない */
+(function(){
+  var h1=document.querySelector("h1");
+  if(h1){var nameMain=h1.querySelector(".name-main");
+    var word=nameMain?nameMain.textContent:"FEATLIS";h1.setAttribute("aria-label",word);
+    function splitLetters(el){var w=el.textContent;el.textContent="";
+      w.split("").forEach(function(ch,i){var sp=document.createElement("span");sp.className="ltr";sp.textContent=ch;
+        sp.style.animationDelay=(i*0.07)+"s";sp.setAttribute("aria-hidden","true");el.appendChild(sp)});}
+    if(nameMain)splitLetters(nameMain);
+    h1.querySelectorAll(".ghost").forEach(splitLetters);
+  }
+  if(reduced)return;
+  var cv=$("sparkleCanvas"),ctx=cv.getContext("2d"),layer=$("trailLayer");
+  var W=0,H=0,parts=[],raf=0,running=false,lastW=0;
+  var tints=["255,170,205","150,210,255","155,235,205","255,232,160","205,190,255"];
+  function resize(){var nw=window.innerWidth;
+    if(nw===lastW&&parts.length){H=cv.height=window.innerHeight;return}
+    lastW=nw;W=cv.width=nw;H=cv.height=window.innerHeight;
+    var n=W<700?3:9;parts=[];
+    for(var i=0;i<n;i++){parts.push({x:Math.random()*W,y:Math.random()*H,
+      r:12+Math.random()*34,
+      vy:.12+Math.random()*.3,vx:(Math.random()-.5)*.18,rot:Math.random()*6.28,vr:(Math.random()-.5)*.012,
+      c:tints[i%tints.length],ph:Math.random()*6.28});}}
+  function bubble(p,t){var wob=Math.sin(t/900+p.ph)*1.6;
+    var a=.5+.4*(0.5+0.5*Math.sin(t/1100+p.ph));
+    ctx.save();ctx.translate(p.x+wob,p.y);
+    var g=ctx.createRadialGradient(0,0,0,0,0,p.r);
+    g.addColorStop(0,"rgba(255,255,255,"+(.95*a)+")");
+    g.addColorStop(.28,"rgba("+p.c+","+(.55*a)+")");
+    g.addColorStop(1,"rgba("+p.c+",0)");
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,p.r,0,6.29);ctx.fill();
+    ctx.restore()}
+  function frame(t){if(!running)return;ctx.clearRect(0,0,W,H);
+    parts.forEach(function(p){p.y-=p.vy;p.x+=p.vx+Math.sin(t/1600+p.ph)*.22;p.rot+=p.vr;
+      if(p.y<-50){p.y=H+50;p.x=Math.random()*W}if(p.x<-50)p.x=W+50;if(p.x>W+50)p.x=-50;
+      bubble(p,t)});
+    raf=requestAnimationFrame(frame)}
+  function start(){if(running||document.hidden)return;running=true;raf=requestAnimationFrame(frame)}
+  function stop(){running=false;cancelAnimationFrame(raf)}
+  resize();start();
+  window.addEventListener("resize",resize);
+  document.addEventListener("visibilitychange",function(){document.hidden?stop():start()});
+  var last=0,count=0;
+  function spawn(x,y,burst){if(count>26)return;count++;
+    var el=document.createElement("span");
+    el.className="trail-bubble";
+    el.style.left=x+"px";el.style.top=y+"px";
+    var sz=burst?12+Math.random()*18:10+Math.random()*10;el.style.width=sz+"px";el.style.height=sz+"px";
+    if(burst){var a=Math.random()*6.28,d=26+Math.random()*44;
+      el.style.transition="transform .7s ease-out,opacity .7s";
+      requestAnimationFrame(function(){el.style.transform="translate("+Math.cos(a)*d+"px,"+(Math.sin(a)*d-14)+"px) rotate(120deg) scale(.4)";el.style.opacity="0"})}
+    layer.appendChild(el);
+    setTimeout(function(){el.remove();count--},900)}
+  if(isFine)window.addEventListener("pointermove",function(e){var now=performance.now();
+    if(now-last<55)return;last=now;spawn(e.clientX,e.clientY,false)},{passive:true});
+  if(isFine)window.addEventListener("pointerdown",function(e){
+    for(var i=0;i<10;i++)spawn(e.clientX,e.clientY,true);
+    var r=document.createElement("span");r.className="ripple";
+    r.style.left=e.clientX+"px";r.style.top=e.clientY+"px";layer.appendChild(r);
+    setTimeout(function(){r.remove()},900)},{passive:true});
+  /* hero sprout grows a little with scroll */
+  var sprout=$("heroSprout"),sraf=0;
+  window.addEventListener("scroll",function(){if(sraf||!sprout)return;
+    sraf=requestAnimationFrame(function(){sraf=0;
+      var t=Math.min(1,window.scrollY/700);
+      sprout.style.transform="scale("+(0.97+t*0.07)+")";sprout.style.transformOrigin="50% 92%"})},{passive:true});
+})();
+document.addEventListener("visibilitychange",function(){
+  document.documentElement.setAttribute("data-hidden",document.hidden?"true":"false")});
+/* sheet reveal */
+(function(){
+  var els=document.querySelectorAll(".reveal");
+  if(reduced||!("IntersectionObserver" in window)){els.forEach(function(el){el.classList.add("in")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{threshold:.06});
+  els.forEach(function(el){io.observe(el)});
+})();
+/* 章ごとに背景の光の色合いが移る */
+(function(){
+  if(!("IntersectionObserver" in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){
+      document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+en.target.id)})}})},
+    {rootMargin:"-40% 0px -50% 0px"});
+  document.querySelectorAll(".sheet[id]").forEach(function(el){io.observe(el)});
+})();
+/* 光のリボン：ページを貫く一本の曲線。スクロールで光が伝う */
+(function(){
+  var page=$("page"),sun=$("ribbonSun");
+  var paths=[].slice.call(document.querySelectorAll("#ribbon path"));
+  var core=document.querySelector("#ribbon .core");
+  var travels=[document.querySelector("#ribbon .travel-halo"),document.querySelector("#ribbon .travel")];
+  var desktop="M540 -120 C570 260 460 520 485 880 C510 1240 445 1500 470 1860 C495 2220 560 2480 535 2840 C510 3200 450 3460 475 3820 C500 4180 565 4440 540 4800 C515 5160 455 5420 480 5780 C505 6140 560 6400 535 6760 C510 7120 450 7380 475 7740 C500 8100 565 8360 540 8720 C515 9080 460 9340 485 9700 C500 9900 500 10050 495 10120";
+  var mobile="M910 -120 C938 300 884 560 904 920 C924 1280 880 1540 900 1900 C920 2260 936 2520 914 2880 C892 3240 882 3500 902 3860 C922 4220 938 4480 916 4840 C894 5200 884 5460 904 5820 C924 6180 936 6440 914 6800 C892 7160 882 7420 902 7780 C922 8140 938 8400 916 8760 C894 9120 888 9380 904 9740 C912 9900 908 10050 908 10120";
+  var phone="M982 -120 C994 300 970 560 984 920 C996 1280 968 1540 982 1900 C994 2260 996 2520 986 2880 C976 3240 970 3500 984 3860 C996 4220 996 4480 986 4840 C976 5200 970 5460 984 5820 C994 6180 996 6440 986 6800 C976 7160 970 7420 984 7780 C994 8140 996 8400 986 8760 C978 9120 974 9380 984 9740 C988 9900 986 10050 986 10120";
+  var len=0,raf=0,pageW=0,pageH=0;
+  function layout(){
+    pageW=page.clientWidth;pageH=page.clientHeight;
+    var d=window.innerWidth<=700?phone:(window.innerWidth<=1020?mobile:desktop);
+    paths.forEach(function(pth){pth.setAttribute("d",d)});
+    len=core.getTotalLength();
+    travels.forEach(function(t){t.style.strokeDasharray=(len*.07)+" "+len});
+    update();
+  }
+  function update(){
+    raf=0;
+    if(reduced||!len)return;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var prog=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    travels.forEach(function(t){t.style.strokeDashoffset=String(len*.035-len*prog)});
+    var pt=core.getPointAtLength(len*(.01+.98*prog));
+    var x=pt.x/1000*pageW,y=pt.y/10000*pageH;
+    sun.style.transform="translate("+x+"px,"+y+"px)";
+  }
+  function queue(){if(!raf)raf=requestAnimationFrame(update)}
+  layout();
+  window.addEventListener("resize",layout);
+  window.addEventListener("scroll",queue,{passive:true});
+  if("ResizeObserver" in window)new ResizeObserver(function(){pageW=page.clientWidth;pageH=page.clientHeight;queue()}).observe(page);
+})();
+/* 作品ステージ：タブで切り替え、実演は押したら本当に結果が変わる */
+(function(){
+  var layer=$("trailLayer");
+  function gather(title){
+    if(!isFine||reduced||!title||layer.childNodes.length>34)return;
+    var r=title.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    for(var i=0;i<9;i++){
+      (function(){
+        var a=Math.random()*6.28,d=90+Math.random()*130;
+        var el=document.createElement("span");el.className="gather-dot";
+        el.style.left=(cx+Math.cos(a)*d)+"px";el.style.top=(cy+Math.sin(a)*d*.6)+"px";
+        layer.appendChild(el);
+        requestAnimationFrame(function(){
+          el.style.transform="translate("+(cx-parseFloat(el.style.left))+"px,"+(cy-parseFloat(el.style.top))+"px) scale(.4)";
+          el.style.opacity="0"});
+        setTimeout(function(){el.remove()},780);
+      })();
+    }
+  }
+  var tabs=[0,1,2,3].map(function(i){return $("stageTab"+i)});
+  var names=["ClipFlyout","Tsubomi","PrintTweet","Twitter Translate"];
+  var cur=0,animating=false;
+  function select(i,focus){
+    var prev=cur;
+    cur=(i+4)%4;
+    tabs.forEach(function(t,j){
+      t.setAttribute("aria-selected",cur===j?"true":"false");
+      t.tabIndex=cur===j?0:-1;
+    });
+    var next=(cur+1)%4;
+    $("nextWork").textContent=(next===0?"最初の作品：":"次の作品：")+names[next]+(next===0?" へ戻る ↺":" →");
+    var bar=$("stageProgress");
+    if(bar)bar.style.transform="translateX("+(cur*100)+"%)";
+    function show(){
+      tabs.forEach(function(t,j){$("stagePanel"+j).hidden=cur!==j});
+      gather(document.querySelector("#stagePanel"+cur+" .work-name"));
+    }
+    var panel=$("stagePanel"+cur),old=$("stagePanel"+prev);
+    if(reduced||prev===cur||animating||!panel.animate){show()}
+    else{
+      animating=true;
+      var out=old.animate(
+        [{opacity:1,transform:"translateY(0)"},
+         {opacity:0,transform:"translateY(12px)"}],
+        {duration:140,easing:"cubic-bezier(.4,0,.6,1)",fill:"forwards"});
+      out.onfinish=function(){
+        out.cancel();show();
+        var inn=panel.animate(
+          [{opacity:0,transform:"translateY(12px)"},
+           {opacity:1,transform:"translateY(0)"}],
+          {duration:300,easing:"cubic-bezier(.2,.8,.3,1)"});
+        inn.onfinish=function(){animating=false};
+        inn.oncancel=function(){animating=false};
+      };
+    }
+    if(focus)tabs[cur].focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click",function(){select(i,false)});
+    t.addEventListener("keydown",function(e){
+      if(e.key==="ArrowRight"){e.preventDefault();select(i+1,true)}
+      else if(e.key==="ArrowLeft"){e.preventDefault();select(i-1,true)}
+      else if(e.key==="Home"){e.preventDefault();select(0,true)}
+      else if(e.key==="End"){e.preventDefault();select(3,true)}
+    });
+  });
+  $("nextWork").addEventListener("click",function(){
+    select(cur+1,false);
+    var bar=document.querySelector(".stage-tabs");
+    if(bar){var r=bar.getBoundingClientRect();
+      if(r.bottom<0||r.top>window.innerHeight)bar.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});}
+  });
+})();
+/* ClipFlyout demo：判定して、結果をコピー／差し色へ反映できる */
+var clipResult=null;
+function judge(raw){
+  var s=(raw||"").trim();
+  if(!s)return null;
+  if(/^#?[0-9a-fA-F]{6}$/.test(s)){
+    var hex=(s[0]==="#"?s:"#"+s).toUpperCase();
+    var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+    return {type:"HEX COLOR",color:[r,g,b],hex:hex,
+      text:hex+" = rgb("+r+", "+g+", "+b+")",
+      action:"アクション：色変換・コピー。差し色にも反映できます。"};
+  }
+  if(/^\d{10}$/.test(s)||/^\d{13}$/.test(s)){
+    var d=new Date(s.length===13?+s:+s*1000);
+    return {type:"UNIX TIMESTAMP",text:s+" = "+d.toLocaleString("ja-JP"),action:"アクション：日時変換。"};
+  }
+  if(/^https?:\/\/\S+$/.test(s)){
+    var host=s;try{host=new URL(s).host}catch(e){}
+    return {type:"URL",text:host+" へのリンクです。",action:"アクション：ブラウザで開く・QR化。"};
+  }
+  if(/^[\[{]/.test(s)){
+    try{var o=JSON.parse(s);
+      return {type:"JSON",text:Array.isArray(o)?"配列（"+o.length+"件）":"キー："+Object.keys(o).join(", "),
+        pre:JSON.stringify(o,null,2),action:"アクション：整形・圧縮。整形結果は下に出ています。"};
+    }catch(e){return {type:"JSON?",text:"JSONらしき文字列ですが、構文エラーがあります。",action:"アクション：そのまま貼り付け。"}}
+  }
+  if(/^[A-Za-z0-9+/=]{8,}$/.test(s)&&s.length%4===0){
+    try{var dec=decodeURIComponent(escape(atob(s)));
+      return {type:"BASE64",text:"デコード："+dec,action:"アクション：デコードしてコピー。"};
+    }catch(e){}
+  }
+  if(s.indexOf(",")>-1&&s.indexOf("\n")>-1){
+    var rows=s.split("\n").filter(function(x){return x.trim()});
+    return {type:"CSV",text:rows.length+"行 × "+rows[0].split(",").length+"列の表です。",
+      pre:rows.join("\n"),action:"アクション：表として貼り付け。"};
+  }
+  if(/^-?[\d.]+$/.test(s))return {type:"NUMBER",text:s,action:"アクション：計算・単位変換。"};
+  return {type:"TEXT",text:s.length+"文字のテキストです。",action:"アクション：そのまま貼り付け。"};
+}
+function renderClip(){
+  clipResult=judge($("clipIn").value);
+  if(!clipResult){
+    $("clipType").textContent="まだ判定していません";
+    $("clipOut").textContent="サンプルを選ぶか、貼ってみてください。";
+    $("clipPre").hidden=true;
+    $("clipCopy").disabled=true;$("clipApply").disabled=true;
+    return;
+  }
+  $("clipType").textContent="型："+clipResult.type;
+  $("clipOut").textContent=clipResult.text+"　"+clipResult.action;
+  if(clipResult.pre){$("clipPre").textContent=clipResult.pre;$("clipPre").hidden=false}
+  else $("clipPre").hidden=true;
+  $("clipCopy").disabled=false;
+  $("clipApply").disabled=!clipResult.color;
+}
+$("clipIn").addEventListener("input",renderClip);
+document.querySelectorAll("[data-sample]").forEach(function(btn){
+  btn.addEventListener("click",function(){$("clipIn").value=btn.getAttribute("data-sample");renderClip()});
+});
+$("clipCopy").addEventListener("click",function(){
+  if(clipResult)copyText(clipResult.pre||clipResult.text,"判定結果をコピーしました");
+});
+function rgbToHsl(rgb){
+  var r=rgb[0]/255,g=rgb[1]/255,b=rgb[2]/255;
+  var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,sat=0;
+  if(mx!==mn){var d=mx-mn;sat=l>.5?d/(2-mx-mn):d/(mx+mn);
+    if(mx===r)h=((g-b)/d+(g<b?6:0))*60;else if(mx===g)h=((b-r)/d+2)*60;else h=((r-g)/d+4)*60;}
+  return [h,sat*100,l*100];
+}
+$("clipApply").addEventListener("click",function(){
+  if(!clipResult||!clipResult.color)return;
+  var hsl=rgbToHsl(clipResult.color);
+  var light=document.documentElement.getAttribute("data-theme")==="light";
+  var l=hsl[2],rgb=clipResult.color;
+  while(ratio(rgb,bgRgb())<4.5&&l>8&&l<94){
+    l+=light?-2:2;rgb=hslToRgb(hsl[0],Math.max(hsl[1],45),l);
+  }
+  var css="rgb("+rgb.join(",")+")";
+  ["--accent","--note","--pink"].forEach(function(v){document.documentElement.style.setProperty(v,css)});
+  document.documentElement.style.setProperty("--glow","rgba("+rgb.join(",")+",.55)");
+  toast(clipResult.hex+" を差し色に反映しました（読みやすさのため明度を調整）");
+});
+$("clipReset").addEventListener("click",function(){clearAccent();toast("差し色を場面の色に戻しました")});
+/* Tsubomi demo：通常操作とパスワード欄検知でマスクが切り替わる */
+function setTsubomi(pass){
+  $("tsubomiNormal").setAttribute("aria-pressed",pass?"false":"true");
+  $("tsubomiPass").setAttribute("aria-pressed",pass?"true":"false");
+  $("layerMask").classList.toggle("dim",!pass);
+  $("maskBar").hidden=!pass;
+  if(pass){
+    $("maskDesc").textContent="パスワード欄を検知。保存前にマスクを適用";
+    $("tsubomiWin").textContent="ログイン画面（例）";
+    $("tsubomiFieldLab").textContent="パスワード欄";
+    $("tsubomiField").textContent="••••••••";
+    $("tsubomiStatus").textContent="状態：パスワード欄は記録しません。除外アプリはフレームでも黒塗りします。";
+    $("tsubomiEpisode").textContent='episode { window: "ログイン画面", password: "記録しない", masked: true }';
+  }else{
+    $("maskDesc").textContent="通常記録モード（除外対象外）";
+    $("tsubomiWin").textContent="メモ帳";
+    $("tsubomiFieldLab").textContent="入力欄";
+    $("tsubomiField").textContent="買い物メモを書いている";
+    $("tsubomiStatus").textContent="状態：通常の操作を、時刻付きのエピソードとして記録中。";
+    $("tsubomiEpisode").textContent='episode { window: "メモ帳", action: "入力", masked: false }';
+  }
+}
+$("tsubomiNormal").addEventListener("click",function(){setTsubomi(false)});
+$("tsubomiPass").addEventListener("click",function(){setTsubomi(true)});
+/* PrintTweet demo：テーマとURL検知でプレビューが変わる */
+var tweetTheme="light";
+function renderPrint(){
+  document.querySelectorAll("[data-tweet-theme-btn]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-tweet-theme-btn")===tweetTheme?"true":"false")});
+  $("tweetCard").setAttribute("data-tweet-theme",tweetTheme);
+  $("printCmd").textContent="/print theme:"+tweetTheme;
+  var url=$("printUrl").value.trim();
+  if(!url){
+    $("tweetText").textContent="URLを貼るだけで、ツイートを画像にしてDiscordへ送ります。";
+    $("printStatus").textContent="テーマ："+tweetTheme;
+  }else if(/(x\.com|twitter\.com)\/\S+/.test(url)){
+    var short=url.length>64?url.slice(0,64)+"…":url;
+    $("tweetText").textContent="このURLのツイートを画像化します："+short;
+    $("printStatus").textContent="XのURLを検知しました。テーマ："+tweetTheme+" で送信します。";
+  }else{
+    $("tweetText").textContent="URLを貼るだけで、ツイートを画像にしてDiscordへ送ります。";
+    $("printStatus").textContent="XのURLではないようです。x.com のリンクを入れてください。";
+  }
+}
+document.querySelectorAll("[data-tweet-theme-btn]").forEach(function(b){
+  b.addEventListener("click",function(){tweetTheme=b.getAttribute("data-tweet-theme-btn");renderPrint()});
+});
+$("printUrl").addEventListener("input",renderPrint);
+/* Twitter Translate demo：リンク検知でボタンが止まり、言語で結果が変わる */
+var TRANS={
+  ja:"朝の光がきれいなVRChatワールドを作っています！",
+  en:"I'm making a VRChat world with beautiful morning light!",
+  ko:"아침 빛이 예쁜 VRChat 월드를 만들고 있어요!"
+};
+var transLang="ja";
+function renderTrans(){
+  var has=/(x\.com|twitter\.com)\/\S+/.test($("transIn").value);
+  document.querySelectorAll("[data-lang-btn]").forEach(function(b){
+    b.disabled=!has;
+    b.setAttribute("aria-pressed",b.getAttribute("data-lang-btn")===transLang?"true":"false")});
+  $("transStatus").textContent=has
+    ?"リンクを検知しました。翻訳先を選べます。"
+    :"リンクが見つかりません。XのURLを含むメッセージを入れてください。";
+  $("transLabel").textContent="TRANSLATED — "+transLang.toUpperCase()+"（サンプル文）";
+  $("transOut").textContent=has?TRANS[transLang]:"（リンクを検知すると、ここに翻訳が出ます）";
+  $("transConfig").textContent='bot_config.json ← lang: "'+transLang+'"';
+}
+document.querySelectorAll("[data-lang-btn]").forEach(function(b){
+  b.addEventListener("click",function(){transLang=b.getAttribute("data-lang-btn");renderTrans()});
+});
+$("transIn").addEventListener("input",renderTrans);
+renderTrans();
+/* 色の計算：ClipFlyoutデモの「差し色に反映」が使う */
+function hslToRgb(h,s,l){s/=100;l/=100;var k=function(n){return (n+h/30)%12};var a=s*Math.min(l,1-l);
+  var f=function(n){return l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)))};
+  return [Math.round(255*f(0)),Math.round(255*f(8)),Math.round(255*f(4))]}
+function lum(rgb){var f=function(c){c/=255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)};return .2126*f(rgb[0])+.7152*f(rgb[1])+.0722*f(rgb[2])}
+function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function bgRgb(){return document.documentElement.getAttribute("data-theme")==="light"?[246,251,255]:[13,26,42]}
+/* contact */
+$("copyDiscord").addEventListener("click",function(){copyText("featlis","Discord名をコピーしました")});
+
+</script>
+</body>
 </html>
