@@ -443,7 +443,7 @@
     }
 
     function initReveal() {
-        const targets = document.querySelectorAll('.plate, .work-panel, .window-stage, .bot-strip, .split-2');
+        const targets = document.querySelectorAll('.plate, .work-panel, .bot-strip, .split-2');
         if (!targets.length || isReduced() || !('IntersectionObserver' in window)) return;
         const cutoff = window.innerHeight * 0.96;
         const pending = [];
