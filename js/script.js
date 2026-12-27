@@ -15,6 +15,7 @@
     const isReduced = () => reducedMql.matches;
     const SCENES = ['asa', 'hiru', 'yuu', 'yoru'];
     const SCENE_LABELS = { asa: '朝', hiru: '昼', yuu: '夕', yoru: '夜' };
+    const SCENE_POETIC = { asa: '朝露の窓', hiru: '晴天の窓', yuu: '桜昏の窓', yoru: '星夜の窓' };
 
     let clockTimer = null;
     let countObserver = null;
@@ -89,7 +90,7 @@
             window.OpticalBg.pulse(0.5, 0.35);
         }
         const metaEl = document.getElementById('metaScene');
-        if (metaEl) metaEl.textContent = SCENE_LABELS[valid] || valid;
+        if (metaEl) metaEl.textContent = SCENE_POETIC[valid] || SCENE_LABELS[valid] || valid;
     }
 
     function cycleScene() {
@@ -315,11 +316,20 @@
                 clockEl.textContent = fmt.format(now) + ' JST';
                 if (greetEl) {
                     const h = Number(hourFmt.format(now)) % 24;
-                    greetEl.textContent = h >= 5 && h < 11 ? 'MORNING // 朝' : h >= 11 && h < 17 ? 'DAYLIGHT // 昼' : h >= 17 && h < 20 ? 'DUSK // 夕' : 'NOCTURNE // 夜';
+                    greetEl.textContent = h >= 5 && h < 11 ? 'Morning' : h >= 11 && h < 17 ? 'Daylight' : h >= 17 && h < 20 ? 'Twilight' : 'Nocturne';
                 }
             };
             tick();
             clockTimer = setInterval(tick, 1000);
+        }
+
+        const capsule = document.getElementById('sceneCapsule');
+        if (capsule && capsule.dataset.capBound !== '1') {
+            capsule.dataset.capBound = '1';
+            capsule.addEventListener('click', () => {
+                const next = cycleScene();
+                showToast(`光景を「${SCENE_POETIC[next] || SCENE_LABELS[next]}」へ切替`);
+            });
         }
 
         // Wavelength preset buttons
@@ -853,11 +863,30 @@
         cleanupTyping();
     }
 
+    /* ---------- VisionOS / Liquid Glass Specular Pointer Reflection ---------- */
+    function initSpecularGlass() {
+        if (isReduced()) return;
+        const els = document.querySelectorAll('.topbar, .hero-dock, .window-pane, .work-panel, .plate, .bot-strip-row, .split-cell, .page-hero');
+        els.forEach((el) => {
+            if (el.dataset.specBound === '1') return;
+            el.dataset.specBound = '1';
+            el.addEventListener('pointermove', (e) => {
+                const rect = el.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                el.style.setProperty('--mx', x.toFixed(1) + '%');
+                el.style.setProperty('--my', y.toFixed(1) + '%');
+            }, { passive: true });
+        });
+    }
+
     function initPage() {
         initTyping();
         initHeroTelemetry();
         initWindowPanes();
         initOpticalScroll();
+        initSpecularGlass();
         initCounts();
         initFilters();
         initCopyButtons();

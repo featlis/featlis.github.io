@@ -34,12 +34,8 @@
     </div>
     <div id="progressBar"></div>
 
-    <aside class="edge-ticker" aria-hidden="true">
-        <div class="edge-ticker-track">CLIPFLYOUT v2.2 // MADOIRO // PROJECT TSUBOMI // PHYLONA OS // BOTDECK // DISCORD BOTS // CLIPFLYOUT v2.2 // MADOIRO // PROJECT TSUBOMI // PHYLONA OS // BOTDECK // DISCORD BOTS // </div>
-    </aside>
-
     <header class="topbar">
-        <a class="logo" href="./"><span class="logo-slash" aria-hidden="true"><i></i><i></i></span>FEATLIS</a>
+        <a class="logo" href="./"><span class="logo-slash" aria-hidden="true"><i></i><i></i></span>Featlis</a>
         <nav aria-label="メインメニュー">
             <a href="./">トップ</a>
             <a href="featlis-apps">アプリ・OS</a>
@@ -62,76 +58,62 @@
 
     <div class="container">
         <main id="main">
-            <!-- HERO STAGE (01 Diagonal Sky + 03 Optical Telemetry) -->
-            <section class="hero-stage" data-optical-hue="auto" aria-label="ヒーロー">
-                <div class="hero-ribbon" aria-hidden="true"></div>
-                <div class="hero-watermark" aria-hidden="true">26</div>
-                <span class="crosshair" style="top:16px;left:20px;" aria-hidden="true">✦</span>
-                <span class="crosshair" style="top:24px;right:42%;animation-delay:1.1s;font-size:var(--text-label);" aria-hidden="true">✧</span>
-                <span class="crosshair" style="bottom:64px;left:49%;animation-delay:2.1s;" aria-hidden="true">✦</span>
-                <span class="crosshair" style="bottom:72px;right:20px;animation-delay:0.6s;font-size:var(--text-label);" aria-hidden="true">✧</span>
+            <!-- HERO ATELIER (Open-Air Sculptural Hero + Apple Liquid Glass Dock) -->
+            <section class="hero-atelier" data-optical-hue="auto" aria-label="ヒーロー">
+                <div class="prism-orb prism-orb-1" aria-hidden="true"></div>
+                <div class="prism-orb prism-orb-2" aria-hidden="true"></div>
+                <div class="prism-orb prism-orb-3" aria-hidden="true"></div>
 
-                <div class="hero-grid">
-                    <div>
-                        <span class="eyebrow">PORTFOLIO // PRISM &amp; WINDOW</span>
-                        <h1 class="hero-title" id="typedTitle" data-text="FEATLIS">FEATLIS</h1>
-                        <p class="hero-sub">ソフトウェア開発 / 自作OS・AI実験 / VRChat クリエイター</p>
-                        <p class="hero-lead">Windows 11 のネイティブアクリル道具から、時間帯で光が移ろう Android ランチャー、観察して育つボトムアップ型 AI、C言語の自作サーバー OS、Discord Bot 群まで。透明な手触りと実用性を追いながら、自分の手で仕組みごと作っています。</p>
-                        <div class="hero-cta">
-                            <a href="featlis-apps" class="btn btn-primary">アプリ・OS一覧 →</a>
-                            <a href="featlis-discordbot" class="btn btn-accent">Discord Bot →</a>
-                            <a href="https://github.com/featlis" target="_blank" rel="noopener noreferrer" class="btn btn-github">GitHub ↗</a>
-                        </div>
-                    </div>
+                <button type="button" class="scene-capsule" id="sceneCapsule" aria-label="クリックして時間帯の光景を切り替え">
+                    <span class="scene-capsule-dot" aria-hidden="true"></span>
+                    <span id="clock">--:--:-- JST</span>
+                    <span class="scene-capsule-sep" aria-hidden="true">·</span>
+                    <span class="scene-capsule-scene" id="metaScene">朝露の窓</span>
+                    <span class="scene-capsule-sep" aria-hidden="true">·</span>
+                    <span id="opticalNm">472nm</span>
+                </button>
 
-                    <div class="hero-prism-cut">
-                        <div class="prism-telemetry-top">
-                            <span class="live-indicator"><i></i><span id="jstGreeting">MORNING // 朝</span></span>
-                            <span>SCENE: <strong id="metaScene">朝</strong></span>
-                        </div>
-                        <div>
-                            <div class="prism-clock" id="clock">--:--:-- JST</div>
-                            <div class="mono text-soft" style="font-size:var(--text-micro);">OPTICAL SHADER // <span id="opticalNm">472nm</span></div>
-                        </div>
-                        <div class="prism-stats-row">
-                            <div class="prism-stat"><b data-count="15">15</b><span>PROJECTS</span></div>
-                            <div class="prism-stat"><b data-count="5">5</b><span>BOTS</span></div>
-                            <div class="prism-stat"><b data-count="9">9</b><span>PAGES</span></div>
-                        </div>
-                        <div class="optical-bar">
-                            <span>背景クリックで物理波紋</span>
-                            <span>右上から朝/昼/夕/夜切替</span>
-                        </div>
+                <p class="hero-kicker">透明な手触りを、仕組みごとつくる。</p>
+                <h1 class="hero-title" id="typedTitle" data-text="Featlis">Featlis</h1>
+                <p class="hero-lead">Windows 11 のネイティブアクリル道具から、時間帯で光が移ろう Android ランチャー、観察して育つボトムアップ型 AI、C言語の自作サーバー OS、Discord Bot 群まで。美しさと実用性を追いながら自分の手で作っています。</p>
+
+                <div class="hero-dock">
+                    <a href="featlis-apps" class="btn btn-primary">アプリ・OSを見る →</a>
+                    <a href="featlis-discordbot" class="btn btn-accent">Discord Bot</a>
+                    <a href="https://github.com/featlis" target="_blank" rel="noopener noreferrer" class="btn btn-github">GitHub ↗</a>
+                    <span class="dock-divider" aria-hidden="true"></span>
+                    <div class="wave-gems" role="group" aria-label="背景の光色プリセット">
+                        <button type="button" class="wave-gem on" data-wave-btn="auto" aria-pressed="true"><span class="gem-dot gem-auto" aria-hidden="true"></span>自動</button>
+                        <button type="button" class="wave-gem" data-wave-btn="cyan" aria-pressed="false"><span class="gem-dot gem-cyan" aria-hidden="true"></span>蒼</button>
+                        <button type="button" class="wave-gem" data-wave-btn="sakura" aria-pressed="false"><span class="gem-dot gem-sakura" aria-hidden="true"></span>桜</button>
+                        <button type="button" class="wave-gem" data-wave-btn="mint" aria-pressed="false"><span class="gem-dot gem-mint" aria-hidden="true"></span>若葉</button>
+                        <button type="button" class="wave-gem" data-wave-btn="indigo" aria-pressed="false"><span class="gem-dot gem-indigo" aria-hidden="true"></span>星藍</button>
                     </div>
                 </div>
 
-                <div class="hero-foot-strip">
-                    <span>OPTICAL WAVELENGTH // 背景の分光波長を切り替え</span>
-                    <div class="wave-pills" role="group" aria-label="分光波長プリセット">
-                        <button type="button" class="wave-btn on" data-wave-btn="auto" aria-pressed="true">AUTO</button>
-                        <button type="button" class="wave-btn" data-wave-btn="cyan" aria-pressed="false">蒼光 472nm</button>
-                        <button type="button" class="wave-btn" data-wave-btn="sakura" aria-pressed="false">桜光 620nm</button>
-                        <button type="button" class="wave-btn" data-wave-btn="mint" aria-pressed="false">若葉 520nm</button>
-                        <button type="button" class="wave-btn" data-wave-btn="indigo" aria-pressed="false">星藍 435nm</button>
-                    </div>
+                <div class="hero-stats-pill">
+                    <span class="hero-stat-item"><b data-count="15">15</b><span>PROJECTS</span></span>
+                    <span class="hero-stat-item"><b data-count="5">5</b><span>BOTS</span></span>
+                    <span class="hero-stat-item"><b data-count="9">9</b><span>PAGES</span></span>
+                    <span>✦ 背景クリックで光の波紋</span>
                 </div>
             </section>
 
-            <!-- SECTION 01: EXPANDABLE ARCHITECTURAL WINDOWPANES (04 × 01 × 03) -->
+            <!-- SECTION 01: FLOATING CRYSTAL PILLARS -->
             <section data-optical-hue="cyan" aria-labelledby="sec-works">
                 <div class="sec-head">
                     <div class="sec-head-left">
                         <span class="sec-num">01</span>
                         <h2 id="sec-works">主要プロダクト</h2>
-                        <span class="sec-en">FEATURED WINDOWPANES</span>
+                        <span class="sec-en">Featured Works</span>
                     </div>
                     <a href="featlis-apps" class="btn btn-sm">全10作品を見る →</a>
                 </div>
 
                 <div class="window-stage">
                     <div class="window-toolbar">
-                        <span>WINDOWPANE // 窓をクリックすると大きく展開・背景の波長も連動します</span>
-                        <span>OPEN: <strong id="windowActiveLabel">01 ClipFlyout v2.2</strong></span>
+                        <span>✦ ガラス柱をクリックすると大きく展開し、背景の光色も連動します</span>
+                        <span>表示中：<strong id="windowActiveLabel">01 ClipFlyout v2.2</strong></span>
                     </div>
 
                     <div class="window-panes">

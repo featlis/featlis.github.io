@@ -1,8 +1,8 @@
-# Featlis Portfolio — Unified Design System Specification (v4.2)
+# Featlis Portfolio — Unified Design System Specification (v5.0)
 
 > **Primary Axis**: Apple Human Interface Guidelines (Liquid Glass, Materials, Concentricity, Visual Hierarchy, Accessibility)  
 > **Synthesized Principles**: Microsoft Fluent 2 (4px spacing ramp, Acrylic/Mica layering), Google Material Design 3 (Surface Container elevation roles, Window Size Classes, Tonal CTA hierarchy), IBM Carbon (structured grid discipline), Atlassian Design System (8px vertical rhythm & breathing whitespace), Ant Design (structured dense data rows/tables).  
-> **Aesthetic Direction**: 可愛さ × 透明感 × 美しさ × さりげないかっこよさ × 高視認性（Prism & Window）
+> **Aesthetic Direction**: Luminous Glass Atelier — 可愛さ × 透明感 × 美しさ × ダイナミックな光リボン × 高視認性（Open-Air Hero + Floating Apple Liquid Glass Dock + Independent Crystal Pillars）
 
 ---
 
