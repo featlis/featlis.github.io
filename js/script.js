@@ -1,69 +1,63 @@
 /* ============================================================
-   Featlis's Portfolio — PRISM WINDOW v4 Interactive Controller
-   Features:
-     - 4-Scene Madoiro Atmosphere (asa / hiru / yuu / yoru) + FOUC-safe persistence
-     - 2-Blade Diagonal Slash PJAX Page Transitions + Fixed Head Meta Sync
-     - Expandable Architectural Windowpanes (mouse + keyboard accessible)
-     - Scroll-Driven Optical Wavelength Choreography + Manual Wave Controls
-     - Command Palette (<dialog>), Live GitHub Console, Filters, Copy, Accordion
+   Featlis's Portfolio — Madoiro Atelier Kinetic Engine (v6.0)
+   - 4-Scene Time Switcher (朝 / 昼 / 夕 / 夜) + Madoiro Swatch Sync
+   - Floating Bottom Liquid Glass Dock + Live Spectrum Gem Cycle
+   - Interactive Hero ClipFlyout Live Preview Chips
+   - Spatial Showcase Theatre Switcher (01–05) + Keyboard Arrows
+   - Subtle 3D Glass Tilt + VisionOS Specular Pointer Highlight
+   - Live GitHub Console + Ctrl+K Command Palette + PJAX
    ============================================================ */
 (function () {
     'use strict';
 
-    const reducedMql = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const darkMql = window.matchMedia('(prefers-color-scheme: dark)');
-    const isReduced = () => reducedMql.matches;
     const SCENES = ['asa', 'hiru', 'yuu', 'yoru'];
     const SCENE_LABELS = { asa: '朝', hiru: '昼', yuu: '夕', yoru: '夜' };
     const SCENE_POETIC = { asa: '朝露の窓', hiru: '晴天の窓', yuu: '桜昏の窓', yoru: '星夜の窓' };
+    const HUE_CYCLE = [null, 'cyan', 'sakura', 'mint', 'indigo'];
+    const HUE_NAMES = { auto: '自動', cyan: '蒼光', sakura: '桜光', mint: '若葉', indigo: '星藍' };
 
+    let toastTimer = null;
     let clockTimer = null;
+    let typingTimers = [];
     let countObserver = null;
     let revealObserver = null;
     let opticalObserver = null;
-    let typingTimers = [];
-    let navController = null;
     let lockedHue = null;
-    let lastRoute = location.pathname + location.search;
+    let isNavigating = false;
+
+    const isReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFileProtocol = () => location.protocol === 'file:';
 
     function resolveAppUrl(slug) {
-        if (location.protocol === 'file:') {
-            return slug === '/' ? './index.html' : './' + slug.replace(/^\//, '') + '.html';
-        }
-        return slug === '/' ? '/' : '/' + slug.replace(/^\//, '');
+        if (!slug || slug === './' || slug === 'index') return isFileProtocol() ? 'index.html' : './';
+        const [base, hash] = slug.split('#');
+        const target = isFileProtocol() ? `${base}.html` : base;
+        return hash ? `${target}#${hash}` : target;
     }
 
-    function getStorage(store, key) {
-        try { return store.getItem(key); } catch (e) { return null; }
-    }
-    function setStorage(store, key, val) {
-        try { store.setItem(key, val); } catch (e) { /* ignore */ }
-    }
-    function removeStorage(store, key) {
-        try { store.removeItem(key); } catch (e) { /* ignore */ }
-    }
+    function getStorage(store, key) { try { return store.getItem(key); } catch (e) { return null; } }
+    function setStorage(store, key, val) { try { store.setItem(key, val); } catch (e) { /* noop */ } }
+    function removeStorage(store, key) { try { store.removeItem(key); } catch (e) { /* noop */ } }
 
     function normalizePath(rawPath) {
-        let p = (rawPath || '/').replace(/\/+$/, '');
-        if (p === '' || p === '/index' || p === '/index.html') return '/';
-        return p.replace(/\.html$/, '');
+        let p = rawPath.split('?')[0].split('#')[0];
+        p = p.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
+        const seg = p.split('/').filter(Boolean).pop();
+        return seg || 'index';
     }
 
-    /* ---------- 4-Scene Time Atmosphere (asa / hiru / yuu / yoru) ---------- */
+    /* ---------- 4-Scene Time Switcher ---------- */
     function detectDefaultScene() {
-        if (darkMql.matches) return 'yoru';
+        const saved = getStorage(localStorage, 'scene');
+        if (SCENES.includes(saved)) return saved;
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'yoru';
         try {
-            const h = Number(new Intl.DateTimeFormat('en-US', {
-                timeZone: 'Asia/Tokyo',
-                hour: 'numeric',
-                hour12: false
-            }).format(new Date())) % 24;
-            if (h >= 11 && h < 16) return 'hiru';
-            if (h >= 16 && h < 19) return 'yuu';
+            const h = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', hour: 'numeric', hour12: false }).format(new Date())) % 24;
+            if (h >= 5 && h < 11) return 'asa';
+            if (h >= 11 && h < 17) return 'hiru';
+            if (h >= 17 && h < 20) return 'yuu';
             return 'asa';
-        } catch (e) {
-            return 'asa';
-        }
+        } catch (e) { return 'asa'; }
     }
 
     function applyScene(scene, persist = false) {
@@ -71,13 +65,9 @@
         const isDark = valid === 'yoru';
         document.documentElement.setAttribute('data-scene', valid);
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-        const meta = document.querySelector('meta[name="color-scheme"]');
-        if (meta) meta.setAttribute('content', isDark ? 'dark' : 'light');
-
-        if (persist) {
-            setStorage(localStorage, 'scene', valid);
-            setStorage(localStorage, 'theme', isDark ? 'dark' : 'light');
-        }
+        const metaCS = document.querySelector('meta[name="color-scheme"]');
+        if (metaCS) metaCS.content = isDark ? 'dark' : 'light';
+        if (persist) setStorage(localStorage, 'scene', valid);
 
         document.querySelectorAll('[data-scene-btn]').forEach((btn) => {
             const active = btn.getAttribute('data-scene-btn') === valid;
@@ -85,12 +75,13 @@
             btn.setAttribute('aria-pressed', String(active));
         });
 
+        const metaEl = document.getElementById('metaScene');
+        if (metaEl) metaEl.textContent = SCENE_POETIC[valid] || SCENE_LABELS[valid];
+
         if (window.OpticalBg) {
             window.OpticalBg.setScene(valid);
-            window.OpticalBg.pulse(0.5, 0.35);
+            window.OpticalBg.pulse(0.72, 0.14);
         }
-        const metaEl = document.getElementById('metaScene');
-        if (metaEl) metaEl.textContent = SCENE_POETIC[valid] || SCENE_LABELS[valid] || valid;
     }
 
     function cycleScene() {
@@ -100,127 +91,107 @@
         return next;
     }
 
-    function initScenes() {
-        const saved = getStorage(localStorage, 'scene');
-        const initial = SCENES.includes(saved) ? saved : detectDefaultScene();
-        applyScene(initial, false);
-
-        document.querySelectorAll('[data-scene-btn]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const target = btn.getAttribute('data-scene-btn');
-                if (target) {
-                    applyScene(target, true);
-                    showToast(`SCENE: ${SCENE_LABELS[target] || target}`);
-                }
-            });
+    function syncWaveButtons(hue) {
+        const key = hue || 'auto';
+        document.querySelectorAll('[data-wave-btn]').forEach((b) => {
+            const on = b.getAttribute('data-wave-btn') === key;
+            b.classList.toggle('on', on);
+            b.setAttribute('aria-pressed', String(on));
         });
+    }
 
-        darkMql.addEventListener('change', (e) => {
-            if (!getStorage(localStorage, 'scene')) {
-                applyScene(e.matches ? 'yoru' : detectDefaultScene(), false);
+    function setSpectrumHue(hue, toast = false) {
+        lockedHue = hue === 'auto' || !hue ? null : hue;
+        syncWaveButtons(lockedHue);
+        if (window.OpticalBg) {
+            window.OpticalBg.setHue(lockedHue);
+            window.OpticalBg.pulse(0.5, 0.52);
+        }
+        if (toast) {
+            const lbl = HUE_NAMES[lockedHue || 'auto'] || '自動';
+            showToast(`背景の光色を「${lbl}」に切替`);
+        }
+    }
+
+    function initGlobalChrome() {
+        applyScene(detectDefaultScene(), false);
+        document.addEventListener('click', (e) => {
+            const sBtn = e.target.closest('[data-scene-btn]');
+            if (sBtn) {
+                const target = sBtn.getAttribute('data-scene-btn');
+                applyScene(target, true);
+                showToast(`光景を「${SCENE_POETIC[target] || SCENE_LABELS[target]}」へ切替`);
+                return;
+            }
+            const dockHue = e.target.closest('#dockSpectrumBtn');
+            if (dockHue) {
+                const idx = HUE_CYCLE.indexOf(lockedHue);
+                const next = HUE_CYCLE[(idx + 1) % HUE_CYCLE.length];
+                setSpectrumHue(next, true);
             }
         });
     }
 
-    /* ---------- 2-Blade Diagonal Slash Curtain ---------- */
+    /* ---------- Silky Crystal Veil Transition (PJAX) ---------- */
     function fireSlash(onMidpoint) {
         const layer = document.getElementById('slashLayer');
-        if (!layer || isReduced()) {
-            if (typeof onMidpoint === 'function') onMidpoint();
-            return;
-        }
+        if (!layer || isReduced()) { if (onMidpoint) onMidpoint(); return; }
         layer.classList.remove('is-slashing');
         void layer.offsetWidth;
         layer.classList.add('is-slashing');
-        setTimeout(() => {
-            if (typeof onMidpoint === 'function') onMidpoint();
-        }, 190);
-        setTimeout(() => {
-            layer.classList.remove('is-slashing');
-        }, 540);
+        setTimeout(() => { if (onMidpoint) onMidpoint(); }, 230);
+        setTimeout(() => { layer.classList.remove('is-slashing'); }, 580);
     }
 
-    /* ---------- Toast Notification ---------- */
-    let toastTimer = null;
-    let toastReturnFocus = null;
-
+    /* ---------- Toast ---------- */
     function ensureToast() {
-        let region = document.getElementById('toastRegion');
-        if (!region) {
-            region = document.createElement('div');
-            region.id = 'toastRegion';
-            region.setAttribute('role', 'region');
-            region.setAttribute('aria-label', '通知');
-            document.body.appendChild(region);
-        }
-        let live = document.getElementById('toastLive');
-        if (!live) {
-            live = document.createElement('div');
-            live.id = 'toastLive';
-            live.className = 'sr-only';
-            live.setAttribute('aria-live', 'polite');
-            document.body.appendChild(live);
-        }
         let toast = document.getElementById('consoleToast');
-        if (!toast) {
-            toast = document.createElement('div');
-            toast.id = 'consoleToast';
-            toast.className = 'console-toast';
-            toast.setAttribute('popover', 'manual');
-            toast.setAttribute('role', 'status');
-
-            const msg = document.createElement('span');
-            msg.className = 'toast-msg';
-
-            const closeBtn = document.createElement('button');
-            closeBtn.type = 'button';
-            closeBtn.className = 'toast-close';
-            closeBtn.setAttribute('aria-label', '閉じる');
-            closeBtn.textContent = '×';
-            closeBtn.addEventListener('click', () => hideToast(true));
-
-            toast.append(msg, closeBtn);
-            region.appendChild(toast);
-        }
-        return { toast, live };
+        if (toast) return toast;
+        toast = document.createElement('div');
+        toast.id = 'consoleToast';
+        toast.className = 'console-toast';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
+        toast.setAttribute('aria-atomic', 'true');
+        if ('popover' in HTMLElement.prototype) toast.setAttribute('popover', 'manual');
+        const msg = document.createElement('span');
+        msg.className = 'toast-msg';
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'toast-close';
+        close.setAttribute('aria-label', '閉じる');
+        close.textContent = '×';
+        close.addEventListener('click', () => hideToast(true));
+        toast.append(msg, close);
+        (document.getElementById('toastRegion') || document.body).appendChild(toast);
+        return toast;
     }
 
     function hideToast(manual = false) {
+        if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
         const toast = document.getElementById('consoleToast');
         if (!toast) return;
-        const hadFocus = toast.contains(document.activeElement);
-        clearTimeout(toastTimer);
-        if ('popover' in HTMLElement.prototype && typeof toast.hidePopover === 'function') {
-            try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch (e) { /* ignore */ }
+        if (typeof toast.hidePopover === 'function') {
+            try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch (e) { /* noop */ }
         }
         toast.classList.remove('is-open');
-        if (manual && hadFocus && toastReturnFocus && toastReturnFocus.isConnected) {
-            toastReturnFocus.focus();
-        }
+        if (manual) toast.querySelector('.toast-msg').textContent = '';
     }
 
     function showToast(message) {
-        const palette = document.getElementById('palette');
-        if (palette && palette.open) return;
-
-        toastReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        const { toast, live } = ensureToast();
-        const msgEl = toast.querySelector('.toast-msg');
-        if (msgEl) msgEl.textContent = message;
-
-        if ('popover' in HTMLElement.prototype && typeof toast.showPopover === 'function') {
+        const toast = ensureToast();
+        const msg = toast.querySelector('.toast-msg');
+        msg.textContent = '';
+        requestAnimationFrame(() => { msg.textContent = message; });
+        if (typeof toast.showPopover === 'function') {
             try { if (!toast.matches(':popover-open')) toast.showPopover(); } catch (e) { toast.classList.add('is-open'); }
         } else {
             toast.classList.add('is-open');
         }
-        live.textContent = '';
-        requestAnimationFrame(() => { live.textContent = message; });
-
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => hideToast(false), 2600);
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => hideToast(false), 3200);
     }
 
-    /* ---------- Clipboard Copy ---------- */
     async function copyText(text) {
         if (navigator.clipboard && window.isSecureContext) {
             try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fallback */ }
@@ -228,8 +199,7 @@
         const ta = document.createElement('textarea');
         ta.value = text;
         ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
+        ta.style.cssText = 'position:fixed;left:-9999px;opacity:0;';
         document.body.appendChild(ta);
         ta.select();
         let ok = false;
@@ -244,19 +214,13 @@
             btn.dataset.copyBound = '1';
             const orig = btn.textContent;
             btn.addEventListener('click', async () => {
-                const val = btn.getAttribute('data-copy');
-                const label = btn.getAttribute('data-copy-label') || val;
-                if (!val) return;
-                const ok = await copyText(val);
+                const text = btn.getAttribute('data-copy') || '';
+                const ok = await copyText(text);
                 if (ok) {
                     btn.classList.add('copied');
-                    btn.textContent = 'コピー済み';
-                    setTimeout(() => {
-                        if (!btn.isConnected) return;
-                        btn.classList.remove('copied');
-                        btn.textContent = orig;
-                    }, 1800);
-                    showToast(`COPIED: ${label}`);
+                    btn.textContent = 'コピー完了';
+                    showToast(`コピーしました: ${text}`);
+                    setTimeout(() => { btn.classList.remove('copied'); btn.textContent = orig; }, 1600);
                 } else {
                     showToast('コピーに失敗しました');
                 }
@@ -264,39 +228,14 @@
         });
     }
 
-    /* ---------- Kinetic Title Typing ---------- */
+    /* ---------- Hero Clock, Capsule & Live Interactive Demos ---------- */
     function cleanupTyping() {
-        typingTimers.forEach((id) => clearTimeout(id));
+        typingTimers.forEach(clearTimeout);
         typingTimers = [];
     }
 
-    function initTyping() {
-        const el = document.getElementById('typedTitle');
-        if (!el) return;
-        const text = el.getAttribute('data-text') || el.textContent.trim();
-        if (isReduced()) { el.textContent = text; return; }
-        el.innerHTML = '<span class="typed"></span><span class="caret">_</span>';
-        const out = el.querySelector('.typed');
-        let i = 0;
-        const step = () => {
-            if (!el.isConnected) return;
-            out.textContent = text.slice(0, ++i);
-            if (i < text.length) {
-                typingTimers.push(setTimeout(step, 52));
-            } else {
-                typingTimers.push(setTimeout(() => {
-                    const c = el.querySelector('.caret');
-                    if (c) c.remove();
-                }, 2200));
-            }
-        };
-        typingTimers.push(setTimeout(step, 160));
-    }
-
-    /* ---------- JST Clock & Optical Wavelength Buttons ---------- */
-    function initHeroTelemetry() {
+    function initHeroInteractive() {
         const clockEl = document.getElementById('clock');
-        const greetEl = document.getElementById('jstGreeting');
         if (clockEl) {
             const fmt = new Intl.DateTimeFormat('ja-JP', {
                 timeZone: 'Asia/Tokyo',
@@ -305,19 +244,9 @@
                 second: '2-digit',
                 hour12: false
             });
-            const hourFmt = new Intl.DateTimeFormat('en-US', {
-                timeZone: 'Asia/Tokyo',
-                hour: 'numeric',
-                hour12: false
-            });
             const tick = () => {
                 if (!clockEl.isConnected) return;
-                const now = new Date();
-                clockEl.textContent = fmt.format(now) + ' JST';
-                if (greetEl) {
-                    const h = Number(hourFmt.format(now)) % 24;
-                    greetEl.textContent = h >= 5 && h < 11 ? 'Morning' : h >= 11 && h < 17 ? 'Daylight' : h >= 17 && h < 20 ? 'Twilight' : 'Nocturne';
-                }
+                clockEl.textContent = fmt.format(new Date()) + ' JST';
             };
             tick();
             clockTimer = setInterval(tick, 1000);
@@ -328,102 +257,141 @@
             capsule.dataset.capBound = '1';
             capsule.addEventListener('click', () => {
                 const next = cycleScene();
-                showToast(`光景を「${SCENE_POETIC[next] || SCENE_LABELS[next]}」へ切替`);
+                showToast(`光景を「${SCENE_POETIC[next]}」へ切替`);
             });
         }
 
-        // Wavelength preset buttons
-        const waveBtns = document.querySelectorAll('[data-wave-btn]');
-        waveBtns.forEach((btn) => {
+        // Wavelength gem buttons
+        document.querySelectorAll('[data-wave-btn]').forEach((btn) => {
             if (btn.dataset.waveBound === '1') return;
             btn.dataset.waveBound = '1';
             btn.addEventListener('click', () => {
-                const hue = btn.getAttribute('data-wave-btn');
-                lockedHue = hue === 'auto' ? null : hue;
-                waveBtns.forEach((b) => {
+                setSpectrumHue(btn.getAttribute('data-wave-btn'), false);
+            });
+        });
+
+        // Interactive Hero ClipFlyout Mini-Flyout Demo Chips!
+        const demoBtns = document.querySelectorAll('[data-cf-demo]');
+        const demoOut = document.getElementById('cfDemoOutput');
+        const demoLabel = document.getElementById('cfDemoType');
+        const DEMO_DATA = {
+            color: { type: 'Color · HEX → HSL', out: 'hsl(331°, 100%, 74%) · Contrast AAA', hue: 'sakura' },
+            unix:  { type: 'Timestamp · Unix → JST', out: '2026-12-27 15:42:00 +09:00', hue: 'cyan' },
+            wsl:   { type: 'Path · Win → WSL', out: '/mnt/c/Users/featlis/Projects', hue: 'mint' },
+            ocr:   { type: 'Image · Windows OCR', out: '「透明な手触りを、仕組みごとつくる。」', hue: 'indigo' }
+        };
+        demoBtns.forEach((btn) => {
+            if (btn.dataset.demoBound === '1') return;
+            btn.dataset.demoBound = '1';
+            btn.addEventListener('click', () => {
+                const key = btn.getAttribute('data-cf-demo');
+                const entry = DEMO_DATA[key];
+                if (!entry) return;
+                demoBtns.forEach((b) => {
                     const on = b === btn;
                     b.classList.toggle('on', on);
                     b.setAttribute('aria-pressed', String(on));
                 });
-                if (window.OpticalBg) {
-                    window.OpticalBg.setHue(lockedHue);
-                    window.OpticalBg.pulse(0.5, 0.4);
+                if (demoLabel) demoLabel.textContent = entry.type;
+                if (demoOut) demoOut.textContent = entry.out;
+                if (window.OpticalBg && !lockedHue) {
+                    window.OpticalBg.setHue(entry.hue);
+                    window.OpticalBg.pulse(0.74, 0.34);
                 }
             });
         });
     }
 
-    /* ---------- Expandable Architectural Windowpanes (04) ---------- */
-    function initWindowPanes() {
-        const panes = Array.from(document.querySelectorAll('.window-pane'));
-        if (!panes.length) return;
+    /* ---------- Spatial Showcase Theatre (01–05 Interactive Rail + Stage) ---------- */
+    function initShowcaseTheatre() {
+        const tabs = Array.from(document.querySelectorAll('[data-stage-tab]'));
+        const panels = Array.from(document.querySelectorAll('[data-stage-panel]'));
+        if (!tabs.length || !panels.length) return;
 
-        const activate = (targetPane, emitRipple = true) => {
-            panes.forEach((p) => {
-                const open = p === targetPane;
-                p.classList.toggle('is-open', open);
-                const spine = p.querySelector('.pane-spine');
-                if (spine) spine.setAttribute('aria-expanded', String(open));
+        const activate = (id, pulse = true) => {
+            tabs.forEach((t) => {
+                const on = t.getAttribute('data-stage-tab') === id;
+                t.classList.toggle('is-active', on);
+                t.setAttribute('aria-selected', String(on));
+                t.setAttribute('tabindex', on ? '0' : '-1');
             });
-            const hue = targetPane.getAttribute('data-hue');
-            if (window.OpticalBg && !lockedHue && hue) {
-                window.OpticalBg.setHue(hue);
+            let activeHue = null;
+            panels.forEach((p) => {
+                const on = p.getAttribute('data-stage-panel') === id;
+                p.classList.toggle('is-active', on);
+                p.hidden = !on;
+                if (on) activeHue = p.getAttribute('data-hue');
+            });
+            if (pulse && window.OpticalBg && !lockedHue && activeHue) {
+                window.OpticalBg.setHue(activeHue);
+                window.OpticalBg.pulse(0.62, 0.54);
             }
-            if (emitRipple && window.OpticalBg) {
-                const rect = targetPane.getBoundingClientRect();
-                const cx = (rect.left + rect.width * 0.5) / Math.max(window.innerWidth, 1);
-                const cy = (rect.top + rect.height * 0.5) / Math.max(window.innerHeight, 1);
-                window.OpticalBg.pulse(Math.min(1, Math.max(0, cx)), Math.min(1, Math.max(0, cy)));
-            }
-            const label = document.getElementById('windowActiveLabel');
-            const title = targetPane.getAttribute('data-pane-name');
-            if (label && title) label.textContent = title;
         };
 
-        panes.forEach((pane, idx) => {
-            if (pane.dataset.paneBound === '1') return;
-            pane.dataset.paneBound = '1';
-            pane.addEventListener('click', (e) => {
-                if (e.target.closest('a, button:not(.pane-spine)')) return;
-                if (!pane.classList.contains('is-open')) activate(pane, true);
+        tabs.forEach((tab, idx) => {
+            if (tab.dataset.tabBound === '1') return;
+            tab.dataset.tabBound = '1';
+            tab.addEventListener('click', () => activate(tab.getAttribute('data-stage-tab'), true));
+            tab.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    const next = tabs[(idx + 1) % tabs.length];
+                    activate(next.getAttribute('data-stage-tab'), true);
+                    next.focus();
+                } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+                    activate(prev.getAttribute('data-stage-tab'), true);
+                    prev.focus();
+                }
             });
-            const spine = pane.querySelector('.pane-spine');
-            if (spine) {
-                spine.addEventListener('keydown', (e) => {
-                    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-                        e.preventDefault();
-                        const next = panes[(idx + 1) % panes.length];
-                        activate(next, true);
-                        const s = next.querySelector('.pane-spine');
-                        if (s) s.focus();
-                    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-                        e.preventDefault();
-                        const prev = panes[(idx - 1 + panes.length) % panes.length];
-                        activate(prev, true);
-                        const s = prev.querySelector('.pane-spine');
-                        if (s) s.focus();
-                    }
-                });
-            }
         });
     }
 
-    /* ---------- Scroll Wavelength Choreography ---------- */
+    /* ---------- Scroll-Driven Optical Hue ---------- */
     function initOpticalScroll() {
         const chapters = document.querySelectorAll('[data-optical-hue]');
         if (!chapters.length || !('IntersectionObserver' in window) || !window.OpticalBg) return;
-
         opticalObserver = new IntersectionObserver((entries) => {
             if (lockedHue) return;
             entries.forEach((en) => {
-                if (en.isIntersecting) {
-                    const hue = en.target.getAttribute('data-optical-hue');
-                    window.OpticalBg.setHue(hue === 'auto' ? null : hue);
-                }
+                if (!en.isIntersecting) return;
+                const hue = en.target.getAttribute('data-optical-hue');
+                window.OpticalBg.setHue(hue === 'auto' ? null : hue);
             });
-        }, { rootMargin: '-32% 0px -48% 0px', threshold: 0.01 });
-
+        }, { threshold: 0.35 });
         chapters.forEach((c) => opticalObserver.observe(c));
+    }
+
+    /* ---------- VisionOS Specular Glass & Subtle 3D Tilt ---------- */
+    function initSpecularAndTilt() {
+        if (isReduced()) return;
+        const specEls = document.querySelectorAll('.dock-nav, .corner-pill, .glass-card, .hero-spotlight, .mini-bento-tile, .stage-canvas, .bot-bento-card, .work-panel, .plate, .page-hero');
+        specEls.forEach((el) => {
+            if (el.dataset.specBound === '1') return;
+            el.dataset.specBound = '1';
+            const hasTilt = el.hasAttribute('data-tilt');
+            el.addEventListener('pointermove', (e) => {
+                const rect = el.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
+                const px = (e.clientX - rect.left) / rect.width;
+                const py = (e.clientY - rect.top) / rect.height;
+                el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+                el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+                if (hasTilt) {
+                    const rx = (0.5 - py) * 5.5;
+                    const ry = (px - 0.5) * 5.5;
+                    el.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+                    el.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+                }
+            }, { passive: true });
+            if (hasTilt) {
+                el.addEventListener('pointerleave', () => {
+                    el.style.setProperty('--rx', '0deg');
+                    el.style.setProperty('--ry', '0deg');
+                }, { passive: true });
+            }
+        });
     }
 
     /* ---------- Count-up & Scroll Reveal ---------- */
@@ -431,31 +399,32 @@
         const nums = document.querySelectorAll('[data-count]');
         if (!nums.length) return;
         if (isReduced() || !('IntersectionObserver' in window)) {
-            nums.forEach((el) => { el.textContent = el.getAttribute('data-count'); });
+            nums.forEach((n) => { n.textContent = n.getAttribute('data-count'); });
             return;
         }
         countObserver = new IntersectionObserver((entries) => {
             entries.forEach((en) => {
                 if (!en.isIntersecting) return;
-                countObserver.unobserve(en.target);
-                const target = parseFloat(en.target.getAttribute('data-count'));
+                const el = en.target;
+                countObserver.unobserve(el);
+                const end = Number(el.getAttribute('data-count') || '0');
                 const t0 = performance.now();
-                const step = (now) => {
-                    if (!en.target.isConnected) return;
-                    const p = Math.min((now - t0) / 820, 1);
-                    en.target.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
-                    if (p < 1) requestAnimationFrame(step);
+                const dur = 680;
+                const run = (now) => {
+                    const k = Math.min(1, (now - t0) / dur);
+                    el.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3))));
+                    if (k < 1) requestAnimationFrame(run);
                 };
-                requestAnimationFrame(step);
+                requestAnimationFrame(run);
             });
-        }, { threshold: 0.4 });
+        }, { threshold: 0.35 });
         nums.forEach((n) => countObserver.observe(n));
     }
 
     function initReveal() {
-        const targets = document.querySelectorAll('.plate, .work-panel, .bot-strip, .split-2');
+        const targets = document.querySelectorAll('.bot-bento-card, .work-panel, .split-reveal');
         if (!targets.length || isReduced() || !('IntersectionObserver' in window)) return;
-        const cutoff = window.innerHeight * 0.96;
+        const cutoff = window.innerHeight * 0.98;
         const pending = [];
         targets.forEach((el) => {
             if (el.getBoundingClientRect().top > cutoff) {
@@ -489,9 +458,9 @@
                         b.classList.toggle('on', active);
                         b.setAttribute('aria-pressed', String(active));
                     });
-                    document.querySelectorAll(`[data-cat-group="${group}"]`).forEach((item) => {
+                    document.querySelectorAll(`[data-group="${group}"]`).forEach((item) => {
                         const cats = (item.getAttribute('data-cat') || '').split(/\s+/);
-                        item.style.display = (val === 'all' || cats.includes(val)) ? '' : 'none';
+                        item.hidden = !(val === 'all' || cats.includes(val));
                     });
                 });
             });
@@ -500,361 +469,277 @@
 
     /* ---------- Live GitHub Console ---------- */
     function renderGithubConsole(data) {
-        const reposEl = document.getElementById('ghRepos');
-        const starsEl = document.getElementById('ghStars');
-        const followersEl = document.getElementById('ghFollowers');
-        const barEl = document.getElementById('ghLangBar');
-        const legendEl = document.getElementById('ghLangLegend');
-        const listEl = document.getElementById('ghRepoList');
-        if (!reposEl || !barEl || !legendEl || !listEl) return;
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
+        setTxt('ghRepoCount', data.public_repos ?? 28);
+        setTxt('ghFollowers', data.followers ?? 24);
+        setTxt('ghStars', data.stars ?? 7);
 
-        if (typeof data.publicRepos === 'number') reposEl.textContent = String(data.publicRepos);
-        if (typeof data.totalStars === 'number' && starsEl) starsEl.textContent = String(data.totalStars);
-        if (typeof data.followers === 'number' && followersEl) followersEl.textContent = String(data.followers);
-
-        if (Array.isArray(data.langs) && data.langs.length) {
-            barEl.textContent = '';
-            legendEl.textContent = '';
-            const total = data.langs.reduce((s, l) => s + l.count, 0) || 1;
-            data.langs.forEach((item, idx) => {
-                const pct = Math.round((item.count / total) * 100);
+        const bar = document.getElementById('ghLangBar');
+        const legend = document.getElementById('ghLangLegend');
+        if (bar && legend && Array.isArray(data.langs) && data.langs.length) {
+            bar.innerHTML = '';
+            legend.innerHTML = '';
+            const total = data.langs.reduce((a, b) => a + b[1], 0) || 1;
+            data.langs.slice(0, 6).forEach(([lang, cnt], i) => {
+                const pct = Math.max(4, Math.round((cnt / total) * 100));
                 const seg = document.createElement('span');
-                seg.className = `gh-lang-seg seg-${idx % 6}`;
-                seg.style.width = `${(item.count / total) * 100}%`;
-                seg.title = `${item.name} ${pct}%`;
-                barEl.appendChild(seg);
-
-                const leg = document.createElement('span');
+                seg.className = `gh-lang-seg seg-${i}`;
+                seg.style.width = `${pct}%`;
+                seg.title = `${lang}: ${cnt}`;
+                bar.appendChild(seg);
+                const item = document.createElement('span');
                 const dot = document.createElement('i');
-                dot.className = `gh-lang-dot seg-${idx % 6}`;
-                leg.append(dot, document.createTextNode(`${item.name} ${pct}%`));
-                legendEl.appendChild(leg);
+                dot.className = `gh-lang-dot seg-${i}`;
+                item.append(dot, document.createTextNode(`${lang} ${pct}%`));
+                legend.appendChild(item);
             });
         }
 
-        if (Array.isArray(data.recentRepos) && data.recentRepos.length) {
-            listEl.textContent = '';
-            data.recentRepos.forEach((repo) => {
+        const list = document.getElementById('ghRecentRepos');
+        if (list && Array.isArray(data.recent) && data.recent.length) {
+            list.innerHTML = '';
+            data.recent.slice(0, 5).forEach((r) => {
                 const a = document.createElement('a');
                 a.className = 'gh-repo';
-                a.href = repo.url;
+                a.href = r.url;
                 a.target = '_blank';
                 a.rel = 'noopener noreferrer';
-
                 const name = document.createElement('span');
                 name.className = 'gh-repo-name';
-                name.textContent = repo.name;
+                name.textContent = r.name;
                 a.appendChild(name);
-
-                if (repo.lang) {
+                if (r.lang) {
                     const pill = document.createElement('span');
                     pill.className = 'gh-lang-pill';
-                    pill.textContent = repo.lang;
+                    pill.textContent = r.lang;
                     a.appendChild(pill);
                 }
-
-                const date = document.createElement('span');
-                date.className = 'gh-repo-date';
-                date.textContent = `${repo.updated} ↗`;
-                a.appendChild(date);
-
-                listEl.appendChild(a);
+                const dt = document.createElement('span');
+                dt.className = 'gh-repo-date';
+                dt.textContent = r.updated || '';
+                a.appendChild(dt);
+                list.appendChild(a);
             });
         }
     }
 
     async function initGithubConsole() {
-        const root = document.getElementById('ghConsole');
-        if (!root) return;
-        const cacheKey = 'ghConsoleV4';
-        try {
-            const raw = getStorage(sessionStorage, cacheKey);
-            if (raw) {
-                const cached = JSON.parse(raw);
-                if (cached && Date.now() - cached.ts < 10 * 60 * 1000) {
-                    renderGithubConsole(cached.data);
-                    return;
-                }
-            }
-        } catch (e) { /* ignore */ }
-
+        if (!document.getElementById('ghConsole')) return;
+        const CACHE_KEY = 'gh_console_v6';
+        const cachedRaw = getStorage(sessionStorage, CACHE_KEY);
+        if (cachedRaw) {
+            try {
+                const cached = JSON.parse(cachedRaw);
+                if (cached && Date.now() - cached.ts < 30 * 60 * 1000) { renderGithubConsole(cached.data); return; }
+            } catch (e) { removeStorage(sessionStorage, CACHE_KEY); }
+        }
         try {
             const [uRes, rRes] = await Promise.all([
-                fetch('https://api.github.com/users/featlis'),
-                fetch('https://api.github.com/users/featlis/repos?per_page=100&sort=pushed')
+                fetch('https://api.github.com/users/featlis', { headers: { Accept: 'application/vnd.github+json' } }),
+                fetch('https://api.github.com/users/featlis/repos?per_page=100&sort=pushed', { headers: { Accept: 'application/vnd.github+json' } })
             ]);
             if (!uRes.ok || !rRes.ok) return;
             const user = await uRes.json();
             const repos = await rRes.json();
             if (!Array.isArray(repos)) return;
-
-            const own = repos.filter((r) => !r.fork && !r.archived);
-            const totalStars = repos.reduce((s, r) => s + (r.stargazers_count || 0), 0);
-            const counts = new Map();
-            own.forEach((r) => {
-                if (r.language) counts.set(r.language, (counts.get(r.language) || 0) + 1);
+            const langMap = {};
+            let stars = 0;
+            repos.forEach((r) => {
+                if (r.fork) return;
+                stars += r.stargazers_count || 0;
+                if (r.language) langMap[r.language] = (langMap[r.language] || 0) + 1;
             });
-            const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
-            const topLangs = sorted.slice(0, 4).map(([name, count]) => ({ name, count }));
-            const other = sorted.slice(4).reduce((s, [, c]) => s + c, 0);
-            if (other > 0) topLangs.push({ name: 'Other', count: other });
-
-            const recentRepos = own.slice(0, 4).map((r) => ({
+            const langs = Object.entries(langMap).sort((a, b) => b[1] - a[1]);
+            const recent = repos.filter((r) => !r.fork).slice(0, 5).map((r) => ({
                 name: r.name,
-                lang: r.language || null,
-                updated: (r.pushed_at || r.updated_at || '').slice(0, 10),
-                url: r.html_url
+                url: r.html_url,
+                lang: r.language || '',
+                updated: (r.pushed_at || '').slice(0, 10)
             }));
-
-            const data = {
-                publicRepos: user.public_repos,
-                followers: user.followers,
-                totalStars,
-                langs: topLangs,
-                recentRepos
-            };
-            if (root.isConnected) renderGithubConsole(data);
-            setStorage(sessionStorage, cacheKey, JSON.stringify({ ts: Date.now(), data }));
-        } catch (e) {
-            /* Keep static fallback */
-        }
+            const data = { public_repos: user.public_repos, followers: user.followers, stars, langs, recent };
+            setStorage(sessionStorage, CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+            renderGithubConsole(data);
+        } catch (e) { /* keep static fallback */ }
     }
 
-    /* ---------- Command Palette (<dialog>) ---------- */
+    /* ---------- Command Palette (Ctrl+K) ---------- */
+    let paletteSel = 0;
+    let paletteItems = [];
+
     function buildPaletteItems() {
         return [
-            { type: 'link', label: 'トップ (Portfolio)', href: resolveAppUrl('/'), hint: 'PAGE', kw: 'home top index' },
-            { type: 'link', label: 'アプリ・OS・ツール一覧', href: resolveAppUrl('featlis-apps'), hint: 'PAGE', kw: 'apps windows android os madoiro phylona botdeck equake' },
-            { type: 'link', label: 'Discord Bot 配布ページ', href: resolveAppUrl('featlis-discordbot'), hint: 'PAGE', kw: 'bot discord ocr translate' },
-            { type: 'link', label: 'ClipFlyout v2.2 詳細・配布', href: resolveAppUrl('clipflyout'), hint: 'APP', kw: 'clipboard ocr wsl' },
-            { type: 'link', label: 'Project Tsubomi（つぼみ）', href: resolveAppUrl('tsubomi'), hint: 'AI', kw: 'ai tsubomi つぼみ' },
-            { type: 'link', label: 'TwitterTranslateBOT', href: resolveAppUrl('twitter-translate-bot'), hint: 'BOT', kw: 'translate twitter x' },
-            { type: 'link', label: 'FindTrends（トレンド検索 Bot）', href: resolveAppUrl('find-trends'), hint: 'BOT', kw: 'trends news' },
-            { type: 'link', label: 'TimeSignal（時報 Bot）', href: resolveAppUrl('time-signal'), hint: 'BOT', kw: 'time signal' },
-            { type: 'link', label: 'PrintTweet（ツイート画像化 Bot）', href: resolveAppUrl('print-tweet'), hint: 'BOT', kw: 'tweet print' },
-            { type: 'action', label: '時間帯シーン切替（朝 → 昼 → 夕 → 夜）', action: 'cycle-scene', hint: 'SCENE', kw: 'theme dark light scene 朝 昼 夕 夜' },
-            { type: 'action', label: 'Discord ID をコピー (featlis)', action: 'copy-discord', hint: 'CMD', kw: 'discord id copy コピー' },
-            { type: 'action', label: 'ページの先頭へ戻る', action: 'scroll-top', hint: 'CMD', kw: 'top scroll 先頭' },
-            { type: 'link', label: 'GitHub (@featlis)', href: 'https://github.com/featlis', hint: 'EXT', ext: true, kw: 'github' },
-            { type: 'link', label: 'GitHub Sponsors', href: 'https://github.com/sponsors/featlis', hint: 'EXT', ext: true, kw: 'sponsor support' }
+            { label: 'トップ（Madoiro Atelier）', kw: 'home top index トップ ホーム', url: resolveAppUrl('./'), hint: 'PAGE' },
+            { label: 'アプリ・OS一覧（全10作品）', kw: 'apps os madoiro phylona botdeck equake ocr アプリ', url: resolveAppUrl('featlis-apps'), hint: 'PAGE' },
+            { label: 'ClipFlyout v2.2（Windows 11）', kw: 'clipflyout clipboard ocr wsl fluent クリップボード', url: resolveAppUrl('clipflyout'), hint: 'APP' },
+            { label: 'Project Tsubomi（ボトムアップ型AI）', kw: 'tsubomi ai phase3 android つぼみ', url: resolveAppUrl('tsubomi'), hint: 'AI' },
+            { label: 'Discord Bot 一覧（5種）', kw: 'discord bot list ボット', url: resolveAppUrl('featlis-discordbot'), hint: 'PAGE' },
+            { label: 'TwitterTranslateBOT', kw: 'twitter x translate bot 翻訳', url: resolveAppUrl('twitter-translate-bot'), hint: 'BOT' },
+            { label: 'FindTrends（トレンド監視Bot）', kw: 'trends graph トレンド', url: resolveAppUrl('find-trends'), hint: 'BOT' },
+            { label: 'TimeSignal（自動時報Bot）', kw: 'time signal 時報', url: resolveAppUrl('time-signal'), hint: 'BOT' },
+            { label: 'PrintTweet（ツイート画像化Bot）', kw: 'print tweet 画像化', url: resolveAppUrl('print-tweet'), hint: 'BOT' },
+            { label: '光景を切替（朝 → 昼 → 夕 → 夜）', kw: 'scene theme dark light 朝 昼 夕 夜 光景', action: 'scene', hint: 'SCENE' },
+            { label: '背景の光色スペクトル切替', kw: 'color hue spectrum 蒼 桜 若葉 星藍', action: 'hue', hint: 'OPTICAL' },
+            { label: 'GitHub (@featlis)', kw: 'github repo ソース', url: 'https://github.com/featlis', ext: true, hint: 'EXT' },
+            { label: 'X / Twitter (@featlis)', kw: 'x twitter contact 連絡', url: 'https://x.com/featlis', ext: true, hint: 'EXT' },
+            { label: 'GitHub Sponsors で応援', kw: 'sponsor 支援 応援', url: 'https://github.com/sponsors/featlis', ext: true, hint: 'EXT' }
         ];
     }
 
-    let paletteSel = 0;
-
     function runPaletteAction(action) {
-        closePalette();
-        if (action === 'cycle-scene') {
+        if (action === 'scene') {
             const next = cycleScene();
-            showToast(`SCENE: ${SCENE_LABELS[next] || next}`);
-        } else if (action === 'copy-discord') {
-            copyText('featlis').then((ok) => {
-                showToast(ok ? 'COPIED: Discord ID (featlis)' : 'コピーに失敗しました');
-            });
-        } else if (action === 'scroll-top') {
-            window.scrollTo({ top: 0, behavior: isReduced() ? 'auto' : 'smooth' });
+            showToast(`光景を「${SCENE_POETIC[next]}」へ切替`);
+        } else if (action === 'hue') {
+            const idx = HUE_CYCLE.indexOf(lockedHue);
+            setSpectrumHue(HUE_CYCLE[(idx + 1) % HUE_CYCLE.length], true);
         }
-    }
-
-    function updatePaletteSelection(list, nextSel) {
-        const rows = list.querySelectorAll('.palette-row');
-        if (!rows.length) return;
-        paletteSel = (nextSel + rows.length) % rows.length;
-        rows.forEach((row, i) => {
-            const active = i === paletteSel;
-            row.classList.toggle('sel', active);
-            row.setAttribute('aria-selected', String(active));
-        });
-        rows[paletteSel].scrollIntoView({ block: 'nearest' });
     }
 
     function renderPalette(q) {
         const list = document.getElementById('paletteList');
         if (!list) return;
-        const query = q.trim().toLowerCase();
-        const items = buildPaletteItems().filter((it) => {
-            if (!query) return true;
-            return it.label.toLowerCase().includes(query) ||
-                it.hint.toLowerCase().includes(query) ||
-                (it.kw && it.kw.toLowerCase().includes(query));
-        });
-        list.textContent = '';
-        if (!items.length) {
-            paletteSel = 0;
+        const term = (q || '').trim().toLowerCase();
+        const all = buildPaletteItems();
+        paletteItems = term ? all.filter((it) => `${it.label} ${it.kw}`.toLowerCase().includes(term)) : all;
+        paletteSel = 0;
+        list.innerHTML = '';
+        if (!paletteItems.length) {
             const empty = document.createElement('div');
             empty.className = 'palette-empty';
-            empty.textContent = '見つかりませんでした';
+            empty.textContent = '一致する項目がありません';
             list.appendChild(empty);
             return;
         }
-        paletteSel = Math.min(paletteSel, items.length - 1);
-        items.forEach((it, i) => {
-            const el = document.createElement(it.type === 'action' ? 'button' : 'a');
-            el.className = 'palette-row' + (i === paletteSel ? ' sel' : '');
-            el.setAttribute('role', 'option');
-            el.setAttribute('aria-selected', String(i === paletteSel));
-
-            if (it.type === 'action') {
-                el.type = 'button';
-                el.addEventListener('click', () => runPaletteAction(it.action));
-            } else {
-                el.href = it.href;
-                if (it.ext) {
-                    el.target = '_blank';
-                    el.rel = 'noopener noreferrer';
-                    el.dataset.pjaxSkip = '1';
-                }
+        paletteItems.forEach((it, idx) => {
+            const el = document.createElement(it.url ? 'a' : 'button');
+            el.className = 'palette-row' + (idx === 0 ? ' sel' : '');
+            if (it.url) {
+                el.href = it.url;
+                if (it.ext) { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
                 el.addEventListener('click', () => closePalette());
+            } else {
+                el.type = 'button';
+                el.addEventListener('click', () => { closePalette(); runPaletteAction(it.action); });
             }
-
-            const bar = document.createElement('span');
-            bar.className = 'p-bar';
-            const hint = document.createElement('span');
-            hint.className = 'hint';
-            hint.textContent = it.hint;
-            el.append(bar, document.createTextNode(it.label), hint);
+            const bar = document.createElement('span'); bar.className = 'p-bar';
+            const lbl = document.createElement('span'); lbl.textContent = it.label;
+            const hint = document.createElement('span'); hint.className = 'hint'; hint.textContent = it.hint;
+            el.append(bar, lbl, hint);
             list.appendChild(el);
         });
     }
 
     function openPalette() {
-        const p = document.getElementById('palette');
-        if (!p) return;
-        if (!p.open) {
-            if (typeof p.showModal === 'function') p.showModal();
-            else p.setAttribute('open', '');
-        }
-        paletteSel = 0;
+        const dlg = document.getElementById('palette');
         const input = document.getElementById('paletteInput');
-        if (input) {
-            input.value = '';
-            renderPalette('');
-            setTimeout(() => input.focus(), 20);
+        if (!dlg) return;
+        renderPalette('');
+        if (typeof dlg.showModal === 'function') {
+            if (!dlg.open) dlg.showModal();
+        } else {
+            dlg.setAttribute('open', '');
         }
+        if (input) { input.value = ''; requestAnimationFrame(() => input.focus()); }
     }
 
     function closePalette() {
-        const p = document.getElementById('palette');
-        if (!p || !p.open) return;
-        if (typeof p.close === 'function') p.close();
-        else p.removeAttribute('open');
+        const dlg = document.getElementById('palette');
+        if (!dlg) return;
+        if (typeof dlg.close === 'function') { if (dlg.open) dlg.close(); }
+        else dlg.removeAttribute('open');
     }
 
     function initPalette() {
-        const p = document.getElementById('palette');
-        if (!p) return;
+        const dlg = document.getElementById('palette');
         const input = document.getElementById('paletteInput');
-        const list = document.getElementById('paletteList');
+        const btn = document.getElementById('paletteBtn');
         const closeBtn = document.getElementById('paletteClose');
-
-        if (input && list) {
-            input.addEventListener('input', () => { paletteSel = 0; renderPalette(input.value); });
+        if (btn) btn.addEventListener('click', openPalette);
+        if (closeBtn) closeBtn.addEventListener('click', closePalette);
+        if (dlg) dlg.addEventListener('click', (e) => { if (e.target === dlg) closePalette(); });
+        if (input) {
+            input.addEventListener('input', () => renderPalette(input.value));
             input.addEventListener('keydown', (e) => {
-                if (e.isComposing || e.keyCode === 229) return;
-                const rows = list.querySelectorAll('.palette-row');
-                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                const list = document.getElementById('paletteList');
+                if (!list || !paletteItems.length) return;
+                if (e.key === 'ArrowDown') {
                     e.preventDefault();
-                    if (!rows.length) return;
-                    updatePaletteSelection(list, paletteSel + (e.key === 'ArrowDown' ? 1 : -1));
+                    paletteSel = (paletteSel + 1) % paletteItems.length;
+                    list.querySelectorAll('.palette-row').forEach((r, i) => r.classList.toggle('sel', i === paletteSel));
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    paletteSel = (paletteSel - 1 + paletteItems.length) % paletteItems.length;
+                    list.querySelectorAll('.palette-row').forEach((r, i) => r.classList.toggle('sel', i === paletteSel));
                 } else if (e.key === 'Enter') {
-                    e.preventDefault();
-                    const cur = list.querySelector('.palette-row.sel');
-                    if (cur) cur.click();
+                    const row = list.querySelectorAll('.palette-row')[paletteSel];
+                    if (row) { e.preventDefault(); row.click(); }
                 }
             });
         }
-        if (closeBtn) closeBtn.addEventListener('click', closePalette);
-
-        if (!('closedBy' in HTMLDialogElement.prototype)) {
-            p.addEventListener('click', (event) => {
-                if (event.target !== p) return;
-                const rect = p.getBoundingClientRect();
-                const inside = rect.top <= event.clientY && event.clientY <= rect.top + rect.height &&
-                    rect.left <= event.clientX && event.clientX <= rect.left + rect.width;
-                if (!inside) closePalette();
-            });
-        }
-
-        const btn = document.getElementById('paletteBtn');
-        if (btn) btn.addEventListener('click', openPalette);
-
         document.addEventListener('keydown', (e) => {
             if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
                 e.preventDefault();
-                if (p.open) closePalette();
-                else openPalette();
+                if (dlg && dlg.open) closePalette(); else openPalette();
             }
         });
     }
 
-    /* ---------- Chrome, Scroll Progress, Accordion ---------- */
+    /* ---------- Scroll UI & Active Navigation (Top + Floating Bottom Dock) ---------- */
     function updateScrollUi() {
         const bar = document.getElementById('progressBar');
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar) bar.style.width = `${h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0}%`;
         const toTop = document.getElementById('toTop');
-        const h = document.documentElement;
-        const max = h.scrollHeight - h.clientHeight;
-        if (bar) bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
-        if (toTop) toTop.classList.toggle('show', h.scrollTop > 420);
+        if (toTop) toTop.classList.toggle('show', window.scrollY > 360);
     }
 
     function updateActiveNav(urlStr = location.href) {
-        let curPath = '/';
-        try { curPath = normalizePath(new URL(urlStr, location.href).pathname); }
-        catch (e) { curPath = normalizePath(location.pathname); }
-        const botSubs = ['/find-trends', '/print-tweet', '/time-signal', '/twitter-translate-bot'];
-        const isBotSub = botSubs.includes(curPath);
-
-        document.querySelectorAll('.topbar nav a').forEach((a) => {
-            a.classList.remove('now');
-            a.removeAttribute('aria-current');
-            const href = a.getAttribute('href');
-            if (!href) return;
-            let targetPath = '/';
-            try { targetPath = normalizePath(new URL(href, location.href).pathname); } catch (e) { return; }
-            if (targetPath === curPath) {
-                a.classList.add('now');
-                a.setAttribute('aria-current', 'page');
-            } else if (isBotSub && targetPath === '/featlis-discordbot') {
-                a.classList.add('now');
-            }
+        const curKey = normalizePath(new URL(urlStr, location.href).pathname);
+        const botPages = ['featlis-discordbot', 'twitter-translate-bot', 'find-trends', 'time-signal', 'print-tweet'];
+        const navLinks = Array.from(document.querySelectorAll('.dock-nav a, .topbar nav a'));
+        const hasMatch = navLinks.some((a) => {
+            const targetKey = normalizePath(new URL(a.getAttribute('href') || './', location.href).pathname);
+            return targetKey === curKey || (targetKey === 'featlis-discordbot' && botPages.includes(curKey));
+        });
+        if (hasMatch) {
+            navLinks.forEach((a) => {
+                const targetKey = normalizePath(new URL(a.getAttribute('href') || './', location.href).pathname);
+                const active = targetKey === curKey || (targetKey === 'featlis-discordbot' && botPages.includes(curKey));
+                a.classList.toggle('now', active);
+                if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+            });
+        }
+        document.querySelectorAll('.side-nav a').forEach((a) => {
+            const targetKey = normalizePath(new URL(a.getAttribute('href') || './', location.href).pathname);
+            a.classList.toggle('active', targetKey === curKey);
         });
     }
 
+    /* ---------- Accordion Toggle (Tsubomi) ---------- */
     function syncAccordionBtn(accordion) {
         if (!accordion || !accordion.id) return;
-        const btn = document.querySelector(`[commandfor="${CSS.escape(accordion.id)}"][command="--toggle-all"]`);
+        const btn = document.querySelector(`[command="--toggle-all"][commandfor="${accordion.id}"]`);
         if (!btn) return;
         const items = accordion.querySelectorAll(':scope > details');
-        btn.setAttribute('aria-expanded', String(items.length > 0 && Array.prototype.every.call(items, (d) => d.open)));
+        btn.setAttribute('aria-expanded', String(items.length > 0 && Array.from(items).every((d) => d.open)));
     }
 
     function initAccordionOnce() {
-        const toggleAll = (container, trigger) => {
-            if (!container || !trigger) return;
-            const expand = trigger.getAttribute('aria-expanded') !== 'true';
-            for (const d of container.querySelectorAll(':scope > details')) d.open = expand;
-            syncAccordionBtn(container);
-        };
-        document.addEventListener('command', (e) => {
-            if (e.command !== '--toggle-all') return;
-            toggleAll(e.target, e.source);
-        }, { capture: true });
-        if (!Object.hasOwn(HTMLButtonElement.prototype, 'commandForElement')) {
-            document.addEventListener('click', (e) => {
-                const btn = e.target.closest('button[command="--toggle-all"][commandfor]');
-                if (!btn) return;
-                toggleAll(document.getElementById(btn.getAttribute('commandfor')), btn);
-            });
-        }
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('[command="--toggle-all"][commandfor]');
+            if (!btn) return;
+            const acc = document.getElementById(btn.getAttribute('commandfor'));
+            if (!acc) return;
+            const openAll = btn.getAttribute('aria-expanded') !== 'true';
+            acc.querySelectorAll(':scope > details').forEach((d) => { d.open = openAll; });
+            syncAccordionBtn(acc);
+        });
         document.addEventListener('toggle', (e) => {
-            const d = e.target;
-            if (!(d instanceof HTMLDetailsElement)) return;
-            const acc = d.parentElement;
-            if (acc && acc.classList.contains('phase-accordion')) syncAccordionBtn(acc);
-        }, { capture: true });
+            if (e.target && e.target.matches('.phase-accordion > details')) syncAccordionBtn(e.target.parentElement);
+        }, true);
     }
 
-    /* ---------- Page Lifecycle ---------- */
+    /* ---------- Page Lifecycle & PJAX ---------- */
     function cleanupPage() {
         if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
         if (countObserver) { countObserver.disconnect(); countObserver = null; }
@@ -863,30 +748,11 @@
         cleanupTyping();
     }
 
-    /* ---------- VisionOS / Liquid Glass Specular Pointer Reflection ---------- */
-    function initSpecularGlass() {
-        if (isReduced()) return;
-        const els = document.querySelectorAll('.topbar, .hero-dock, .window-pane, .work-panel, .plate, .bot-strip-row, .split-cell, .page-hero');
-        els.forEach((el) => {
-            if (el.dataset.specBound === '1') return;
-            el.dataset.specBound = '1';
-            el.addEventListener('pointermove', (e) => {
-                const rect = el.getBoundingClientRect();
-                if (!rect.width || !rect.height) return;
-                const x = ((e.clientX - rect.left) / rect.width) * 100;
-                const y = ((e.clientY - rect.top) / rect.height) * 100;
-                el.style.setProperty('--mx', x.toFixed(1) + '%');
-                el.style.setProperty('--my', y.toFixed(1) + '%');
-            }, { passive: true });
-        });
-    }
-
     function initPage() {
-        initTyping();
-        initHeroTelemetry();
-        initWindowPanes();
+        initHeroInteractive();
+        initShowcaseTheatre();
         initOpticalScroll();
-        initSpecularGlass();
+        initSpecularAndTilt();
         initCounts();
         initFilters();
         initCopyButtons();
@@ -896,123 +762,114 @@
 
         const y = document.getElementById('year');
         if (y) y.textContent = String(new Date().getFullYear());
+        const metaEl = document.getElementById('metaScene');
+        if (metaEl) {
+            const cur = document.documentElement.getAttribute('data-scene') || 'asa';
+            metaEl.textContent = SCENE_POETIC[cur] || SCENE_LABELS[cur];
+        }
 
-        // Set page-specific hue if not locked
         if (window.OpticalBg && !lockedHue) {
             const pageHue = document.body.getAttribute('data-page-hue');
             window.OpticalBg.setHue(pageHue || null);
         }
     }
 
-    /* ---------- PJAX with 2-Blade Diagonal Slash & Complete Meta Sync ---------- */
     function syncHeadMeta(doc) {
         const copyAttr = (sel, attr) => {
             const src = doc.querySelector(sel);
             const dst = document.querySelector(sel);
             if (src && dst) dst.setAttribute(attr, src.getAttribute(attr) || '');
         };
+        document.title = doc.title;
         copyAttr('meta[name="description"]', 'content');
+        copyAttr('link[rel="canonical"]', 'href');
         copyAttr('meta[property="og:title"]', 'content');
         copyAttr('meta[property="og:description"]', 'content');
         copyAttr('meta[property="og:url"]', 'content');
         copyAttr('meta[property="og:image"]', 'content');
         copyAttr('meta[name="twitter:image"]', 'content');
-        copyAttr('link[rel="canonical"]', 'href');
     }
 
     async function loadPage(url, push = true) {
-        if (navController) navController.abort();
-        navController = new AbortController();
-        const signal = navController.signal;
-
+        if (isNavigating) return;
+        isNavigating = true;
         try {
-            const res = await fetch(url, { signal });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const res = await fetch(url, { credentials: 'same-origin' });
+            if (!res.ok) { location.href = url; return; }
             const html = await res.text();
-            if (signal.aborted) return;
-
             const doc = new DOMParser().parseFromString(html, 'text/html');
-            const newContainer = doc.querySelector('.container');
-            const curContainer = document.querySelector('.container');
-            if (!newContainer || !curContainer) throw new Error('container missing');
+            const nextMain = doc.querySelector('main#main');
+            const curMain = document.querySelector('main#main');
+            if (!nextMain || !curMain) { location.href = url; return; }
 
-            const swap = () => {
+            const targetUrl = new URL(url, location.href);
+            if (push) history.pushState({ url: targetUrl.href }, '', targetUrl.href);
+
+            fireSlash(() => {
                 cleanupPage();
-                // Push URL BEFORE replacing DOM so relative images/links resolve against the new path
-                if (push) history.pushState({ pjax: true }, '', url);
-                lastRoute = location.pathname + location.search;
-
-                curContainer.replaceWith(newContainer);
-                document.title = doc.title;
+                syncHeadMeta(doc);
                 document.body.className = doc.body.className;
                 const hue = doc.body.getAttribute('data-page-hue');
                 if (hue) document.body.setAttribute('data-page-hue', hue);
                 else document.body.removeAttribute('data-page-hue');
-                syncHeadMeta(doc);
 
-                updateActiveNav(location.href);
-                if (location.hash) {
-                    const target = document.getElementById(location.hash.slice(1));
-                    if (target) target.scrollIntoView({ behavior: 'auto' });
-                    else window.scrollTo(0, 0);
+                curMain.replaceWith(nextMain);
+                updateActiveNav(targetUrl.href);
+                if (targetUrl.hash) {
+                    const anchor = document.getElementById(targetUrl.hash.slice(1));
+                    if (anchor) anchor.scrollIntoView({ behavior: 'auto' }); else window.scrollTo(0, 0);
                 } else {
                     window.scrollTo(0, 0);
                 }
-                updateScrollUi();
                 initPage();
-
-                const main = document.querySelector('main');
-                if (main) {
-                    main.setAttribute('tabindex', '-1');
-                    main.focus({ preventScroll: true });
+                updateScrollUi();
+                const focusTarget = document.querySelector('main#main');
+                if (focusTarget) {
+                    focusTarget.setAttribute('tabindex', '-1');
+                    focusTarget.focus({ preventScroll: true });
                 }
-            };
-
-            fireSlash(swap);
+            });
         } catch (e) {
-            if (e && e.name === 'AbortError') return;
-            window.location.href = url;
+            location.href = url;
+        } finally {
+            setTimeout(() => { isNavigating = false; }, 420);
         }
     }
 
     function initPjax() {
+        if (isFileProtocol()) return;
         document.addEventListener('click', (e) => {
             if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-            const a = e.target.closest('a');
-            if (!a) return;
-            const href = a.getAttribute('href');
-            if (!href || a.getAttribute('target') === '_blank' || a.hasAttribute('download') || a.dataset.pjaxSkip === '1') return;
-            if (href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
-            if (location.protocol === 'file:') return;
-
-            let target;
-            try { target = new URL(href, location.href); } catch (err) { return; }
-            if (target.origin !== location.origin) return;
-            if (target.pathname === location.pathname && target.search === location.search && target.hash) return;
-
+            const a = e.target.closest('a[href]');
+            if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+            const raw = a.getAttribute('href') || '';
+            if (!raw || raw.startsWith('#') || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
+            const u = new URL(a.href, location.href);
+            if (u.origin !== location.origin) return;
+            if (normalizePath(u.pathname) === normalizePath(location.pathname)) {
+                if (u.hash) return;
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: isReduced() ? 'auto' : 'smooth' });
+                return;
+            }
             e.preventDefault();
-            loadPage(target.href, true);
+            loadPage(u.href, true);
         });
-
-        window.addEventListener('popstate', () => {
-            const nextRoute = location.pathname + location.search;
-            if (nextRoute === lastRoute) return;
-            loadPage(location.href, false);
-        });
+        window.addEventListener('popstate', () => loadPage(location.href, false));
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-        initScenes();
-        initPalette();
-        initAccordionOnce();
-        window.addEventListener('scroll', updateScrollUi, { passive: true });
-        const toTop = document.getElementById('toTop');
-        if (toTop) {
-            toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: isReduced() ? 'auto' : 'smooth' }));
-        }
-        updateScrollUi();
-        updateActiveNav(location.href);
-        initPage();
-        initPjax();
-    });
+    /* ---------- Boot ---------- */
+    initGlobalChrome();
+    initPalette();
+    initAccordionOnce();
+    initPjax();
+    updateActiveNav();
+    initPage();
+    updateScrollUi();
+
+    const toTop = document.getElementById('toTop');
+    if (toTop) {
+        toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: isReduced() ? 'auto' : 'smooth' }));
+    }
+    window.addEventListener('scroll', updateScrollUi, { passive: true });
 })();

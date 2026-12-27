@@ -16,8 +16,8 @@
     <meta property="og:image" content="https://featlis.github.io/assets/ogp.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://featlis.github.io/assets/ogp.png">
-    <link rel="icon" type="image/png" href="./favicon.png?v=4">
-    <link rel="apple-touch-icon" href="./favicon.png?v=4">
+    <link rel="icon" type="image/png" href="./favicon.png?v=6">
+    <link rel="apple-touch-icon" href="./favicon.png?v=6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -34,16 +34,16 @@
     </div>
     <div id="progressBar"></div>
 
-    <header class="topbar">
-        <a class="logo" href="./"><span class="logo-slash" aria-hidden="true"><i></i><i></i></span>Featlis</a>
-        <nav aria-label="メインメニュー">
-            <a href="./">トップ</a>
-            <a href="featlis-apps">アプリ・OS</a>
-            <a href="featlis-discordbot">Discord Bot</a>
-            <a href="clipflyout">ClipFlyout</a>
-            <a href="tsubomi">Tsubomi</a>
-        </nav>
-        <div class="topbar-tools">
+    <!-- Minimal Floating Top Corner Ornaments -->
+    <header class="corner-bar">
+        <div class="corner-pill">
+            <a class="brand-link" href="./">
+                <span class="brand-gem" aria-hidden="true">✦</span>
+                <span>Featlis</span>
+                <span class="brand-ruby">創造の窓辺</span>
+            </a>
+        </div>
+        <div class="corner-pill corner-pill-tools">
             <div class="scene-switch" role="group" aria-label="時間帯シーン切替">
                 <button type="button" data-scene-btn="asa" aria-pressed="true">朝</button>
                 <button type="button" data-scene-btn="hiru" aria-pressed="false">昼</button>
@@ -51,7 +51,7 @@
                 <button type="button" data-scene-btn="yoru" aria-pressed="false">夜</button>
             </div>
             <button class="tbtn" id="paletteBtn" type="button" aria-haspopup="dialog" aria-controls="palette">
-                <span class="kbd-desktop">Ctrl K</span><span class="kbd-mobile">移動</span>
+                <span class="kbd-desktop">Ctrl K</span><span class="kbd-mobile">検索</span>
             </button>
         </div>
     </header>
@@ -100,13 +100,13 @@
 
                 <div class="catalog-grid">
                     <!-- 1: ClipFlyout -->
-                    <article class="work-panel" id="clipflyout" data-cat-group="apps" data-cat="windows" style="--panel-accent: var(--c-cyan-bright);">
+                    <article class="work-panel work-panel-wide" id="clipflyout" data-cat-group="apps" data-cat="windows" style="--panel-accent: var(--c-cyan-bright);">
                         <div>
                             <div class="work-panel-head">
                                 <img src="assets/clipflyout/app-icon.png" width="48" height="48" alt="ClipFlyout アイコン" class="work-panel-icon" decoding="async">
                                 <div>
                                     <h2>ClipFlyout</h2>
-                                    <div class="work-panel-sub">WINDOWS 11 // v2.2.0</div>
+                                    <div class="work-panel-sub">WINDOWS 11 · v2.2.0</div>
                                 </div>
                             </div>
                             <p>Windows 11 DWM ネイティブアクリルで画面端に展開するクリップボード即時アクションユーティリティ。18データ型自動判定、オンデバイス画像 OCR、WSL パス変換、Fluent 2 タスクバーピル、Mica 設定画面を搭載。</p>
@@ -129,7 +129,7 @@
                                 <span class="work-panel-glyph" aria-hidden="true">窓</span>
                                 <div>
                                     <h2>Madoiro（窓色）</h2>
-                                    <div class="work-panel-sub">ANDROID LAUNCHER // v0.1.1-debug</div>
+                                    <div class="work-panel-sub">ANDROID LAUNCHER · v0.1.1-debug</div>
                                 </div>
                             </div>
                             <p>時間帯で移ろう窓の光をテーマにしたミニマル多機能 Android ホームアプリ。OKLab 補間による時間帯パレット、日本語あいまい検索、次の一手エンジン、予定・天気詳細シート、最小権限設計とセーフモードを搭載。</p>
@@ -151,7 +151,7 @@
                                 <img src="assets/tsubomi/app-icon.webp" width="48" height="48" alt="Project Tsubomi アイコン" class="work-panel-icon" loading="lazy" decoding="async">
                                 <div>
                                     <h2>Project Tsubomi</h2>
-                                    <div class="work-panel-sub">BOTTOM-UP AI // PHASE 3</div>
+                                    <div class="work-panel-sub">BOTTOM-UP AI · PHASE 3</div>
                                 </div>
                             </div>
                             <p>PC の画面・操作・UI 要素を観察し、経験と根拠付き長期記憶から少しずつ育つボトムアップ型 AI。安全マスクとオフライン VM 検証を軸に、設定 GUI（S1）および Android レビューアプリ展開を進行中。</p>
@@ -174,7 +174,7 @@
                                 <span class="work-panel-glyph" aria-hidden="true">核</span>
                                 <div>
                                     <h2>Phylona OS</h2>
-                                    <div class="work-panel-sub">CUSTOM SERVER OS // C · UEFI</div>
+                                    <div class="work-panel-sub">CUSTOM SERVER OS · C · UEFI</div>
                                 </div>
                             </div>
                             <p>C言語でゼロから自作している個人用サーバー向け OS。UEFI ブートローダー・A/B スロット SSD インストーラ・カーネル・AHCI・NIC 3系統・WireGuard＋キルスイッチ・DHCP・xHCI USB HID・GUI まで実装し実機起動を確認済み。</p>
@@ -196,7 +196,7 @@
                                 <span class="work-panel-glyph" aria-hidden="true">BD</span>
                                 <div>
                                     <h2>BotDeck</h2>
-                                    <div class="work-panel-sub">CROSS-PLATFORM // .NET 10 AVALONIA</div>
+                                    <div class="work-panel-sub">CROSS-PLATFORM · .NET 10 AVALONIA</div>
                                 </div>
                             </div>
                             <p>Windows・Linux・Android 対応の純ネイティブ Discord Bot 管理 GUI。WebView ゼロの Skia 描画 Fluent Design 2 UI で、複数 Bot の起動管理・`/health` 死活監視・スマホからのリモート操作を実現。</p>
@@ -218,7 +218,7 @@
                                 <span class="work-panel-glyph" aria-hidden="true">EQ</span>
                                 <div>
                                     <h2>EQuake-Monitor</h2>
-                                    <div class="work-panel-sub">24H LIVE EARTHQUAKE MONITOR // v0.1.0</div>
+                                    <div class="work-panel-sub">24H LIVE EARTHQUAKE MONITOR · v0.1.0</div>
                                 </div>
                             </div>
                             <p>24時間地震情報ライブ配信風のレイアウト・高密度情報・リアルタイム演出を再現した Python (PyQt6) 製 Windows ネイティブデスクトップアプリ。Wolfx JMA EEW / P2P地震情報 WebSocket に接続。</p>
@@ -303,7 +303,7 @@
                                 <span class="work-panel-glyph" aria-hidden="true">空</span>
                                 <div>
                                     <h2>並行世界の気象台</h2>
-                                    <div class="work-panel-sub">AETHERIA OBSERVATORY v5.0 // WEB</div>
+                                    <div class="work-panel-sub">AETHERIA OBSERVATORY v5.0 · WEB</div>
                                 </div>
                             </div>
                             <p>実在する世界のリアルタイム気象データを、無数の異星（Exoplanets）の幻想風景と自然環境音響へリアルタイム変換する Web 観測所。</p>
@@ -329,6 +329,36 @@
             </ul>
         </footer>
     </div>
+
+    <!-- Floating Bottom Apple visionOS Liquid Glass Navigation Dock -->
+    <nav class="dock-nav" aria-label="メインナビゲーション">
+        <a href="./">
+            <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+            <span>ホーム</span>
+        </a>
+        <a href="featlis-apps" class="now" aria-current="page">
+            <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>作品</span>
+        </a>
+        <a href="clipflyout">
+            <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2"/></svg>
+            <span>ClipFlyout</span>
+        </a>
+        <a href="tsubomi">
+            <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11"/><path d="M12 11c0-5 4-8 8-8 0 4-3 8-8 8z"/><path d="M12 14c0-4-3-7-7-7 0 4 3 7 7 7z"/></svg>
+            <span>Tsubomi</span>
+        </a>
+        <a href="featlis-discordbot">
+            <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="3"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/></svg>
+            <span>Bot</span>
+        </a>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <button type="button" id="dockSpectrumBtn" aria-label="背景の光色を切り替え">
+            <span class="dock-spectrum-dot" aria-hidden="true"></span>
+            <span>光色</span>
+        </button>
+    </nav>
+
 
     <dialog id="palette" closedby="any" aria-label="クイック移動">
         <div class="palette-box">
