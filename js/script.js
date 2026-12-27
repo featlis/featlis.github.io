@@ -1,797 +1,670 @@
 /* ============================================================
-   Featlis's Portfolio — Stellar Prism Jewel Game-UI Engine (v8.0)
-   - Default Starlight Jewel (星夜) <-> Crystal Daylight (光彩)
-   - 5-Gem Artifact Selector Stage (Game Character-Select style)
-   - Interactive Hero ClipFlyout Live Terminal + 3D Crystal Tilt
-   - 4-Gem Resonance Spectrum + VisionOS Specular Glass + PJAX
+   FEATLIS v9.0 — WINDOWS 11 PRISM DESKTOP & CELESTIAL ORRERY ENGINE
+   - Light Mica (光彩) ⇄ Dark Mica (星夜) with persistent localStorage
+   - Celestial Crystal Orrery synced to Windows 11 Inspector + Taskbar
+   - Authentic Windows 11 Caption Controls ([─][□][✕]) + Titlebar Drag
+   - Live GitHub Telemetry + ClipFlyout Live Acrylic + Start Menu Search
+   - Smooth PJAX Page Switching preserving #dewWall & Taskbar
    ============================================================ */
 (function () {
     'use strict';
 
-    const HUE_CYCLE = [null, 'sakura', 'cyan', 'mint', 'violet'];
-    const HUE_NAMES = { auto: '虹彩', sakura: '桜紅玉', cyan: '蒼水晶', mint: '翠玉', violet: '紫水晶' };
+    const MODE_KEY = 'win11_prism_mode';
+    const GH_CACHE_KEY = 'featlis_gh_cache_v9';
 
-    let toastTimer = null;
-    let clockTimer = null;
-    let countObserver = null;
-    let revealObserver = null;
-    let opticalObserver = null;
-    let lockedHue = null;
-    let isNavigating = false;
-
-    const isReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isFileProtocol = () => location.protocol === 'file:';
-
-    function resolveAppUrl(slug) {
-        if (!slug || slug === './' || slug === 'index') return isFileProtocol() ? 'index.html' : './';
-        const [base, hash] = slug.split('#');
-        const target = isFileProtocol() ? `${base}.html` : base;
-        return hash ? `${target}#${hash}` : target;
+    function safeGet(storage, key) {
+        try { return storage.getItem(key); } catch { return null; }
+    }
+    function safeSet(storage, key, val) {
+        try { storage.setItem(key, val); } catch { /* noop */ }
     }
 
-    function getStorage(store, key) { try { return store.getItem(key); } catch (e) { return null; } }
-    function setStorage(store, key, val) { try { store.setItem(key, val); } catch (e) { /* noop */ } }
-    function removeStorage(store, key) { try { store.removeItem(key); } catch (e) { /* noop */ } }
+    function detectDefaultMode() {
+        const saved = safeGet(localStorage, MODE_KEY);
+        if (saved === 'light' || saved === 'dark') return saved;
+        const preset = document.documentElement.getAttribute('data-mode');
+        if (preset === 'light' || preset === 'dark') return preset;
+        return 'light';
+    }
 
-    function normalizePath(rawPath) {
-        let p = rawPath.split('?')[0].split('#')[0];
+    function applyMode(mode, persist = false) {
+        const valid = mode === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-mode', valid);
+        document.documentElement.setAttribute('data-theme', valid);
+        const metaCS = document.querySelector('meta[name="color-scheme"]');
+        if (metaCS) metaCS.content = valid;
+        if (persist) safeSet(localStorage, MODE_KEY, valid);
+
+        const modeBtn = document.getElementById('modeToggleBtn');
+        if (modeBtn) modeBtn.textContent = valid === 'dark' ? '☾ 星夜' : '☀ 光彩';
+        const skyLbl = document.getElementById('tbSkyLabel');
+        if (skyLbl) skyLbl.textContent = valid === 'dark' ? '星夜 Mica' : '光彩 Mica';
+        if (window.DewWall && typeof window.DewWall.redraw === 'function') window.DewWall.redraw();
+    }
+
+    function toggleMode() {
+        const cur = document.documentElement.getAttribute('data-mode') || 'light';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        applyMode(next, true);
+        showToast(next === 'dark' ? '星夜 Mica モードへ切替' : '光彩 Mica モードへ切替');
+    }
+
+    /* ---------- Windows 11 Fluent Toast ---------- */
+    let toastTimer = null;
+    function showToast(msg) {
+        const region = document.getElementById('toastRegion');
+        const live = document.getElementById('toastLive');
+        if (live) live.textContent = msg;
+        if (!region) return;
+        region.innerHTML = `<div class="win-toast">${msg}</div>`;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { region.innerHTML = ''; }, 2400);
+    }
+
+    /* ---------- Live JST Clock in System Tray ---------- */
+    function startClock() {
+        const tick = () => {
+            const el = document.getElementById('winClock');
+            if (!el) return;
+            const now = new Date();
+            const hm = now.toLocaleTimeString('ja-JP', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit' });
+            const ymd = now.toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' });
+            el.innerHTML = `${hm}<span>${ymd}</span>`;
+        };
+        tick();
+        setInterval(tick, 15000);
+    }
+
+    /* ---------- Project Catalog Data (Used by Orrery & Start Menu) ---------- */
+    const WORKS = {
+        cf: {
+            no: '01', kicker: 'ORBIT 01 · WIN11', meta: 'WINDOWS 11 · .NET 10 WPF · GPLv3', title: 'ClipFlyout v2.2',
+            short: 'コピーした瞬間に画面端から DWM アクリルで展開。18データ型自動変換と画像 OCR を完全ローカル処理。',
+            emblem: '<img src="assets/clipflyout/app-icon.png" alt="ClipFlyout">', bg: '',
+            ac: 'var(--accent)', tint: 'rgba(186,230,253,0.52)', tintDark: 'rgba(56,189,248,0.34)', glow: 'rgba(0,103,192,0.22)',
+            specs: [
+                ['18データ型自動判定', 'カラー・JSON・Unix日時・WSLパス・JWT・画像OCR'],
+                ['完全ローカル保護設計', '外部送信ゼロ、パスワード管理ツールからのコピー自動除外'],
+                ['Fluent 2 ネイティブUI', 'DWM アクリル・Mica設定画面・タスクバー常駐ピル']
+            ],
+            link: 'clipflyout', gh: 'https://github.com/featlis/ClipFlyout'
+        },
+        madoiro: {
+            no: '02', kicker: 'ORBIT 02 · ANDROID', meta: 'ANDROID LAUNCHER · KOTLIN · COMPOSE', title: 'Madoiro（窓色）',
+            short: 'OKLab 色空間補間で朝・昼・夕・夜の窓の光を描くミニマル多機能 Android ホームアプリ。',
+            emblem: '窓', bg: 'linear-gradient(135deg,#f472b6,#fb923c)',
+            ac: 'var(--rose)', tint: 'rgba(251,207,232,0.56)', tintDark: 'rgba(244,114,182,0.34)', glow: 'rgba(190,18,92,0.22)',
+            specs: [
+                ['OKLab 時間帯パレット', '朝・昼・夕・夜で透明感が自然に連続遷移'],
+                ['日本語あいまい検索＆次の一手', 'ローマ字/かな曖昧一致と状況に応じたショートカット提案'],
+                ['最小権限＆セーフモード', 'Room/DataStoreローカル完結、安全なフォールバック起動']
+            ],
+            link: 'featlis-apps#madoiro', gh: 'https://github.com/featlis/madoiro'
+        },
+        tsubomi: {
+            no: '03', kicker: 'ORBIT 03 · AI LAB', meta: 'BOTTOM-UP AI · PHASE 3 · .NET 9 WPF', title: 'Project Tsubomi',
+            short: 'PC 画面・操作・UI 要素を 3 層観察し、経験と根拠付き長期記憶から育つボトムアップ型 AI。',
+            emblem: '<img src="assets/tsubomi/app-icon.webp" alt="Tsubomi">', bg: '',
+            ac: 'var(--emerald)', tint: 'rgba(167,243,208,0.54)', tintDark: 'rgba(52,211,153,0.30)', glow: 'rgba(4,120,87,0.22)',
+            specs: [
+                ['DXGI・UIA 3層観察', '視覚・操作・UIツリーを統合し安全マスクで秘匿保護'],
+                ['根拠付き長期記憶', '推測ではなく観察記録に紐づく経験学習'],
+                ['隔離 VM 検証＆Android連携', 'オフライン検証環境とモバイルレビュー展開を進行']
+            ],
+            link: 'tsubomi', gh: 'https://github.com/featlis'
+        },
+        phylona: {
+            no: '04', kicker: 'ORBIT 04 · C / OS', meta: 'CUSTOM SERVER OS · C · UEFI x86_64', title: 'Phylona OS',
+            short: 'UEFI ブート〜x86_64 カーネル・AHCI・NIC・WireGuard・GUI まで C 言語でゼロ自作。',
+            emblem: '核', bg: 'linear-gradient(135deg,#4f46e5,#0284c7)',
+            ac: 'var(--iris)', tint: 'rgba(199,210,254,0.56)', tintDark: 'rgba(129,140,248,0.34)', glow: 'rgba(79,70,229,0.24)',
+            specs: [
+                ['A/B スロット SSD インストーラ', '安全なシステム更新とロールバック構造'],
+                ['独自ドライバ＆ネットワーク', 'AHCI・3系統 NIC・DHCP・WireGuard+キルスイッチ実装'],
+                ['xHCI USB HID & 実機起動', '自作 GUI を含め実機での起動・動作を確認済み']
+            ],
+            link: 'featlis-apps#phylona', gh: 'https://github.com/featlis'
+        },
+        botdeck: {
+            no: '05', kicker: 'ORBIT 05 · AVALONIA', meta: 'CROSS-PLATFORM · .NET 10 · SKIA', title: 'BotDeck',
+            short: 'WebView ゼロの Skia 描画 Fluent 2 UI で Windows・Linux・Android から複数 Bot を管理。',
+            emblem: 'BD', bg: 'linear-gradient(135deg,#059669,#38bdf8)',
+            ac: 'var(--amber)', tint: 'rgba(253,230,138,0.52)', tintDark: 'rgba(251,191,36,0.28)', glow: 'rgba(180,83,9,0.22)',
+            specs: [
+                ['WebView ゼロ純ネイティブ', 'Skia 描画による高速・低メモリな Fluent Design 2 UI'],
+                ['複数 Bot 統合管理', '起動/停止・リアルタイムログ・/health 死活監視'],
+                ['Android コンパニオン', 'スマホからの安全なリモート操作に対応開発中']
+            ],
+            link: 'featlis-apps#botdeck', gh: 'https://github.com/featlis'
+        },
+        bots: {
+            no: '06', kicker: 'ORBIT 06 · 5 BOTS', meta: 'DISCORD.PY · INDRA ONNX · PYTHON', title: 'Discord Bot 群（5体）',
+            short: 'TwitterTranslateBOT、Indra ONNX 数式OCR翻訳、FindTrends、TimeSignal、PrintTweet を運用。',
+            emblem: '訳', bg: 'linear-gradient(135deg,#e11d74,#8b5cf6)',
+            ac: 'var(--rose)', tint: 'rgba(245,208,254,0.56)', tintDark: 'rgba(232,121,249,0.30)', glow: 'rgba(190,18,92,0.22)',
+            specs: [
+                ['TwitterTranslateBOT', 'Xリンク自動翻訳・国旗リアクション・右クリック・9コマンド'],
+                ['OCRTranslateforDiscord', '英語論文・数式画像を CPU ~230ms/page で LaTeX 保持翻訳'],
+                ['FindTrends / TimeSignal / PrintTweet', 'トレンドグラフ配信・外部NTP精密時報・高精細画像カード化']
+            ],
+            link: 'featlis-discordbot', gh: 'https://github.com/featlis/TwitterTranslateBOTforDiscord'
+        }
+    };
+
+    /* ---------- Live GitHub Telemetry (cached 30 min) ---------- */
+    let ghData = {
+        repos: 28, followers: 24, stars: 7,
+        langs: [
+            ['Python', 38], ['C#', 22], ['HTML', 18], ['JavaScript', 10], ['Kotlin', 7], ['GLSL', 5]
+        ],
+        recent: [
+            ['featlis.github.io', 'HTML', '2026-12'],
+            ['madoiro', 'Kotlin', '2026-12'],
+            ['ClipFlyout', 'C#', '2026-11'],
+            ['TwitterTranslateBOTforDiscord', 'Python', '2026-11']
+        ]
+    };
+
+    async function loadGitHubTelemetry(onUpdate) {
+        try {
+            const cached = JSON.parse(safeGet(sessionStorage, GH_CACHE_KEY) || 'null');
+            if (cached && Date.now() - cached.ts < 1800000) {
+                ghData = cached.data;
+                if (onUpdate) onUpdate();
+                return;
+            }
+            const [uRes, rRes] = await Promise.all([
+                fetch('https://api.github.com/users/featlis'),
+                fetch('https://api.github.com/users/featlis/repos?per_page=100&sort=updated')
+            ]);
+            if (!uRes.ok || !rRes.ok) return;
+            const u = await uRes.json();
+            const repos = (await rRes.json()).filter(r => !r.fork);
+            const stars = repos.reduce((s, r) => s + (r.stargazers_count || 0), 0);
+            const counts = {};
+            repos.forEach(r => { if (r.language) counts[r.language] = (counts[r.language] || 0) + 1; });
+            const total = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
+            const langs = Object.entries(counts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 6)
+                .map(([l, c]) => [l, Math.max(4, Math.round((c / total) * 100))]);
+            const recent = repos.slice(0, 4).map(r => [r.name, r.language || 'Code', (r.pushed_at || '').slice(0, 10)]);
+            ghData = { repos: u.public_repos || 28, followers: u.followers || 24, stars, langs, recent };
+            safeSet(sessionStorage, GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: ghData }));
+            if (onUpdate) onUpdate();
+        } catch { /* fallback to static data */ }
+    }
+
+    /* ---------- Desktop Orrery + Inspector Window (index.html) ---------- */
+    let curWork = 'cf';
+    let curTab = 'overview';
+
+    function initDesktopStage() {
+        const mainWin = document.getElementById('mainWin');
+        const pane = document.getElementById('winPane');
+        const lens = document.getElementById('crystalLens');
+        if (!mainWin || !pane || !lens) return;
+
+        function renderPane() {
+            const w = WORKS[curWork];
+            document.querySelectorAll('.w-nav-btn').forEach(b => b.classList.toggle('on', b.dataset.tab === curTab));
+
+            if (curTab === 'overview') {
+                pane.innerHTML = `
+                    <div class="pane-head">
+                        <div class="pane-app-ic" style="${w.bg ? 'background:' + w.bg : ''}">${w.emblem}</div>
+                        <div><div class="pane-meta">${w.meta}</div><h2>${w.title}</h2></div>
+                    </div>
+                    <p class="pane-desc">${w.short}</p>
+                    <div class="fluent-list">
+                        ${w.specs.map(([k, v]) => `<div class="fluent-card"><div><strong>${k}</strong><small>${v}</small></div><span class="fluent-badge">SPEC</span></div>`).join('')}
+                    </div>
+                    <div class="win-btn-row">
+                        <a href="${w.link}" class="w11-btn w11-btn-accent">詳細ページを開く →</a>
+                        <a href="${w.gh}" target="_blank" rel="noopener noreferrer" class="w11-btn">GitHub ↗</a>
+                    </div>`;
+            } else if (curTab === 'apps') {
+                const all = [
+                    ['cf', 'ClipFlyout v2.2', 'Windows 11 DWM Acrylic 常駐変換・画像OCR', '.NET 10'],
+                    ['madoiro', 'Madoiro（窓色）', 'OKLab 時間帯パレット Android ホームアプリ', 'Kotlin'],
+                    ['tsubomi', 'Project Tsubomi', 'DXGI・UIA 3層観察 × 根拠付き長期記憶 AI', 'Phase 3'],
+                    ['phylona', 'Phylona OS', 'C言語 UEFI x86_64 自作サーバー OS', 'C / UEFI'],
+                    ['botdeck', 'BotDeck', 'Avalonia Skia マルチ Discord Bot 管理 GUI', 'Avalonia'],
+                    ['cf', 'EQuake-Monitor / 他4作', '地震モニタ・EdgeStash・Strata Scene・MAA-Shader・気象台', '+5 Works']
+                ];
+                pane.innerHTML = `
+                    <div class="pane-meta">ALL APPLICATIONS &amp; OS (10 WORKS)</div>
+                    <div class="fluent-list">
+                        ${all.map(([k, t, d, b]) => `<button type="button" class="fluent-card fluent-card-btn" data-jump-work="${k}"><div><strong>${t}</strong><small>${d}</small></div><span class="fluent-badge">${b}</span></button>`).join('')}
+                    </div>
+                    <div class="win-btn-row"><a href="featlis-apps" class="w11-btn w11-btn-accent">全10作品アーカイブを開く →</a></div>`;
+                pane.querySelectorAll('[data-jump-work]').forEach(el => {
+                    el.addEventListener('click', () => { selectWork(el.dataset.jumpWork, true); });
+                });
+            } else if (curTab === 'bots') {
+                const bots = [
+                    ['TwitterTranslateBOT', 'Xリンク自動翻訳・国旗リアクション・9コマンド', '主力', 'twitter-translate-bot'],
+                    ['OCRTranslateforDiscord', '英語論文・LaTeX数式を CPU ~230ms/page OCR翻訳', 'Indra ONNX', 'https://github.com/featlis/OCRTranslateforDiscord'],
+                    ['FindTrends', '急上昇ワード・時系列トレンドグラフ配信', 'Graph', 'find-trends'],
+                    ['TimeSignal', '外部NTP同期の毎時00分精密時報', 'NTP', 'time-signal'],
+                    ['PrintTweet', '余白ゼロの高精細ツイート画像カード化', 'Image', 'print-tweet']
+                ];
+                pane.innerHTML = `
+                    <div class="pane-meta">DISCORD BOT MODULES (5 BOTS)</div>
+                    <div class="fluent-list">
+                        ${bots.map(([t, d, b, href]) => `<a class="fluent-card fluent-card-btn" href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}><div><strong>${t}</strong><small>${d}</small></div><span class="fluent-badge">${b}</span></a>`).join('')}
+                    </div>
+                    <div class="win-btn-row"><a href="featlis-discordbot" class="w11-btn w11-btn-accent">Discord Bot 配布一覧 →</a></div>`;
+            } else if (curTab === 'skills') {
+                pane.innerHTML = `
+                    <div class="pane-meta">SKILL STACK &amp; GITHUB LIVE TELEMETRY</div>
+                    <div class="gh-mini-grid">
+                        <div class="gh-mini-stat"><b>${ghData.repos}</b><span>REPOS</span></div>
+                        <div class="gh-mini-stat"><b>${ghData.followers}</b><span>FOLLOWERS</span></div>
+                        <div class="gh-mini-stat"><b>${ghData.stars}</b><span>STARS</span></div>
+                    </div>
+                    <div class="gh-lang-bar">
+                        ${ghData.langs.map(([, pct], i) => `<span class="gh-lang-seg seg-${i % 6}" style="width:${pct}%"></span>`).join('')}
+                    </div>
+                    <div class="gh-lang-legend">
+                        ${ghData.langs.map(([l, pct], i) => `<span><i class="gh-lang-dot seg-${i % 6}"></i>${l} ${pct}%</span>`).join('')}
+                    </div>
+                    <div class="fluent-list">
+                        <div class="fluent-card"><div><strong>Desktop / Mobile / OS</strong><small>C# .NET 10 WPF · Avalonia · Kotlin Compose · C UEFI x86_64</small></div><span class="fluent-badge">CORE</span></div>
+                        <div class="fluent-card"><div><strong>Bot / AI / Shaders</strong><small>Python discord.py · ONNX Runtime · DXGI/UIA · WebGL GLSL</small></div><span class="fluent-badge">AI/FX</span></div>
+                    </div>
+                    <div class="win-btn-row"><a href="https://github.com/featlis" target="_blank" rel="noopener noreferrer" class="w11-btn w11-btn-accent">GitHub プロフィール ↗</a></div>`;
+            } else {
+                pane.innerHTML = `
+                    <div class="pane-meta">CREATOR PROFILE</div>
+                    <img src="https://raw.githubusercontent.com/SAWARATSUKI/KawaiiLogos/main/IamSeries/png/IamProgrammer!.png" width="156" height="78" alt="I am Programmer!" class="about-logo" decoding="async">
+                    <p class="pane-desc">普段使いの小さな便利ツールから、低レイヤの OS 実装、ボトムアップ型 AI、VRChat の体験づくりまで、ジャンルを横断しながら「触って気持ちいい透明な仕組み」を形にしています。</p>
+                    <div class="fluent-card">
+                        <div><strong>GitHub Sponsors で開発を応援</strong><small>オープンソースツール・Discord Bot 群の継続開発をご支援いただけます。</small></div>
+                        <a href="https://github.com/sponsors/featlis" target="_blank" rel="noopener noreferrer" class="w11-btn w11-btn-accent">♥ Sponsor</a>
+                    </div>
+                    <div class="win-btn-row">
+                        <a href="https://x.com/featlis" target="_blank" rel="noopener noreferrer" class="w11-btn">𝕏 @featlis ↗</a>
+                        <a href="https://github.com/featlis" target="_blank" rel="noopener noreferrer" class="w11-btn">GitHub ↗</a>
+                        <button type="button" class="copy-btn" data-copy="featlis">Discord ID をコピー</button>
+                    </div>`;
+                bindCopyButtons(pane);
+            }
+        }
+
+        function selectWork(key, openWin = true) {
+            const w = WORKS[key];
+            if (!w) return;
+            curWork = key;
+            const stamp = document.getElementById('stampIdx');
+            if (stamp) stamp.textContent = w.no;
+            const lK = document.getElementById('lKicker');
+            const lE = document.getElementById('lEmblem');
+            const lT = document.getElementById('lTitle');
+            const lD = document.getElementById('lDesc');
+            if (lK) lK.textContent = w.kicker;
+            if (lE) lE.innerHTML = w.emblem;
+            if (lT) lT.textContent = w.title;
+            if (lD) lD.textContent = w.short;
+            lens.style.setProperty('--lens-ac', w.ac);
+            lens.style.setProperty('--lens-tint', w.tint);
+            lens.style.setProperty('--lens-tint-dark', w.tintDark);
+            lens.style.setProperty('--lens-glow', w.glow);
+
+            const tbIc = document.getElementById('tbIc');
+            const tbTitle = document.getElementById('tbTitle');
+            if (tbIc) tbIc.innerHTML = w.emblem;
+            if (tbTitle) tbTitle.textContent = `Featlis Archive — ${w.title}`;
+
+            document.querySelectorAll('[data-work]').forEach(el => {
+                const on = el.dataset.work === key;
+                el.classList.toggle('on', on);
+                if (el.classList.contains('tb-icon')) el.classList.toggle('running', on);
+            });
+
+            if (openWin) {
+                mainWin.classList.remove('is-hidden');
+                curTab = 'overview';
+                renderPane();
+            }
+        }
+
+        // Mobile pills mirror
+        const mobPills = document.getElementById('orbMobilePills');
+        if (mobPills && !mobPills.children.length) {
+            Object.entries(WORKS).forEach(([k, w]) => {
+                const mp = document.createElement('button');
+                mp.type = 'button';
+                mp.className = 'm-orb-pill' + (k === curWork ? ' on' : '');
+                mp.dataset.work = k;
+                mp.textContent = `${w.no} ${w.title.split(' ')[0]}`;
+                mobPills.appendChild(mp);
+            });
+        }
+
+        document.querySelectorAll('[data-work]').forEach(el => {
+            if (el.dataset.boundWork) return;
+            el.dataset.boundWork = '1';
+            el.addEventListener('click', (e) => {
+                if (document.getElementById('mainWin')) {
+                    e.preventDefault();
+                    selectWork(el.dataset.work, true);
+                    closeStartMenu();
+                }
+            });
+        });
+
+        const focusBtn = document.getElementById('lensFocusWin');
+        if (focusBtn) {
+            focusBtn.addEventListener('click', () => {
+                mainWin.classList.remove('is-hidden');
+                renderPane();
+            });
+        }
+        document.querySelectorAll('.w-nav-btn').forEach(b => {
+            b.addEventListener('click', () => {
+                curTab = b.dataset.tab;
+                renderPane();
+            });
+        });
+
+        // ClipFlyout Live Acrylic Chips
+        const CF = {
+            hex: ['COLOR · HEX → HSL', 'hsl(326°, 100%, 73%) · Contrast AAA'],
+            unix: ['UNIX EPOCH → JST', '2026-12-27 16:02:00 JST (Sunday)'],
+            wsl: ['WIN PATH → WSL', '/mnt/c/Projects · Ready to paste'],
+            ocr: ['ON-DEVICE OCR · 190ms', '「ClipFlyout v2.2 — Native Acrylic Utility」']
+        };
+        document.querySelectorAll('.cf-chip').forEach(b => {
+            b.addEventListener('click', () => {
+                document.querySelectorAll('.cf-chip').forEach(x => x.classList.remove('on'));
+                b.classList.add('on');
+                const [k, v] = CF[b.dataset.cf] || CF.hex;
+                const kEl = document.getElementById('cfKind');
+                const oEl = document.getElementById('cfOut');
+                if (kEl) kEl.textContent = k;
+                if (oEl) oEl.textContent = v;
+            });
+        });
+
+        selectWork(curWork, true);
+        loadGitHubTelemetry(() => { if (curTab === 'skills') renderPane(); });
+    }
+
+    /* ---------- Windows 11 Caption Controls & Titlebar Drag ---------- */
+    function initWin11Chrome() {
+        document.querySelectorAll('[data-act]').forEach(btn => {
+            if (btn.dataset.boundCap) return;
+            btn.dataset.boundCap = '1';
+            btn.addEventListener('click', e => {
+                e.stopPropagation();
+                const targetId = btn.dataset.target;
+                const win = document.getElementById(targetId);
+                const act = btn.dataset.act;
+                if (!win) return;
+                if (act === 'close' && btn.dataset.closeHref) {
+                    navigateTo(btn.dataset.closeHref);
+                    return;
+                }
+                if (act === 'close' || act === 'min') {
+                    win.classList.add('is-hidden');
+                    win.classList.remove('is-maximized');
+                    showToast('タスクバーまたは天体儀から再表示できます');
+                }
+                if (act === 'max') {
+                    win.classList.toggle('is-maximized');
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-drag]').forEach(bar => {
+            if (bar.dataset.boundDrag) return;
+            bar.dataset.boundDrag = '1';
+            let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+            const win = document.getElementById(bar.dataset.drag);
+            if (!win) return;
+            bar.addEventListener('pointerdown', e => {
+                if (e.target.closest('button') || e.target.closest('a') || win.classList.contains('is-maximized')) return;
+                dragging = true;
+                sx = e.clientX - ox;
+                sy = e.clientY - oy;
+                bar.setPointerCapture(e.pointerId);
+            });
+            bar.addEventListener('pointermove', e => {
+                if (!dragging) return;
+                ox = Math.max(-220, Math.min(220, e.clientX - sx));
+                oy = Math.max(-140, Math.min(180, e.clientY - sy));
+                win.style.transform = `translate(${ox}px, ${oy}px)`;
+            });
+            bar.addEventListener('pointerup', () => { dragging = false; });
+            bar.addEventListener('dblclick', e => {
+                if (e.target.closest('button')) return;
+                win.classList.toggle('is-maximized');
+            });
+        });
+    }
+
+    /* ---------- Start Menu Flyout & Live Search ---------- */
+    function closeStartMenu() {
+        const sm = document.getElementById('startMenu');
+        if (sm) sm.classList.remove('open');
+    }
+
+    function initStartMenu() {
+        const startMenu = document.getElementById('startMenu');
+        const startBtn = document.getElementById('startBtn');
+        const searchBtn = document.getElementById('tbSearchBtn');
+        const searchInput = document.getElementById('startSearch');
+        const grid = document.getElementById('startGrid');
+        if (!startMenu || !startBtn || !grid) return;
+
+        const toggleStart = (e) => {
+            e.stopPropagation();
+            const open = startMenu.classList.toggle('open');
+            if (open && searchInput) {
+                searchInput.value = '';
+                grid.querySelectorAll('.start-item').forEach(it => { it.style.display = ''; });
+                setTimeout(() => searchInput.focus(), 40);
+            }
+        };
+        startBtn.addEventListener('click', toggleStart);
+        if (searchBtn) searchBtn.addEventListener('click', toggleStart);
+
+        if (searchInput) {
+            searchInput.addEventListener('input', () => {
+                const q = searchInput.value.trim().toLowerCase();
+                grid.querySelectorAll('.start-item').forEach(it => {
+                    const hay = (it.textContent + ' ' + (it.dataset.kw || '')).toLowerCase();
+                    it.style.display = !q || hay.includes(q) ? '' : 'none';
+                });
+            });
+        }
+
+        document.addEventListener('click', e => {
+            if (startMenu.classList.contains('open') && !e.target.closest('#startMenu') && !e.target.closest('#startBtn') && !e.target.closest('#tbSearchBtn')) {
+                closeStartMenu();
+            }
+        });
+
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                toggleStart(e);
+            } else if (e.key === 'Escape') {
+                closeStartMenu();
+            }
+        });
+    }
+
+    /* ---------- Subpage Controls: Filters, Copy Buttons, Accordion ---------- */
+    function bindCopyButtons(scope = document) {
+        scope.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
+            if (btn.dataset.boundCopy) return;
+            btn.dataset.boundCopy = '1';
+            btn.addEventListener('click', async () => {
+                const val = btn.getAttribute('data-copy') || '';
+                try {
+                    await navigator.clipboard.writeText(val);
+                    const orig = btn.textContent;
+                    btn.classList.add('copied');
+                    btn.textContent = 'コピーしました ✓';
+                    showToast(`「${val}」をコピーしました`);
+                    setTimeout(() => { btn.classList.remove('copied'); btn.textContent = orig; }, 1600);
+                } catch {
+                    showToast(`ID: ${val}`);
+                }
+            });
+        });
+    }
+
+    function initSubpageControls() {
+        // Category Filters (featlis-apps.html)
+        document.querySelectorAll('.filter-bar[data-filter-group]').forEach(bar => {
+            const grp = bar.getAttribute('data-filter-group');
+            const items = document.querySelectorAll(`[data-cat-group="${grp}"]`);
+            bar.querySelectorAll('button[data-filter]').forEach(btn => {
+                if (btn.dataset.boundFilter) return;
+                btn.dataset.boundFilter = '1';
+                btn.addEventListener('click', () => {
+                    const cat = btn.getAttribute('data-filter');
+                    bar.querySelectorAll('button[data-filter]').forEach(b => {
+                        const on = b === btn;
+                        b.classList.toggle('on', on);
+                        b.setAttribute('aria-pressed', String(on));
+                    });
+                    items.forEach(item => {
+                        const cats = (item.getAttribute('data-cat') || '').split(/\s+/);
+                        item.hidden = cat !== 'all' && !cats.includes(cat);
+                    });
+                });
+            });
+        });
+
+        // Tsubomi Phase Accordion Toggle-All
+        document.querySelectorAll('[command="--toggle-all"]').forEach(btn => {
+            if (btn.dataset.boundAcc) return;
+            btn.dataset.boundAcc = '1';
+            btn.addEventListener('click', () => {
+                const target = document.getElementById(btn.getAttribute('commandfor') || '');
+                if (!target) return;
+                const openAll = btn.getAttribute('aria-expanded') !== 'true';
+                target.querySelectorAll('details').forEach(d => { d.open = openAll; });
+                btn.setAttribute('aria-expanded', String(openAll));
+            });
+        });
+
+        bindCopyButtons(document);
+
+        const yEl = document.getElementById('year');
+        if (yEl) yEl.textContent = String(new Date().getFullYear());
+    }
+
+    /* ---------- Active Taskbar Highlight & Smooth PJAX ---------- */
+    function normalizePage(raw) {
+        let p = raw.split('?')[0].split('#')[0];
         p = p.replace(/\/index\.html$/i, '/').replace(/\.html$/i, '');
         const seg = p.split('/').filter(Boolean).pop();
         return seg || 'index';
     }
 
-    /* ---------- Mode: 星夜 (Starlight Jewel Default) / 光彩 (Crystal Daylight) ---------- */
-    function detectDefaultMode() {
-        const saved = getStorage(localStorage, 'prism_mode');
-        if (saved === 'daylight' || saved === 'nocturne') return saved;
-        const preset = document.documentElement.getAttribute('data-mode');
-        if (preset === 'daylight' || preset === 'nocturne') return preset;
-        return 'nocturne';
-    }
-
-    function applyMode(mode, persist = false) {
-        const valid = mode === 'daylight' ? 'daylight' : 'nocturne';
-        const theme = valid === 'daylight' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-mode', valid);
-        document.documentElement.setAttribute('data-theme', theme);
-        const metaCS = document.querySelector('meta[name="color-scheme"]');
-        if (metaCS) metaCS.content = theme;
-        if (persist) setStorage(localStorage, 'prism_mode', valid);
-
-        document.querySelectorAll('[data-mode-btn]').forEach((btn) => {
-            const on = btn.getAttribute('data-mode-btn') === valid;
-            btn.classList.toggle('on', on);
-            btn.setAttribute('aria-pressed', String(on));
-        });
-        if (window.OpticalBg) {
-            window.OpticalBg.setMode(valid);
-            window.OpticalBg.pulse(0.75, 0.15);
-        }
-    }
-
-    function toggleMode() {
-        const cur = document.documentElement.getAttribute('data-mode') || 'nocturne';
-        const next = cur === 'nocturne' ? 'daylight' : 'nocturne';
-        applyMode(next, true);
-        return next;
-    }
-
-    function setSpectrumHue(hue, toast = false) {
-        lockedHue = hue === 'auto' || !hue ? null : hue;
-        const key = lockedHue || 'auto';
-        document.querySelectorAll('[data-wave-btn]').forEach((b) => {
-            const on = b.getAttribute('data-wave-btn') === key;
-            b.classList.toggle('on', on);
-            b.setAttribute('aria-pressed', String(on));
-        });
-        if (window.OpticalBg) {
-            window.OpticalBg.setHue(lockedHue);
-            window.OpticalBg.pulse(0.5, 0.45);
-        }
-        if (toast) showToast(`共鳴プリズム：${HUE_NAMES[key] || '虹彩'}`);
-    }
-
-    function initGlobalChrome() {
-        applyMode(detectDefaultMode(), false);
-        document.addEventListener('click', (e) => {
-            const mBtn = e.target.closest('[data-mode-btn]');
-            if (mBtn) {
-                const target = mBtn.getAttribute('data-mode-btn');
-                applyMode(target, true);
-                showToast(target === 'daylight' ? '光彩モードへ切替' : '星夜ジュエルモードへ切替');
-                return;
-            }
-            const dockHue = e.target.closest('#dockSpectrumBtn');
-            if (dockHue) {
-                const idx = HUE_CYCLE.indexOf(lockedHue);
-                setSpectrumHue(HUE_CYCLE[(idx + 1) % HUE_CYCLE.length], true);
-            }
+    function updateTaskbarActive() {
+        const curKey = normalizePage(location.pathname);
+        const links = Array.from(document.querySelectorAll('.win11-taskbar a.tb-icon'));
+        const hasMatch = links.some(a => normalizePage(new URL(a.href, location.href).pathname) === curKey);
+        if (!hasMatch) return; // preserve static active class in preview page.html
+        links.forEach(a => {
+            const k = normalizePage(new URL(a.href, location.href).pathname);
+            const on = k === curKey;
+            a.classList.toggle('active', on);
+            if (on) a.setAttribute('aria-current', 'page');
+            else a.removeAttribute('aria-current');
         });
     }
 
-    /* ---------- 2-Blade Crystal Cut-In PJAX Transition ---------- */
-    function fireCutIn(onMidpoint) {
-        const layer = document.getElementById('slashLayer');
-        if (!layer || isReduced()) { if (onMidpoint) onMidpoint(); return; }
-        layer.classList.remove('is-slashing');
-        void layer.offsetWidth;
-        layer.classList.add('is-slashing');
-        setTimeout(() => { if (onMidpoint) onMidpoint(); }, 210);
-        setTimeout(() => { layer.classList.remove('is-slashing'); }, 540);
-    }
-
-    /* ---------- Toast ---------- */
-    function ensureToast() {
-        let toast = document.getElementById('consoleToast');
-        if (toast) return toast;
-        toast = document.createElement('div');
-        toast.id = 'consoleToast';
-        toast.className = 'console-toast';
-        toast.setAttribute('role', 'status');
-        toast.setAttribute('aria-live', 'polite');
-        toast.setAttribute('aria-atomic', 'true');
-        if ('popover' in HTMLElement.prototype) toast.setAttribute('popover', 'manual');
-        const msg = document.createElement('span');
-        msg.className = 'toast-msg';
-        const close = document.createElement('button');
-        close.type = 'button';
-        close.className = 'toast-close';
-        close.setAttribute('aria-label', '閉じる');
-        close.textContent = '×';
-        close.addEventListener('click', () => hideToast(true));
-        toast.append(msg, close);
-        (document.getElementById('toastRegion') || document.body).appendChild(toast);
-        return toast;
-    }
-
-    function hideToast(manual = false) {
-        if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
-        const toast = document.getElementById('consoleToast');
-        if (!toast) return;
-        if (typeof toast.hidePopover === 'function') {
-            try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch (e) { /* noop */ }
-        }
-        toast.classList.remove('is-open');
-        if (manual) toast.querySelector('.toast-msg').textContent = '';
-    }
-
-    function showToast(message) {
-        const toast = ensureToast();
-        const msg = toast.querySelector('.toast-msg');
-        msg.textContent = '';
-        requestAnimationFrame(() => { msg.textContent = message; });
-        if (typeof toast.showPopover === 'function') {
-            try { if (!toast.matches(':popover-open')) toast.showPopover(); } catch (e) { toast.classList.add('is-open'); }
-        } else {
-            toast.classList.add('is-open');
-        }
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => hideToast(false), 3200);
-    }
-
-    async function copyText(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-            try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fallback */ }
-        }
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.cssText = 'position:fixed;left:-9999px;opacity:0;';
-        document.body.appendChild(ta);
-        ta.select();
-        let ok = false;
-        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-        ta.remove();
-        return ok;
-    }
-
-    function initCopyButtons() {
-        document.querySelectorAll('[data-copy]').forEach((btn) => {
-            if (btn.dataset.copyBound === '1') return;
-            btn.dataset.copyBound = '1';
-            const orig = btn.textContent;
-            btn.addEventListener('click', async () => {
-                const text = btn.getAttribute('data-copy') || '';
-                const ok = await copyText(text);
-                if (ok) {
-                    btn.classList.add('copied');
-                    btn.textContent = 'COPIED ✦';
-                    showToast(`コピーしました: ${text}`);
-                    setTimeout(() => { btn.classList.remove('copied'); btn.textContent = orig; }, 1600);
-                }
-            });
-        });
-    }
-
-    /* ---------- Hero HUD Clock, Resonance Gems & ClipFlyout Live Terminal ---------- */
-    function initHeroInteractive() {
-        const clockEl = document.getElementById('clock');
-        if (clockEl) {
-            const fmt = new Intl.DateTimeFormat('ja-JP', {
-                timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-            });
-            const tick = () => { if (clockEl.isConnected) clockEl.textContent = fmt.format(new Date()) + ' JST'; };
-            tick();
-            clockTimer = setInterval(tick, 1000);
-        }
-
-        document.querySelectorAll('[data-wave-btn]').forEach((btn) => {
-            if (btn.dataset.waveBound === '1') return;
-            btn.dataset.waveBound = '1';
-            btn.addEventListener('click', () => setSpectrumHue(btn.getAttribute('data-wave-btn'), false));
-        });
-
-        const demoBtns = document.querySelectorAll('[data-cf-demo]');
-        const demoOut = document.getElementById('cfDemoOutput');
-        const demoLabel = document.getElementById('cfDemoType');
-        const DEMO_DATA = {
-            color: { type: 'COLOR · HEX → HSL', out: 'hsl(326°, 100%, 73%) · Contrast AAA', hue: 'sakura' },
-            unix:  { type: 'TIMESTAMP · UNIX → JST', out: '2026-12-27 16:30:00 +09:00', hue: 'cyan' },
-            wsl:   { type: 'PATH · WIN → WSL', out: '/mnt/c/Users/featlis/Projects', hue: 'mint' },
-            ocr:   { type: 'IMAGE · WINDOWS OCR', out: '「宝石のように澄んだ道具と、育つ知性。」', hue: 'violet' }
-        };
-        demoBtns.forEach((btn) => {
-            if (btn.dataset.demoBound === '1') return;
-            btn.dataset.demoBound = '1';
-            btn.addEventListener('click', () => {
-                const entry = DEMO_DATA[btn.getAttribute('data-cf-demo')];
-                if (!entry) return;
-                demoBtns.forEach((b) => {
-                    const on = b === btn;
-                    b.classList.toggle('on', on);
-                    b.setAttribute('aria-pressed', String(on));
-                });
-                if (demoLabel) demoLabel.textContent = entry.type;
-                if (demoOut) demoOut.textContent = entry.out;
-                if (window.OpticalBg && !lockedHue) {
-                    window.OpticalBg.setHue(entry.hue);
-                    window.OpticalBg.pulse(0.72, 0.36);
-                }
-            });
-        });
-    }
-
-    /* ---------- Game-Style 5-Gem Artifact Selector Stage ---------- */
-    function initArtifactSelector() {
-        const cards = Array.from(document.querySelectorAll('[data-gem-tab]'));
-        const stages = Array.from(document.querySelectorAll('[data-gem-panel]'));
-        if (!cards.length || !stages.length) return;
-
-        const activate = (id, pulse = true) => {
-            cards.forEach((c) => {
-                const on = c.getAttribute('data-gem-tab') === id;
-                c.classList.toggle('is-active', on);
-                c.setAttribute('aria-selected', String(on));
-                c.setAttribute('tabindex', on ? '0' : '-1');
-            });
-            let activeHue = null;
-            stages.forEach((s) => {
-                const on = s.getAttribute('data-gem-panel') === id;
-                s.classList.toggle('is-active', on);
-                s.hidden = !on;
-                if (on) activeHue = s.getAttribute('data-hue');
-            });
-            if (pulse && window.OpticalBg && !lockedHue && activeHue) {
-                window.OpticalBg.setHue(activeHue);
-                window.OpticalBg.pulse(0.50, 0.56);
-            }
-        };
-
-        cards.forEach((card, idx) => {
-            if (card.dataset.gemBound === '1') return;
-            card.dataset.gemBound = '1';
-            card.addEventListener('click', () => activate(card.getAttribute('data-gem-tab'), true));
-            card.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    const next = cards[(idx + 1) % cards.length];
-                    activate(next.getAttribute('data-gem-tab'), true);
-                    next.focus();
-                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    const prev = cards[(idx - 1 + cards.length) % cards.length];
-                    activate(prev.getAttribute('data-gem-tab'), true);
-                    prev.focus();
-                }
-            });
-        });
-    }
-
-    /* ---------- Specular Crystal Sheen & 3D Tilt ---------- */
-    function initCrystalPhysics() {
-        if (isReduced()) return;
-        const els = document.querySelectorAll('.dock-nav, .gem-frame, .gem-card, .quest-card, .work-panel, .plate');
-        els.forEach((el) => {
-            if (el.dataset.physBound === '1') return;
-            el.dataset.physBound = '1';
-            const tilt = el.hasAttribute('data-tilt');
-            el.addEventListener('pointermove', (e) => {
-                const rect = el.getBoundingClientRect();
-                if (!rect.width || !rect.height) return;
-                const px = (e.clientX - rect.left) / rect.width;
-                const py = (e.clientY - rect.top) / rect.height;
-                el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-                el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-                if (tilt) {
-                    el.style.setProperty('--rx', ((0.5 - py) * 5.0).toFixed(2) + 'deg');
-                    el.style.setProperty('--ry', ((px - 0.5) * 5.0).toFixed(2) + 'deg');
-                }
-            }, { passive: true });
-            if (tilt) {
-                el.addEventListener('pointerleave', () => {
-                    el.style.setProperty('--rx', '0deg');
-                    el.style.setProperty('--ry', '0deg');
-                }, { passive: true });
-            }
-        });
-    }
-
-    function initOpticalScroll() {
-        const chapters = document.querySelectorAll('[data-optical-hue]');
-        if (!chapters.length || !('IntersectionObserver' in window) || !window.OpticalBg) return;
-        opticalObserver = new IntersectionObserver((entries) => {
-            if (lockedHue) return;
-            entries.forEach((en) => {
-                if (!en.isIntersecting) return;
-                const hue = en.target.getAttribute('data-optical-hue');
-                window.OpticalBg.setHue(hue === 'auto' ? null : hue);
-            });
-        }, { threshold: 0.35 });
-        chapters.forEach((c) => opticalObserver.observe(c));
-    }
-
-    function initCounts() {
-        const nums = document.querySelectorAll('[data-count]');
-        if (!nums.length) return;
-        if (isReduced() || !('IntersectionObserver' in window)) {
-            nums.forEach((n) => { n.textContent = n.getAttribute('data-count'); });
+    let navigating = false;
+    async function navigateTo(href, push = true) {
+        if (navigating || location.protocol === 'file:') {
+            location.href = href;
             return;
         }
-        countObserver = new IntersectionObserver((entries) => {
-            entries.forEach((en) => {
-                if (!en.isIntersecting) return;
-                const el = en.target;
-                countObserver.unobserve(el);
-                const end = Number(el.getAttribute('data-count') || '0');
-                const t0 = performance.now();
-                const run = (now) => {
-                    const k = Math.min(1, (now - t0) / 680);
-                    el.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3))));
-                    if (k < 1) requestAnimationFrame(run);
-                };
-                requestAnimationFrame(run);
-            });
-        }, { threshold: 0.35 });
-        nums.forEach((n) => countObserver.observe(n));
-    }
-
-    function initReveal() {
-        const targets = document.querySelectorAll('.reveal-block, .quest-card, .work-panel');
-        if (!targets.length || isReduced() || !('IntersectionObserver' in window)) return;
-        const cutoff = window.innerHeight * 0.98;
-        const pending = [];
-        targets.forEach((el) => {
-            if (el.getBoundingClientRect().top > cutoff) {
-                el.classList.add('reveal-pending');
-                pending.push(el);
-            }
-        });
-        if (!pending.length) return;
-        revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach((en) => {
-                if (!en.isIntersecting) return;
-                en.target.classList.add('is-revealed');
-                revealObserver.unobserve(en.target);
-            });
-        }, { threshold: 0.05 });
-        pending.forEach((el) => revealObserver.observe(el));
-    }
-
-    function initFilters() {
-        document.querySelectorAll('[data-filter-group]').forEach((bar) => {
-            if (bar.dataset.filterBound === '1') return;
-            bar.dataset.filterBound = '1';
-            const group = bar.getAttribute('data-filter-group');
-            const buttons = bar.querySelectorAll('[data-filter]');
-            buttons.forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const val = btn.getAttribute('data-filter');
-                    buttons.forEach((b) => {
-                        const active = b === btn;
-                        b.classList.toggle('on', active);
-                        b.setAttribute('aria-pressed', String(active));
-                    });
-                    document.querySelectorAll(`[data-group="${group}"]`).forEach((item) => {
-                        const cats = (item.getAttribute('data-cat') || '').split(/\s+/);
-                        item.hidden = !(val === 'all' || cats.includes(val));
-                    });
-                });
-            });
-        });
-    }
-
-    /* ---------- Live GitHub Console ---------- */
-    function renderGithubConsole(data) {
-        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
-        setTxt('ghRepoCount', data.public_repos ?? 28);
-        setTxt('ghFollowers', data.followers ?? 24);
-        setTxt('ghStars', data.stars ?? 7);
-
-        const bar = document.getElementById('ghLangBar');
-        const legend = document.getElementById('ghLangLegend');
-        if (bar && legend && Array.isArray(data.langs) && data.langs.length) {
-            bar.innerHTML = '';
-            legend.innerHTML = '';
-            const total = data.langs.reduce((a, b) => a + b[1], 0) || 1;
-            data.langs.slice(0, 6).forEach(([lang, cnt], i) => {
-                const pct = Math.max(4, Math.round((cnt / total) * 100));
-                const seg = document.createElement('span');
-                seg.className = `gh-lang-seg seg-${i}`;
-                seg.style.width = `${pct}%`;
-                seg.title = `${lang}: ${cnt}`;
-                bar.appendChild(seg);
-                const item = document.createElement('span');
-                const dot = document.createElement('i');
-                dot.className = `gh-lang-dot seg-${i}`;
-                item.append(dot, document.createTextNode(`${lang} ${pct}%`));
-                legend.appendChild(item);
-            });
-        }
-
-        const list = document.getElementById('ghRecentRepos');
-        if (list && Array.isArray(data.recent) && data.recent.length) {
-            list.innerHTML = '';
-            data.recent.slice(0, 5).forEach((r) => {
-                const a = document.createElement('a');
-                a.className = 'gh-repo';
-                a.href = r.url;
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
-                const name = document.createElement('span');
-                name.className = 'gh-repo-name';
-                name.textContent = r.name;
-                a.appendChild(name);
-                if (r.lang) {
-                    const pill = document.createElement('span');
-                    pill.className = 'gh-lang-pill';
-                    pill.textContent = r.lang;
-                    a.appendChild(pill);
-                }
-                const dt = document.createElement('span');
-                dt.className = 'gh-repo-date';
-                dt.textContent = r.updated || '';
-                a.appendChild(dt);
-                list.appendChild(a);
-            });
-        }
-    }
-
-    async function initGithubConsole() {
-        if (!document.getElementById('ghConsole')) return;
-        const CACHE_KEY = 'gh_console_v8';
-        const cachedRaw = getStorage(sessionStorage, CACHE_KEY);
-        if (cachedRaw) {
-            try {
-                const cached = JSON.parse(cachedRaw);
-                if (cached && Date.now() - cached.ts < 30 * 60 * 1000) { renderGithubConsole(cached.data); return; }
-            } catch (e) { removeStorage(sessionStorage, CACHE_KEY); }
-        }
-        try {
-            const [uRes, rRes] = await Promise.all([
-                fetch('https://api.github.com/users/featlis', { headers: { Accept: 'application/vnd.github+json' } }),
-                fetch('https://api.github.com/users/featlis/repos?per_page=100&sort=pushed', { headers: { Accept: 'application/vnd.github+json' } })
-            ]);
-            if (!uRes.ok || !rRes.ok) return;
-            const user = await uRes.json();
-            const repos = await rRes.json();
-            if (!Array.isArray(repos)) return;
-            const langMap = {};
-            let stars = 0;
-            repos.forEach((r) => {
-                if (r.fork) return;
-                stars += r.stargazers_count || 0;
-                if (r.language) langMap[r.language] = (langMap[r.language] || 0) + 1;
-            });
-            const langs = Object.entries(langMap).sort((a, b) => b[1] - a[1]);
-            const recent = repos.filter((r) => !r.fork).slice(0, 5).map((r) => ({
-                name: r.name, url: r.html_url, lang: r.language || '', updated: (r.pushed_at || '').slice(0, 10)
-            }));
-            const data = { public_repos: user.public_repos, followers: user.followers, stars, langs, recent };
-            setStorage(sessionStorage, CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
-            renderGithubConsole(data);
-        } catch (e) { /* keep static fallback */ }
-    }
-
-    /* ---------- Command Palette (Ctrl+K) ---------- */
-    let paletteSel = 0;
-    let paletteItems = [];
-
-    function buildPaletteItems() {
-        return [
-            { label: 'HOME（星宝石ロビー）', kw: 'home top index トップ ホーム', url: resolveAppUrl('./'), hint: 'STAGE' },
-            { label: 'WORKS（全10作品アーカイブ）', kw: 'apps os madoiro phylona botdeck equake アプリ', url: resolveAppUrl('featlis-apps'), hint: 'STAGE' },
-            { label: 'ClipFlyout v2.2（Windows 11）', kw: 'clipflyout clipboard ocr wsl fluent', url: resolveAppUrl('clipflyout'), hint: 'APP' },
-            { label: 'Project Tsubomi（ボトムアップ型AI）', kw: 'tsubomi ai phase3 つぼみ', url: resolveAppUrl('tsubomi'), hint: 'AI' },
-            { label: 'Discord Bot 一覧（5種）', kw: 'discord bot list ボット', url: resolveAppUrl('featlis-discordbot'), hint: 'STAGE' },
-            { label: 'TwitterTranslateBOT', kw: 'twitter x translate bot 翻訳', url: resolveAppUrl('twitter-translate-bot'), hint: 'BOT' },
-            { label: 'FindTrends（トレンド監視Bot）', kw: 'trends graph トレンド', url: resolveAppUrl('find-trends'), hint: 'BOT' },
-            { label: 'TimeSignal（自動時報Bot）', kw: 'time signal 時報', url: resolveAppUrl('time-signal'), hint: 'BOT' },
-            { label: 'PrintTweet（ツイート画像化Bot）', kw: 'print tweet 画像化', url: resolveAppUrl('print-tweet'), hint: 'BOT' },
-            { label: 'テーマ切替（星夜ジュエル ⇄ 光彩）', kw: 'theme dark light nocturne daylight 星夜 光彩', action: 'mode', hint: 'MODE' },
-            { label: '共鳴プリズム切替（虹/桜/蒼/翠/紫）', kw: 'color hue spectrum 桜 蒼 若葉 紫', action: 'hue', hint: 'PRISM' },
-            { label: 'GitHub (@featlis)', kw: 'github repo ソース', url: 'https://github.com/featlis', ext: true, hint: 'EXT' },
-            { label: 'X / Twitter (@featlis)', kw: 'x twitter contact 連絡', url: 'https://x.com/featlis', ext: true, hint: 'EXT' },
-            { label: 'GitHub Sponsors で応援', kw: 'sponsor 支援 応援', url: 'https://github.com/sponsors/featlis', ext: true, hint: 'EXT' }
-        ];
-    }
-
-    function runPaletteAction(action) {
-        if (action === 'mode') {
-            const next = toggleMode();
-            showToast(next === 'daylight' ? '光彩モードへ切替' : '星夜ジュエルモードへ切替');
-        } else if (action === 'hue') {
-            const idx = HUE_CYCLE.indexOf(lockedHue);
-            setSpectrumHue(HUE_CYCLE[(idx + 1) % HUE_CYCLE.length], true);
-        }
-    }
-
-    function renderPalette(q) {
-        const list = document.getElementById('paletteList');
-        if (!list) return;
-        const term = (q || '').trim().toLowerCase();
-        const all = buildPaletteItems();
-        paletteItems = term ? all.filter((it) => `${it.label} ${it.kw}`.toLowerCase().includes(term)) : all;
-        paletteSel = 0;
-        list.innerHTML = '';
-        if (!paletteItems.length) {
-            const empty = document.createElement('div');
-            empty.className = 'palette-empty';
-            empty.textContent = '一致する項目がありません';
-            list.appendChild(empty);
+        const url = new URL(href, location.href);
+        if (url.origin !== location.origin) { location.href = href; return; }
+        if (url.pathname === location.pathname && url.hash) {
+            const target = document.getElementById(url.hash.slice(1));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
             return;
         }
-        paletteItems.forEach((it, idx) => {
-            const el = document.createElement(it.url ? 'a' : 'button');
-            el.className = 'palette-row' + (idx === 0 ? ' sel' : '');
-            if (it.url) {
-                el.href = it.url;
-                if (it.ext) { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
-                el.addEventListener('click', () => closePalette());
-            } else {
-                el.type = 'button';
-                el.addEventListener('click', () => { closePalette(); runPaletteAction(it.action); });
-            }
-            const bar = document.createElement('span'); bar.className = 'p-bar';
-            const lbl = document.createElement('span'); lbl.textContent = it.label;
-            const hint = document.createElement('span'); hint.className = 'hint'; hint.textContent = it.hint;
-            el.append(bar, lbl, hint);
-            list.appendChild(el);
-        });
-    }
-
-    function openPalette() {
-        const dlg = document.getElementById('palette');
-        const input = document.getElementById('paletteInput');
-        if (!dlg) return;
-        renderPalette('');
-        if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
-        if (input) { input.value = ''; requestAnimationFrame(() => input.focus()); }
-    }
-
-    function closePalette() {
-        const dlg = document.getElementById('palette');
-        if (!dlg) return;
-        if (typeof dlg.close === 'function') { if (dlg.open) dlg.close(); } else dlg.removeAttribute('open');
-    }
-
-    function initPalette() {
-        const dlg = document.getElementById('palette');
-        const input = document.getElementById('paletteInput');
-        const btn = document.getElementById('paletteBtn');
-        const closeBtn = document.getElementById('paletteClose');
-        if (btn) btn.addEventListener('click', openPalette);
-        if (closeBtn) closeBtn.addEventListener('click', closePalette);
-        if (dlg) dlg.addEventListener('click', (e) => { if (e.target === dlg) closePalette(); });
-        if (input) {
-            input.addEventListener('input', () => renderPalette(input.value));
-            input.addEventListener('keydown', (e) => {
-                const list = document.getElementById('paletteList');
-                if (!list || !paletteItems.length) return;
-                if (e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    paletteSel = (paletteSel + 1) % paletteItems.length;
-                    list.querySelectorAll('.palette-row').forEach((r, i) => r.classList.toggle('sel', i === paletteSel));
-                } else if (e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    paletteSel = (paletteSel - 1 + paletteItems.length) % paletteItems.length;
-                    list.querySelectorAll('.palette-row').forEach((r, i) => r.classList.toggle('sel', i === paletteSel));
-                } else if (e.key === 'Enter') {
-                    const row = list.querySelectorAll('.palette-row')[paletteSel];
-                    if (row) { e.preventDefault(); row.click(); }
-                }
-            });
-        }
-        document.addEventListener('keydown', (e) => {
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-                e.preventDefault();
-                if (dlg && dlg.open) closePalette(); else openPalette();
-            }
-        });
-    }
-
-    function updateScrollUi() {
-        const bar = document.getElementById('progressBar');
-        const h = document.documentElement.scrollHeight - window.innerHeight;
-        if (bar) bar.style.width = `${h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0}%`;
-        const toTop = document.getElementById('toTop');
-        if (toTop) toTop.classList.toggle('show', window.scrollY > 360);
-    }
-
-    function updateActiveNav(urlStr = location.href) {
-        const curKey = normalizePath(new URL(urlStr, location.href).pathname);
-        const botPages = ['featlis-discordbot', 'twitter-translate-bot', 'find-trends', 'time-signal', 'print-tweet'];
-        const navLinks = Array.from(document.querySelectorAll('.dock-nav a, .hud-nav a'));
-        const hasMatch = navLinks.some((a) => {
-            const targetKey = normalizePath(new URL(a.getAttribute('href') || './', location.href).pathname);
-            return targetKey === curKey || (targetKey === 'featlis-discordbot' && botPages.includes(curKey));
-        });
-        if (hasMatch) {
-            navLinks.forEach((a) => {
-                const targetKey = normalizePath(new URL(a.getAttribute('href') || './', location.href).pathname);
-                const active = targetKey === curKey || (targetKey === 'featlis-discordbot' && botPages.includes(curKey));
-                a.classList.toggle('now', active);
-                if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-            });
-        }
-        document.querySelectorAll('.side-nav a').forEach((a) => {
-            const targetKey = normalizePath(new URL(a.getAttribute('href') || './', location.href).pathname);
-            a.classList.toggle('active', targetKey === curKey);
-        });
-    }
-
-    function syncAccordionBtn(accordion) {
-        if (!accordion || !accordion.id) return;
-        const btn = document.querySelector(`[command="--toggle-all"][commandfor="${accordion.id}"]`);
-        if (!btn) return;
-        const items = accordion.querySelectorAll(':scope > details');
-        btn.setAttribute('aria-expanded', String(items.length > 0 && Array.from(items).every((d) => d.open)));
-    }
-
-    function initAccordionOnce() {
-        document.addEventListener('click', (e) => {
-            const btn = e.target.closest('[command="--toggle-all"][commandfor]');
-            if (!btn) return;
-            const acc = document.getElementById(btn.getAttribute('commandfor'));
-            if (!acc) return;
-            const openAll = btn.getAttribute('aria-expanded') !== 'true';
-            acc.querySelectorAll(':scope > details').forEach((d) => { d.open = openAll; });
-            syncAccordionBtn(acc);
-        });
-        document.addEventListener('toggle', (e) => {
-            if (e.target && e.target.matches('.phase-accordion > details')) syncAccordionBtn(e.target.parentElement);
-        }, true);
-    }
-
-    function cleanupPage() {
-        if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
-        if (countObserver) { countObserver.disconnect(); countObserver = null; }
-        if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
-        if (opticalObserver) { opticalObserver.disconnect(); opticalObserver = null; }
-    }
-
-    function initPage() {
-        initHeroInteractive();
-        initArtifactSelector();
-        initOpticalScroll();
-        initCrystalPhysics();
-        initCounts();
-        initFilters();
-        initCopyButtons();
-        initGithubConsole();
-        document.querySelectorAll('.phase-accordion').forEach(syncAccordionBtn);
-        initReveal();
-
-        const y = document.getElementById('year');
-        if (y) y.textContent = String(new Date().getFullYear());
-        if (window.OpticalBg && !lockedHue) {
-            const pageHue = document.body.getAttribute('data-page-hue');
-            window.OpticalBg.setHue(pageHue || null);
-        }
-    }
-
-    function syncHeadMeta(doc) {
-        const copyAttr = (sel, attr) => {
-            const src = doc.querySelector(sel);
-            const dst = document.querySelector(sel);
-            if (src && dst) dst.setAttribute(attr, src.getAttribute(attr) || '');
-        };
-        document.title = doc.title;
-        copyAttr('meta[name="description"]', 'content');
-        copyAttr('link[rel="canonical"]', 'href');
-        copyAttr('meta[property="og:title"]', 'content');
-        copyAttr('meta[property="og:description"]', 'content');
-        copyAttr('meta[property="og:url"]', 'content');
-        copyAttr('meta[property="og:image"]', 'content');
-        copyAttr('meta[name="twitter:image"]', 'content');
-    }
-
-    async function loadPage(url, push = true) {
-        if (isNavigating) return;
-        isNavigating = true;
+        navigating = true;
+        const root = document.getElementById('pjaxRoot');
         try {
-            const res = await fetch(url, { credentials: 'same-origin' });
-            if (!res.ok) { location.href = url; return; }
+            if (root) root.classList.add('is-swapping');
+            const res = await fetch(url.href, { credentials: 'same-origin' });
+            if (!res.ok) { location.href = url.href; return; }
             const html = await res.text();
             const doc = new DOMParser().parseFromString(html, 'text/html');
-            const nextMain = doc.querySelector('main#main');
-            const curMain = document.querySelector('main#main');
-            if (!nextMain || !curMain) { location.href = url; return; }
-
-            const targetUrl = new URL(url, location.href);
-            if (push) history.pushState({ url: targetUrl.href }, '', targetUrl.href);
-
-            fireCutIn(() => {
-                cleanupPage();
-                syncHeadMeta(doc);
-                document.body.className = doc.body.className;
-                const hue = doc.body.getAttribute('data-page-hue');
-                if (hue) document.body.setAttribute('data-page-hue', hue);
-                else document.body.removeAttribute('data-page-hue');
-
-                curMain.replaceWith(nextMain);
-                updateActiveNav(targetUrl.href);
-                if (targetUrl.hash) {
-                    const anchor = document.getElementById(targetUrl.hash.slice(1));
-                    if (anchor) anchor.scrollIntoView({ behavior: 'auto' }); else window.scrollTo(0, 0);
-                } else {
-                    window.scrollTo(0, 0);
-                }
-                initPage();
-                updateScrollUi();
-                const focusTarget = document.querySelector('main#main');
-                if (focusTarget) {
-                    focusTarget.setAttribute('tabindex', '-1');
-                    focusTarget.focus({ preventScroll: true });
-                }
-            });
-        } catch (e) {
-            location.href = url;
+            const nextRoot = doc.getElementById('pjaxRoot');
+            if (!root || !nextRoot) { location.href = url.href; return; }
+            document.title = doc.title;
+            document.body.className = doc.body.className;
+            root.innerHTML = nextRoot.innerHTML;
+            if (push) history.pushState({}, '', url.href);
+            closeStartMenu();
+            initDesktopStage();
+            initWin11Chrome();
+            initSubpageControls();
+            updateTaskbarActive();
+            if (url.hash) {
+                const t = document.getElementById(url.hash.slice(1));
+                if (t) t.scrollIntoView();
+            } else {
+                window.scrollTo({ top: 0 });
+            }
+        } catch {
+            location.href = url.href;
         } finally {
-            setTimeout(() => { isNavigating = false; }, 420);
+            if (root) root.classList.remove('is-swapping');
+            navigating = false;
         }
     }
 
     function initPjax() {
-        if (isFileProtocol()) return;
-        document.addEventListener('click', (e) => {
-            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        document.addEventListener('click', e => {
+            if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
             const a = e.target.closest('a[href]');
             if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
-            const raw = a.getAttribute('href') || '';
-            if (!raw || raw.startsWith('#') || /^(mailto:|tel:|javascript:)/i.test(raw)) return;
-            const u = new URL(a.href, location.href);
-            if (u.origin !== location.origin) return;
-            if (normalizePath(u.pathname) === normalizePath(location.pathname)) {
-                if (u.hash) return;
-                e.preventDefault();
-                window.scrollTo({ top: 0, behavior: isReduced() ? 'auto' : 'smooth' });
-                return;
-            }
+            const raw = a.getAttribute('href');
+            if (!raw || raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('http')) return;
+            if (location.protocol === 'file:') return;
             e.preventDefault();
-            loadPage(u.href, true);
+            navigateTo(a.href, true);
         });
-        window.addEventListener('popstate', () => loadPage(location.href, false));
+        window.addEventListener('popstate', () => navigateTo(location.href, false));
     }
 
-    initGlobalChrome();
-    initPalette();
-    initAccordionOnce();
-    initPjax();
-    updateActiveNav();
-    initPage();
-    updateScrollUi();
+    /* ---------- Boot ---------- */
+    function boot() {
+        applyMode(detectDefaultMode(), false);
+        startClock();
+        initDesktopStage();
+        initWin11Chrome();
+        initStartMenu();
+        initSubpageControls();
+        updateTaskbarActive();
+        initPjax();
 
-    const toTop = document.getElementById('toTop');
-    if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: isReduced() ? 'auto' : 'smooth' }));
-    window.addEventListener('scroll', updateScrollUi, { passive: true });
+        const modeBtn = document.getElementById('modeToggleBtn');
+        const weatherBtn = document.getElementById('tbWeatherBtn');
+        if (modeBtn) modeBtn.addEventListener('click', toggleMode);
+        if (weatherBtn) weatherBtn.addEventListener('click', toggleMode);
+
+        // Subtle crystal ripple on open desktop wallpaper click
+        document.addEventListener('pointerdown', e => {
+            if (!e.target.closest('.win11-window, .win11-taskbar, .start-menu, .orb-node, .crystal-lens')) {
+                if (window.DewWall) window.DewWall.pulse(e.clientX, e.clientY);
+            }
+        }, { passive: true });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
 })();

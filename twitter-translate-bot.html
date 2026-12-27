@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ja" data-mode="nocturne" data-theme="dark">
+<html lang="ja" data-mode="light" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TwitterTranslateBOT — Featlis Discord Bots</title>
-    <meta name="color-scheme" content="dark light">
-    <script>(function(){try{var d=document.documentElement,m=document.querySelector('meta[name="color-scheme"]'),s=localStorage.getItem("prism_mode");if(s!=="daylight"&&s!=="nocturne")s="nocturne";var t=s==="daylight"?"light":"dark";d.setAttribute("data-mode",s);d.setAttribute("data-theme",t);if(m)m.content=t;}catch(e){}})();</script>
+    <meta name="color-scheme" content="light dark">
+    <script>(function(){try{var d=document.documentElement,m=document.querySelector('meta[name="color-scheme"]'),s=localStorage.getItem("win11_prism_mode");if(s!=="dark"&&s!=="light")s="light";d.setAttribute("data-mode",s);d.setAttribute("data-theme",s);if(m)m.content=s;}catch(e){}})();</script>
     <meta name="description" content="Discordに投稿されたX（Twitter）リンクを検出し、引用元ツイートも含めて自動翻訳するBot『TwitterTranslateBOT』の紹介・導入ページ。永続ボタン、国旗リアクション、右クリックメニュー、9つのスラッシュコマンドに対応。">
     <link rel="canonical" href="https://featlis.github.io/twitter-translate-bot">
     <meta property="og:type" content="website">
@@ -16,52 +16,37 @@
     <meta property="og:image" content="https://featlis.github.io/assets/ogp.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://featlis.github.io/assets/ogp.png">
-    <link rel="icon" type="image/png" href="./favicon.png?v=8">
-    <link rel="apple-touch-icon" href="./favicon.png?v=8">
+    <link rel="icon" type="image/png" href="./favicon.png?v=9">
+    <link rel="apple-touch-icon" href="./favicon.png?v=9">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Syne:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="p-peach" data-page-hue="sakura">
+<body class="p-peach">
     <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
-    <canvas id="opticalCanvas" aria-hidden="true"></canvas>
-    <div class="atmo-stars" aria-hidden="true"></div>
-    <div class="slash-layer" id="slashLayer" aria-hidden="true">
-        <div class="slash-blade slash-blade-1"></div>
-        <div class="slash-blade slash-blade-2"></div>
-    </div>
-    <div id="progressBar"></div>
+    <canvas id="dewWall" aria-hidden="true"></canvas>
 
-    <!-- Top Crystal Game-HUD Bar -->
-    <header class="hud-bar">
-        <div class="hud-bar-inner">
-            <a class="hud-brand" href="./">
-                <span class="hud-crest" aria-hidden="true"><i></i></span>
-                <span class="hud-word">FEATLIS</span>
-                <span class="hud-rank">PRISM ARCHIVE</span>
-            </a>
-            <nav class="hud-nav" aria-label="主要ステージ">
-                <a href="./">HOME</a>
-                <a href="featlis-apps">WORKS</a>
-                <a href="clipflyout">CLIPFLYOUT</a>
-                <a href="tsubomi">TSUBOMI</a>
-                <a href="featlis-discordbot" class="now" aria-current="page">BOTS</a>
-            </nav>
-            <div class="hud-tools">
-                <div class="mode-switch" role="group" aria-label="テーマ切替">
-                    <button type="button" class="on" data-mode-btn="nocturne" aria-pressed="true">星夜</button>
-                    <button type="button" data-mode-btn="daylight" aria-pressed="false">光彩</button>
+    <div id="pjaxRoot" class="desktop-stage-root">
+        <div class="subpage-wrap">
+            <section class="win11-window win11-app-window" id="appWin" aria-label="TwitterTranslateBOT — Discord Bot">
+                <div class="win11-titlebar">
+                    <div class="win11-tb-left">
+                        <span class="win11-tb-ic" style="background:linear-gradient(135deg,#f472b6,#fb923c)">𝕏</span>
+                        <span class="win11-tb-title">TwitterTranslateBOT — Discord Bot</span>
+                    </div>
+                    <div class="win11-captions">
+                        <button type="button" class="win11-cap" data-act="max" data-target="appWin" aria-label="最大化" title="最大化 / 元に戻す">
+                            <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1.5" width="9" height="9" rx="1"/></svg>
+                        </button>
+                        <button type="button" class="win11-cap cap-close" data-act="close" data-target="appWin" data-close-href="./" aria-label="閉じてデスクトップへ戻る" title="閉じてデスクトップへ戻る">
+                            <svg viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="2" x2="10" y2="10"/><line x1="10" y1="2" x2="2" y2="10"/></svg>
+                        </button>
+                    </div>
                 </div>
-                <button class="tbtn" id="paletteBtn" type="button" aria-haspopup="dialog" aria-controls="palette">
-                    <span class="kbd-desktop">Ctrl K</span><span class="kbd-mobile">検索</span>
-                </button>
-            </div>
-        </div>
-    </header>
 
-    <div class="container">
-        <nav class="breadcrumb" aria-label="パンくずリスト">
+                <div class="win11-doc-shell">
+<nav class="breadcrumb" aria-label="パンくずリスト">
             <a href="./">トップ</a><span class="sep" aria-hidden="true">/</span>
             <a href="featlis-discordbot">Discord Bot</a><span class="sep" aria-hidden="true">/</span>
             <span aria-current="page">TwitterTranslateBOT</span>
@@ -131,60 +116,77 @@
                 </section>
             </main>
         </div>
-
-        <footer class="site-foot">
-            <p>© <span id="year">2026</span> featlis — Featlis's Portfolio</p>
-            <ul>
-                <li><a href="featlis-discordbot">Discord Bot 一覧</a></li>
-                <li><a href="./">トップ</a></li>
-            </ul>
-        </footer>
+                    <div class="doc-foot">
+                        <span>© 2026 featlis — Featlis Prism Desktop</span>
+                        <span><a href="./">デスクトップへ戻る</a> · <a href="https://github.com/featlis" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+                    </div>
+                </div>
+            </section>
+        </div>
     </div>
 
-    <!-- Floating Bottom Apple visionOS Liquid Glass Navigation Dock -->
-    <nav class="dock-nav" aria-label="メインナビゲーション">
-        <a href="./">
-            <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-            <span>HOME</span>
-        </a>
-        <a href="featlis-apps">
-            <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            <span>WORKS</span>
-        </a>
-        <a href="clipflyout">
-            <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2"/></svg>
-            <span>ClipFlyout</span>
-        </a>
-        <a href="tsubomi">
-            <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11"/><path d="M12 11c0-5 4-8 8-8 0 4-3 8-8 8z"/><path d="M12 14c0-4-3-7-7-7 0 4 3 7 7 7z"/></svg>
-            <span>Tsubomi</span>
-        </a>
-        <a href="featlis-discordbot" class="now" aria-current="page">
-            <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="3"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/></svg>
-            <span>BOTS</span>
-        </a>
-        <span class="dock-sep" aria-hidden="true"></span>
-        <button type="button" id="dockSpectrumBtn" aria-label="背景の光色を切り替え">
-            <span class="dock-spectrum-dot" aria-hidden="true"></span>
-            <span>共鳴光</span>
-        </button>
-    </nav>
-
-
-    <dialog id="palette" closedby="any" aria-label="クイック移動">
-        <div class="palette-box">
-            <div class="palette-head">
-                <input id="paletteInput" type="text" placeholder="ページ・作品・コマンドを検索..." autocomplete="off" aria-label="ページ・作品・コマンドを検索">
-                <button type="button" class="palette-close" id="paletteClose" aria-label="閉じる">Esc</button>
-            </div>
-            <div class="palette-list" id="paletteList" role="listbox" aria-label="検索結果"></div>
+    <!-- WINDOWS 11 START MENU FLYOUT -->
+    <div class="start-menu" id="startMenu" role="dialog" aria-label="スタートメニュー">
+        <input type="search" class="start-search" id="startSearch" placeholder="作品・Discord Bot・ページを検索... (Ctrl+K)" autocomplete="off" aria-label="作品・ページを検索">
+        <div class="start-label"><span>ピン留め済みアプリ・ページ</span><span>Featlis Archive <span id="year">2026</span></span></div>
+        <div class="start-grid" id="startGrid">
+            <a href="./" class="start-item" data-kw="home desktop orrery トップ"><span class="tb-app-chip chip-home">✦</span><span>デスクトップ</span></a>
+            <a href="featlis-apps" class="start-item" data-kw="apps os works madoiro phylona botdeck 作品一覧"><span class="tb-app-chip chip-phylona">⊞</span><span>全10作品一覧</span></a>
+            <a href="clipflyout" class="start-item" data-kw="clipflyout windows acrylic ocr"><span class="tb-app-chip"><img src="assets/clipflyout/app-icon.png" width="24" height="24" alt=""></span><span>ClipFlyout v2.2</span></a>
+            <a href="tsubomi" class="start-item" data-kw="tsubomi ai dxgi phase 3"><span class="tb-app-chip"><img src="assets/tsubomi/app-icon.webp" width="24" height="24" alt=""></span><span>Project Tsubomi</span></a>
+            <a href="featlis-discordbot" class="start-item" data-kw="discord bot translate ocr indra"><span class="tb-app-chip chip-bots">訳</span><span>Discord Bot 群</span></a>
+            <a href="twitter-translate-bot" class="start-item" data-kw="twitter translate bot x 翻訳"><span class="tb-app-chip chip-madoiro">𝕏</span><span>TranslateBOT</span></a>
         </div>
-    </dialog>
+        <div class="start-foot">
+            <span><strong>Featlis</strong> (@featlis)</span>
+            <div style="display:flex;gap:var(--space-2);">
+                <a href="https://github.com/featlis" target="_blank" rel="noopener noreferrer" class="w11-btn btn-sm">GitHub ↗</a>
+                <a href="https://github.com/sponsors/featlis" target="_blank" rel="noopener noreferrer" class="w11-btn w11-btn-accent btn-sm">♥ Sponsor</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTHENTIC WINDOWS 11 BOTTOM MICA TASKBAR -->
+    <footer class="win11-taskbar" role="navigation" aria-label="Windows タスクバー">
+        <div class="tb-left">
+            <button type="button" class="tb-weather" id="tbWeatherBtn" title="光彩 / 星夜 Mica 切替">
+                <span aria-hidden="true">✦</span>
+                <div><span id="tbSkyLabel">光彩 Mica</span><small>10 Apps · 5 Bots</small></div>
+            </button>
+        </div>
+        <div class="tb-center">
+            <button type="button" class="tb-icon" id="startBtn" aria-label="スタートメニュー" title="スタート (Ctrl+K)">
+                <span class="win-start-glyph" aria-hidden="true">
+                    <span class="wg-1"></span><span class="wg-2"></span>
+                    <span class="wg-3"></span><span class="wg-4"></span>
+                </span>
+            </button>
+            <button type="button" class="tb-search-pill" id="tbSearchBtn" aria-label="検索">⌕ 検索... Ctrl+K</button>
+            <a href="./" class="tb-icon" title="デスクトップ (Home)">
+                <span class="tb-app-chip chip-home">✦</span>
+            </a>
+            <a href="featlis-apps" class="tb-icon" title="アプリ・OS一覧 (10作品)">
+                <span class="tb-app-chip chip-phylona">⊞</span>
+            </a>
+            <a href="clipflyout" class="tb-icon" title="ClipFlyout v2.2">
+                <span class="tb-app-chip"><img src="assets/clipflyout/app-icon.png" width="24" height="24" alt="ClipFlyout"></span>
+            </a>
+            <a href="tsubomi" class="tb-icon" title="Project Tsubomi">
+                <span class="tb-app-chip"><img src="assets/tsubomi/app-icon.webp" width="24" height="24" alt="Tsubomi"></span>
+            </a>
+            <a href="featlis-discordbot" class="tb-icon active" aria-current="page" title="Discord Bot 一覧 (5体)">
+                <span class="tb-app-chip chip-bots">訳</span>
+            </a>
+        </div>
+        <div class="tb-right">
+            <button type="button" class="tb-mode-btn" id="modeToggleBtn" title="光彩 / 星夜 切替">☀ 光彩</button>
+            <div class="tb-clock" id="winClock">--:--<span>2026/12/28</span></div>
+        </div>
+    </footer>
+
     <div id="toastRegion" role="region" aria-label="通知"></div>
     <div id="toastLive" class="sr-only" aria-live="polite"></div>
-    <button id="toTop" type="button" aria-label="トップへ戻る">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-    </button>
+
     <script src="js/optical-bg.js"></script>
     <script src="js/script.js"></script>
 </body>
