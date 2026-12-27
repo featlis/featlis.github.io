@@ -20,7 +20,7 @@
     <link rel="apple-touch-icon" href="./favicon.png?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="p-mint" data-page-hue="mint">
@@ -101,7 +101,7 @@
 
             <main id="main" class="side-main">
                 <section class="plate plate-mint" id="visual">
-                    <h2 style="margin-bottom:12px;">ビジュアルとコンセプト</h2>
+                    <h2 style="margin-bottom:var(--space-3);">ビジュアルとコンセプト</h2>
                     <div class="tsubomi-hero-frame">
                         <img src="assets/tsubomi/hero.webp" width="1600" height="533" alt="ピンクのつぼみから淡い緑の葉が芽吹くProject Tsubomiのビジュアル" class="tsubomi-hero-img" fetchpriority="high" decoding="async">
                     </div>
@@ -109,7 +109,7 @@
                 </section>
 
                 <section class="plate plate-mint" id="features">
-                    <h2 style="margin-bottom:14px;">主な特徴と考え方</h2>
+                    <h2 style="margin-bottom:var(--space-4);">主な特徴と考え方</h2>
                     <div class="feature-grid">
                         <div class="feature-item">
                             <h3>全体観察の3層構造</h3>
@@ -139,8 +139,8 @@
                 </section>
 
                 <section class="plate plate-mint" id="phases">
-                    <h2 style="margin-bottom:10px;">開発フェーズ</h2>
-                    <p class="text-soft" style="margin-bottom:14px;">観察 → 知識化 → 模倣 → 汎化と自律試行の順に一段ずつ進めています。Phase 0〜2 の基盤実装を完了し、現在は Phase 3 を進行中です。</p>
+                    <h2 style="margin-bottom:var(--space-3);">開発フェーズ</h2>
+                    <p class="text-soft" style="margin-bottom:var(--space-4);">観察 → 知識化 → 模倣 → 汎化と自律試行の順に一段ずつ進めています。Phase 0〜2 の基盤実装を完了し、現在は Phase 3 を進行中です。</p>
                     <div class="app-table-container">
                         <table class="app-table">
                             <thead>
@@ -234,7 +234,7 @@
                 <section class="split-2">
                     <div class="split-cell">
                         <span class="split-label">DESIGN PROMISES</span>
-                        <h2 style="font-size:1.15rem;margin-bottom:10px;">設計の約束</h2>
+                        <h2 style="font-size:var(--text-h3);margin-bottom:var(--space-3);">設計の約束</h2>
                         <ul class="promise-list">
                             <li><span>画面データや記録ファイルを外部へ送信せず、知識化と自己解釈はローカル完結。</span></li>
                             <li><span>パスワード欄は記録せず、除外アプリや認証画面はフレームでも黒塗り・停止。</span></li>
@@ -244,7 +244,7 @@
                     </div>
                     <div class="split-cell">
                         <span class="split-label">TECH STACK</span>
-                        <h2 style="font-size:1.15rem;margin-bottom:10px;">技術スタック</h2>
+                        <h2 style="font-size:var(--text-h3);margin-bottom:var(--space-3);">技術スタック</h2>
                         <ul class="pane-bullets">
                             <li><strong>基盤</strong>：C# / .NET 9（WPF）</li>
                             <li><strong>画面取得</strong>：Vortice（Direct3D11 / DXGI Desktop Duplication）</li>

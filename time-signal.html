@@ -20,7 +20,7 @@
     <link rel="apple-touch-icon" href="./favicon.png?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=JetBrains+Mono:wght@400;700&family=Outfit:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="p-yellow" data-page-hue="amber">
@@ -96,10 +96,10 @@
 
             <main id="main" class="side-main">
                 <section class="plate">
-                    <h2 style="margin-bottom:10px;">機能紹介</h2>
-                    <p class="text-soft" style="margin-bottom:14px;">毎時 00 分ぴったりに指定チャンネルへ時報（「〇〇時をお知らせします」）を送信。サーバーマシンのシステム時刻のズレを防ぐため、外部 NTP サーバーから正確な時刻を取得してミリ秒単位で自動補正します。</p>
+                    <h2 style="margin-bottom:var(--space-3);">機能紹介</h2>
+                    <p class="text-soft" style="margin-bottom:var(--space-4);">毎時 00 分ぴったりに指定チャンネルへ時報（「〇〇時をお知らせします」）を送信。サーバーマシンのシステム時刻のズレを防ぐため、外部 NTP サーバーから正確な時刻を取得してミリ秒単位で自動補正します。</p>
 
-                    <h3 style="margin:18px 0 8px;">主なコマンド（管理者のみ）</h3>
+                    <h3 style="margin:var(--space-5) 0 var(--space-2);">主なコマンド（管理者のみ）</h3>
                     <ul class="cmd-list">
                         <li><code>/set_signal_channel</code><button type="button" class="copy-btn" data-copy="/set_signal_channel" data-copy-label="/set_signal_channel">コピー</button><span class="cmd-desc">実行したチャンネルを時報送信先に設定</span></li>
                         <li><code>/stop_signal</code><button type="button" class="copy-btn" data-copy="/stop_signal" data-copy-label="/stop_signal">コピー</button><code>/resume_signal</code><button type="button" class="copy-btn" data-copy="/resume_signal" data-copy-label="/resume_signal">コピー</button><span class="cmd-desc">時報の一時停止と再開</span></li>
