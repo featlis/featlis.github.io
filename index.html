@@ -3,24 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Featlis — 星硝子の展覧室 | Nocturne Prism Gallery</title>
+    <title>FEATLIS — Stellar Prism Archive</title>
     <meta name="color-scheme" content="dark light">
-    <script>(function(){try{var d=document.documentElement,m=document.querySelector('meta[name="color-scheme"]'),s=localStorage.getItem("gallery_mode");if(s!=="porcelain"&&s!=="nocturne")s="nocturne";var t=s==="porcelain"?"light":"dark";d.setAttribute("data-mode",s);d.setAttribute("data-theme",t);if(m)m.content=t;}catch(e){}})();</script>
-    <meta name="description" content="Featlisのポートフォリオ。Windowsアプリ『ClipFlyout v2.2』、Androidランチャー『Madoiro』、ボトムアップ型AI『Project Tsubomi』、自作OS『Phylona』、Discord Botなどを展示しています。">
+    <script>(function(){try{var d=document.documentElement,m=document.querySelector('meta[name="color-scheme"]'),s=localStorage.getItem("prism_mode");if(s!=="daylight"&&s!=="nocturne")s="nocturne";var t=s==="daylight"?"light":"dark";d.setAttribute("data-mode",s);d.setAttribute("data-theme",t);if(m)m.content=t;}catch(e){}})();</script>
+    <meta name="description" content="Featlisのポートフォリオ。Windowsアプリ『ClipFlyout v2.2』、Androidランチャー『Madoiro』、ボトムアップ型AI『Project Tsubomi』、自作OS『Phylona』、Discord Botなどを紹介しています。">
     <link rel="canonical" href="https://featlis.github.io/">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Featlis">
-    <meta property="og:title" content="Featlis — 星硝子の展覧室">
-    <meta property="og:description" content="Featlisのポートフォリオ。Windowsアプリ『ClipFlyout v2.2』、Androidランチャー『Madoiro』、ボトムアップ型AI『Project Tsubomi』、自作OS『Phylona』、Discord Botなどを展示しています。">
+    <meta property="og:site_name" content="FEATLIS">
+    <meta property="og:title" content="FEATLIS — Stellar Prism Archive">
+    <meta property="og:description" content="Featlisのポートフォリオ。Windowsアプリ『ClipFlyout v2.2』、Androidランチャー『Madoiro』、ボトムアップ型AI『Project Tsubomi』、自作OS『Phylona』、Discord Botなどを紹介しています。">
     <meta property="og:url" content="https://featlis.github.io/">
     <meta property="og:image" content="https://featlis.github.io/assets/ogp.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://featlis.github.io/assets/ogp.png">
-    <link rel="icon" type="image/png" href="./favicon.png?v=7">
-    <link rel="apple-touch-icon" href="./favicon.png?v=7">
+    <link rel="icon" type="image/png" href="./favicon.png?v=8">
+    <link rel="apple-touch-icon" href="./favicon.png?v=8">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -33,25 +33,25 @@
     </div>
     <div id="progressBar"></div>
 
-    <!-- Quiet Hairline Museum Masthead -->
-    <header class="gallery-header">
-        <div class="gallery-header-inner">
-            <a class="masthead-brand" href="./">
-                <span class="masthead-word">Featlis</span>
-                <span class="masthead-sub">星硝子の展覧室</span>
+    <!-- Top Crystal Game-HUD Bar -->
+    <header class="hud-bar">
+        <div class="hud-bar-inner">
+            <a class="hud-brand" href="./">
+                <span class="hud-crest" aria-hidden="true"><i></i></span>
+                <span class="hud-word">FEATLIS</span>
+                <span class="hud-rank">PRISM ARCHIVE</span>
             </a>
-            <nav class="masthead-nav" aria-label="主要ページ">
-                <a href="./" class="now" aria-current="page">展示</a>
-                <a href="featlis-apps">目録</a>
-                <a href="clipflyout">ClipFlyout</a>
-                <a href="tsubomi">Tsubomi</a>
-                <a href="featlis-discordbot">Discord Bot</a>
+            <nav class="hud-nav" aria-label="主要ステージ">
+                <a href="./" class="now" aria-current="page">HOME</a>
+                <a href="featlis-apps">WORKS</a>
+                <a href="clipflyout">CLIPFLYOUT</a>
+                <a href="tsubomi">TSUBOMI</a>
+                <a href="featlis-discordbot">BOTS</a>
             </nav>
-            <div class="masthead-tools">
-                <div class="mode-switch" role="group" aria-label="展覧室モード切替">
+            <div class="hud-tools">
+                <div class="mode-switch" role="group" aria-label="テーマ切替">
                     <button type="button" class="on" data-mode-btn="nocturne" aria-pressed="true">星夜</button>
-                    <span class="mode-sep" aria-hidden="true">/</span>
-                    <button type="button" data-mode-btn="porcelain" aria-pressed="false">白磁</button>
+                    <button type="button" data-mode-btn="daylight" aria-pressed="false">光彩</button>
                 </div>
                 <button class="tbtn" id="paletteBtn" type="button" aria-haspopup="dialog" aria-controls="palette">
                     <span class="kbd-desktop">Ctrl K</span><span class="kbd-mobile">検索</span>
@@ -62,474 +62,488 @@
 
     <div class="container">
         <main id="main">
-            <!-- FULL-BLEED ART EXHIBITION POSTER HERO (ZERO CARDS!) -->
-            <section class="poster-hero" data-optical-hue="auto" aria-label="ヒーロー展示">
-                <div class="poster-upper">
-                    <aside class="vertical-epigraph" aria-hidden="true">
-                        <span class="epigraph-jp">光が透ける仕組みを、静かに編む。</span>
-                        <span class="epigraph-rule"></span>
-                    </aside>
+            <!-- HERO: ANIME-GAME KEY-VISUAL LOBBY STAGE -->
+            <section class="key-visual-hero" data-optical-hue="auto" aria-label="ヒーロー">
+                <div class="kv-story">
+                    <span class="kv-badge"><i>◆</i> PRISM ARCHIVE · VER 2026 · <span id="opticalNm">472nm</span></span>
+                    <h1 class="kv-title">FEATLIS</h1>
+                    <p class="kv-jp-lead"><em>宝石のように澄んだ道具</em>と、観察から育つ知性。</p>
+                    <p class="kv-desc">Windows 11 のネイティブアクリル道具から、時間帯で光が移ろう Android ランチャー、ボトムアップ型 AI、C言語の自作サーバー OS、Discord Bot 群まで。透明な手触りと実用性を仕組みごと作っています。</p>
 
-                    <div>
-                        <p class="poster-kicker">
-                            <i>✦</i>
-                            <span>Exhibition No. 26</span>
-                            <span aria-hidden="true">·</span>
-                            <span id="metaMode">星夜の展覧室</span>
-                        </p>
-                        <h1 class="poster-title">Featlis</h1>
-                        <p class="poster-jp-title"><em>硝子のように澄んだ道具</em>と、観察から育つ知性。</p>
+                    <div class="kv-actions">
+                        <a href="#artifacts" class="btn btn-primary">✦ 作品ステージへ</a>
+                        <a href="featlis-apps" class="btn">全10作品アーカイブ →</a>
+                        <a href="https://github.com/featlis" target="_blank" rel="noopener noreferrer" class="btn btn-accent">GitHub ↗</a>
+                    </div>
+
+                    <div class="resonance-bar">
+                        <span class="resonance-label">PRISM</span>
+                        <div class="resonance-gems" role="group" aria-label="背景の宝石プリズム共鳴切替">
+                            <button type="button" class="res-btn on" data-wave-btn="auto" aria-pressed="true"><span class="res-diamond rd-auto" aria-hidden="true"></span>虹彩</button>
+                            <button type="button" class="res-btn" data-wave-btn="sakura" aria-pressed="false"><span class="res-diamond rd-sakura" aria-hidden="true"></span>桜紅</button>
+                            <button type="button" class="res-btn" data-wave-btn="cyan" aria-pressed="false"><span class="res-diamond rd-cyan" aria-hidden="true"></span>蒼晶</button>
+                            <button type="button" class="res-btn" data-wave-btn="mint" aria-pressed="false"><span class="res-diamond rd-mint" aria-hidden="true"></span>翠玉</button>
+                            <button type="button" class="res-btn" data-wave-btn="violet" aria-pressed="false"><span class="res-diamond rd-violet" aria-hidden="true"></span>紫晶</button>
+                        </div>
                     </div>
                 </div>
 
-                <div class="prism-divider" aria-hidden="true"></div>
+                <!-- Right Column: 3D-Tilt Faceted Crystal HUD Terminal -->
+                <div class="kv-hud-col">
+                    <div class="gem-shell kv-hud-shell" data-tilt>
+                        <div class="gem-frame">
+                            <div class="hud-panel-top">
+                                <span class="hud-live-dot"><i></i> LIVE ARTIFACT TERMINAL</span>
+                                <span id="clock">--:--:-- JST</span>
+                            </div>
 
-                <!-- 3-Column Hairline Museum Placard Strip -->
-                <div class="placard-strip">
-                    <div class="placard-col">
-                        <span class="placard-label">Statement</span>
-                        <p class="placard-bio">Windows 11 のネイティブアクリル道具から、時間帯で光が移ろう Android ランチャー、ボトムアップ型 AI、C言語の自作サーバー OS、Discord Bot 群まで。美しさと実用性を両立する仕組みを自分の手で編んでいます。</p>
-                    </div>
+                            <div class="hud-app-row">
+                                <div class="hud-app-id">
+                                    <img src="assets/clipflyout/app-icon.png" width="44" height="44" alt="ClipFlyout アイコン" class="hud-app-icon" decoding="async">
+                                    <div>
+                                        <strong>ClipFlyout v2.2</strong>
+                                        <span>.NET 10 WPF · DWM Acrylic</span>
+                                    </div>
+                                </div>
+                                <a href="clipflyout" class="btn btn-sm">詳細 →</a>
+                            </div>
 
-                    <div class="placard-col">
-                        <span class="placard-label">Atmosphere &amp; Prism Spectrum</span>
-                        <p class="placard-clock"><span id="clock">--:--:-- JST</span> · <span id="opticalNm">445nm</span></p>
-                        <div class="spectrum-text-bar" role="group" aria-label="背景プリズム光線の波長切替">
-                            <button type="button" class="spectrum-btn on" data-wave-btn="auto" aria-pressed="true"><span class="spec-gem gem-auto" aria-hidden="true"></span>虹光</button>
-                            <button type="button" class="spectrum-btn" data-wave-btn="sakura" aria-pressed="false"><span class="spec-gem gem-sakura" aria-hidden="true"></span>桜</button>
-                            <button type="button" class="spectrum-btn" data-wave-btn="cyan" aria-pressed="false"><span class="spec-gem gem-cyan" aria-hidden="true"></span>蒼</button>
-                            <button type="button" class="spectrum-btn" data-wave-btn="mint" aria-pressed="false"><span class="spec-gem gem-mint" aria-hidden="true"></span>若葉</button>
-                            <button type="button" class="spectrum-btn" data-wave-btn="pearl" aria-pressed="false"><span class="spec-gem gem-pearl" aria-hidden="true"></span>白光</button>
+                            <div class="cf-demo-chips" role="group" aria-label="ClipFlyout 変換デモ">
+                                <button type="button" class="cf-chip on" data-cf-demo="color" aria-pressed="true">#FF74C6</button>
+                                <button type="button" class="cf-chip" data-cf-demo="unix" aria-pressed="false">1798353720</button>
+                                <button type="button" class="cf-chip" data-cf-demo="wsl" aria-pressed="false">C:\Projects</button>
+                                <button type="button" class="cf-chip" data-cf-demo="ocr" aria-pressed="false">画像 OCR</button>
+                            </div>
+
+                            <div class="cf-demo-result" aria-live="polite">
+                                <span class="cf-demo-type" id="cfDemoType">COLOR · HEX → HSL</span>
+                                <span class="cf-demo-out" id="cfDemoOutput">hsl(326°, 100%, 73%) · Contrast AAA</span>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="placard-col">
-                        <span class="placard-label">Explore Archive</span>
-                        <div class="placard-actions">
-                            <a href="#exhibition" class="btn btn-primary">展示作品をめぐる ↓</a>
-                            <a href="featlis-apps" class="hairline-link">全10作品の目録を開く →</a>
-                        </div>
+                    <div class="gem-stats-row">
+                        <div class="gem-stat" style="--stat-color: var(--c-sakura);"><b data-count="15">15</b><span>PROJECTS</span></div>
+                        <div class="gem-stat" style="--stat-color: var(--c-cyan);"><b data-count="5">5</b><span>BOTS</span></div>
+                        <div class="gem-stat" style="--stat-color: var(--c-mint);"><b data-count="28">28</b><span>REPOS</span></div>
                     </div>
                 </div>
             </section>
 
-            <!-- SECTION 01: EDITORIAL MONOGRAPH SPREAD + 3-COL HAIRLINE TRIPTYCH -->
-            <section id="exhibition" data-optical-hue="cyan" aria-labelledby="sec-works">
+            <!-- SECTION 01: GAME-STYLE "5-GEM ARTIFACT SELECTOR" STAGE -->
+            <section id="artifacts" data-optical-hue="cyan" aria-labelledby="sec-works">
                 <div class="sec-head">
                     <div class="sec-head-left">
-                        <span class="sec-num">I.</span>
-                        <h2 id="sec-works">主要展示</h2>
-                        <span class="sec-en">Selected Monograph</span>
+                        <span class="sec-gem-idx">◆ 01</span>
+                        <h2 id="sec-works">主要アーティファクト</h2>
+                        <span class="sec-en">ARTIFACT SELECT STAGE</span>
                     </div>
-                    <a href="featlis-apps" class="hairline-link">全10作品一覧 →</a>
+                    <a href="featlis-apps" class="btn btn-sm">全10作品を見る →</a>
                 </div>
 
-                <!-- Hairline Plate Switcher -->
-                <div class="plate-index" role="tablist" aria-label="展示プレート切替">
-                    <button type="button" class="plate-tab is-active" role="tab" id="ptab-cf" aria-selected="true" aria-controls="ppanel-cf" data-plate-tab="cf"><em>01</em> ClipFlyout v2.2</button>
-                    <button type="button" class="plate-tab" role="tab" id="ptab-madoiro" aria-selected="false" aria-controls="ppanel-madoiro" tabindex="-1" data-plate-tab="madoiro"><em>02</em> Madoiro 窓色</button>
-                    <button type="button" class="plate-tab" role="tab" id="ptab-tsubomi" aria-selected="false" aria-controls="ppanel-tsubomi" tabindex="-1" data-plate-tab="tsubomi"><em>03</em> Project Tsubomi</button>
-                    <button type="button" class="plate-tab" role="tab" id="ptab-phylona" aria-selected="false" aria-controls="ppanel-phylona" tabindex="-1" data-plate-tab="phylona"><em>04</em> Phylona OS</button>
-                    <button type="button" class="plate-tab" role="tab" id="ptab-botdeck" aria-selected="false" aria-controls="ppanel-botdeck" tabindex="-1" data-plate-tab="botdeck"><em>05</em> BotDeck</button>
+                <!-- 5 Cut-Gemstone Selector Cards -->
+                <div class="gem-selector-row" role="tablist" aria-label="主要作品切替">
+                    <button type="button" class="gem-card is-active" role="tab" id="gtab-cf" aria-selected="true" aria-controls="gpanel-cf" data-gem-tab="cf" style="--gem-color: var(--c-cyan); --gem-glow: var(--c-cyan-glow);">
+                        <span class="gem-card-top"><span>◆ 01</span><span>WIN11</span></span>
+                        <strong>ClipFlyout</strong>
+                        <span class="gem-sub">v2.2 · .NET 10</span>
+                    </button>
+                    <button type="button" class="gem-card" role="tab" id="gtab-madoiro" aria-selected="false" aria-controls="gpanel-madoiro" tabindex="-1" data-gem-tab="madoiro" style="--gem-color: var(--c-sakura); --gem-glow: var(--c-sakura-glow);">
+                        <span class="gem-card-top"><span>◆ 02</span><span>ANDROID</span></span>
+                        <strong>Madoiro 窓色</strong>
+                        <span class="gem-sub">Kotlin · OKLab</span>
+                    </button>
+                    <button type="button" class="gem-card" role="tab" id="gtab-tsubomi" aria-selected="false" aria-controls="gpanel-tsubomi" tabindex="-1" data-gem-tab="tsubomi" style="--gem-color: var(--c-mint); --gem-glow: var(--c-mint-glow);">
+                        <span class="gem-card-top"><span>◆ 03</span><span>AI LAB</span></span>
+                        <strong>Tsubomi</strong>
+                        <span class="gem-sub">Phase 3 · WPF</span>
+                    </button>
+                    <button type="button" class="gem-card" role="tab" id="gtab-phylona" aria-selected="false" aria-controls="gpanel-phylona" tabindex="-1" data-gem-tab="phylona" style="--gem-color: var(--c-violet); --gem-glow: var(--c-violet-glow);">
+                        <span class="gem-card-top"><span>◆ 04</span><span>OS</span></span>
+                        <strong>Phylona OS</strong>
+                        <span class="gem-sub">C · UEFI · x64</span>
+                    </button>
+                    <button type="button" class="gem-card" role="tab" id="gtab-botdeck" aria-selected="false" aria-controls="gpanel-botdeck" tabindex="-1" data-gem-tab="botdeck" style="--gem-color: var(--c-amber); --gem-glow: var(--c-amber-glow);">
+                        <span class="gem-card-top"><span>◆ 05</span><span>GUI</span></span>
+                        <strong>BotDeck</strong>
+                        <span class="gem-sub">Avalonia · Skia</span>
+                    </button>
                 </div>
 
-                <!-- Plate 01: ClipFlyout v2.2 (With Live Interactive Dark Crystal Demo) -->
-                <article class="exhibit-panel is-active" role="tabpanel" id="ppanel-cf" aria-labelledby="ptab-cf" data-plate-panel="cf" data-hue="cyan">
-                    <div class="exhibit-frame">
-                        <div class="frame-top">
-                            <span>PLATE 01 · DWM ACRYLIC LIVE DEMO</span>
-                            <img src="assets/clipflyout/app-icon.png" width="48" height="48" alt="ClipFlyout アイコン" class="frame-icon" decoding="async">
-                        </div>
-                        <div class="cf-demo-chips" role="group" aria-label="ClipFlyout 変換デモ">
-                            <button type="button" class="cf-chip on" data-cf-demo="color" aria-pressed="true">#FF7AB8</button>
-                            <button type="button" class="cf-chip" data-cf-demo="unix" aria-pressed="false">1798353720</button>
-                            <button type="button" class="cf-chip" data-cf-demo="wsl" aria-pressed="false">C:\Projects</button>
-                            <button type="button" class="cf-chip" data-cf-demo="ocr" aria-pressed="false">画像 OCR</button>
-                        </div>
-                        <div class="cf-demo-result" aria-live="polite">
-                            <span class="cf-demo-type" id="cfDemoType">Color · HEX → HSL</span>
-                            <span class="cf-demo-out" id="cfDemoOutput">hsl(331°, 100%, 74%) · Contrast AAA</span>
-                        </div>
-                    </div>
+                <!-- Selected Artifact Panoramic Bevelled Stage -->
+                <div class="gem-shell">
+                    <div class="gem-frame">
+                        <!-- Artifact 01: ClipFlyout -->
+                        <article class="artifact-panel is-active" role="tabpanel" id="gpanel-cf" aria-labelledby="gtab-cf" data-gem-panel="cf" data-hue="cyan">
+                            <div class="artifact-pedestal" style="--pedestal-glow: var(--c-cyan-glow);">
+                                <span class="pedestal-stars" aria-hidden="true">✦ ✦ ✦</span>
+                                <div class="pedestal-orbit">
+                                    <img src="assets/clipflyout/app-icon.png" width="60" height="60" alt="ClipFlyout アイコン" decoding="async">
+                                </div>
+                                <div class="pedestal-chips">
+                                    <span class="pedestal-chip">18 Data Types</span>
+                                    <span class="pedestal-chip">Windows OCR</span>
+                                    <span class="pedestal-chip">Fluent 2 Pill</span>
+                                </div>
+                            </div>
+                            <div class="artifact-copy">
+                                <p class="artifact-copy-meta">◆ ARTIFACT 01 · WINDOWS 11 · .NET 10 WPF</p>
+                                <h3>ClipFlyout v2.2</h3>
+                                <p>コピーした瞬間に画面端からネイティブ DWM アクリルで滑り出し、中身を自動判定して変換・プレビュー・オンデバイス OCR まで完結させる常駐ユーティリティ。</p>
+                                <ul class="artifact-specs">
+                                    <li><strong>18データ型自動判定</strong>：カラー・JSON・Unix/ISO日時・WSLパス・数式/進数・UUID v7・JWT・画像OCR</li>
+                                    <li><strong>完全ローカル＆保護設計</strong>：外部送信ゼロ、パスワード管理ツールからのコピーは自動除外</li>
+                                </ul>
+                                <div class="artifact-actions">
+                                    <a href="clipflyout" class="btn btn-primary">✦ 詳細・ダウンロード</a>
+                                    <a href="https://github.com/featlis/ClipFlyout" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
+                                </div>
+                            </div>
+                        </article>
 
-                    <div class="exhibit-copy">
-                        <p class="exhibit-copy-meta">Windows 11 · .NET 10 WPF · GPLv3</p>
-                        <h3>ClipFlyout v2.2</h3>
-                        <p>コピーした瞬間に画面端からネイティブ DWM アクリルで静かに滑り出し、中身を自動判定して変換・プレビュー・オンデバイス OCR まで完結させる常駐ユーティリティ。</p>
-                        <ul class="exhibit-specs">
-                            <li><strong>18データ型自動判定</strong> — カラー・JSON・Unix/ISO日時・WSLパス・数式/進数・UUID v7・JWT・画像OCR</li>
-                            <li><strong>完全ローカル処理</strong> — 外部送信ゼロ、パスワード管理ツールのコピーは自動除外</li>
-                        </ul>
-                        <div class="exhibit-actions">
-                            <a href="clipflyout" class="btn btn-primary btn-sm">詳細・配布ページ →</a>
-                            <a href="https://github.com/featlis/ClipFlyout" target="_blank" rel="noopener noreferrer" class="hairline-link">GitHub ↗</a>
-                        </div>
-                    </div>
-                </article>
+                        <!-- Artifact 02: Madoiro -->
+                        <article class="artifact-panel" role="tabpanel" id="gpanel-madoiro" aria-labelledby="gtab-madoiro" data-gem-panel="madoiro" data-hue="sakura" hidden>
+                            <div class="artifact-pedestal" style="--pedestal-glow: var(--c-sakura-glow);">
+                                <span class="pedestal-stars" aria-hidden="true">✦ ✦ ✦</span>
+                                <div class="madoiro-crystals" aria-hidden="true">
+                                    <div class="mc-shard mc-asa">朝</div>
+                                    <div class="mc-shard mc-hiru">昼</div>
+                                    <div class="mc-shard mc-yuu">夕</div>
+                                    <div class="mc-shard mc-yoru">夜</div>
+                                </div>
+                                <div class="pedestal-chips">
+                                    <span class="pedestal-chip">OKLab Palette</span>
+                                    <span class="pedestal-chip">Jetpack Compose</span>
+                                    <span class="pedestal-chip">v0.1.1-debug</span>
+                                </div>
+                            </div>
+                            <div class="artifact-copy">
+                                <p class="artifact-copy-meta">◆ ARTIFACT 02 · ANDROID LAUNCHER · KOTLIN</p>
+                                <h3>Madoiro（窓色）</h3>
+                                <p>時間帯で移ろう窓の光をテーマにしたミニマル＆多機能 Android ランチャー。OKLab 補間の自然な色彩変化と高速な日本語あいまい検索を備えます。</p>
+                                <ul class="artifact-specs">
+                                    <li><strong>OKLab 時間帯パレット</strong>：朝・昼・夕・夜の光を破綻のない彩度と明度で繊細に再現</li>
+                                    <li><strong>最小権限＆セーフモード</strong>：予定・天気詳細シートと安心の復旧保護ガイドを搭載</li>
+                                </ul>
+                                <div class="artifact-actions">
+                                    <a href="https://github.com/featlis/madoiro" target="_blank" rel="noopener noreferrer" class="btn btn-primary">✦ GitHub ↗</a>
+                                    <a href="featlis-apps#madoiro" class="btn">作品一覧で見る →</a>
+                                </div>
+                            </div>
+                        </article>
 
-                <!-- Plate 02: Madoiro -->
-                <article class="exhibit-panel" role="tabpanel" id="ppanel-madoiro" aria-labelledby="ptab-madoiro" data-plate-panel="madoiro" data-hue="sakura" hidden>
-                    <div class="exhibit-frame">
-                        <div class="frame-top">
-                            <span>PLATE 02 · OKLAB TIME-OF-DAY PALETTE</span>
-                            <span>v0.1.1-debug</span>
-                        </div>
-                        <div class="madoiro-bars" aria-hidden="true">
-                            <div class="madoiro-bar mb-asa">朝</div>
-                            <div class="madoiro-bar mb-hiru">昼</div>
-                            <div class="madoiro-bar mb-yuu">夕</div>
-                            <div class="madoiro-bar mb-yoru">夜</div>
-                        </div>
-                    </div>
+                        <!-- Artifact 03: Project Tsubomi -->
+                        <article class="artifact-panel" role="tabpanel" id="gpanel-tsubomi" aria-labelledby="gtab-tsubomi" data-gem-panel="tsubomi" data-hue="mint" hidden>
+                            <div class="artifact-pedestal" style="--pedestal-glow: var(--c-mint-glow);">
+                                <span class="pedestal-stars" aria-hidden="true">✦ ✦ ✦</span>
+                                <div class="pedestal-orbit">
+                                    <img src="assets/tsubomi/app-icon.webp" width="60" height="60" alt="Tsubomi アイコン" loading="lazy" decoding="async">
+                                </div>
+                                <div class="pedestal-chips">
+                                    <span class="pedestal-chip">DXGI + Input + UIA</span>
+                                    <span class="pedestal-chip">Phase 3</span>
+                                    <span class="pedestal-chip">Isolated VM</span>
+                                </div>
+                            </div>
+                            <div class="artifact-copy">
+                                <p class="artifact-copy-meta">◆ ARTIFACT 03 · BOTTOM-UP AI · .NET 9 WPF</p>
+                                <h3>Project Tsubomi</h3>
+                                <p>PC の操作と画面を観察し、経験と根拠付き長期記憶から少しずつ育っていくボトムアップ型 AI の実験プロジェクト。設定 GUI（S1）と Android レビューアプリを展開中。</p>
+                                <ul class="artifact-specs">
+                                    <li><strong>3層観察＆安全マスク</strong>：画面・操作・UI要素を時刻統合、パスワード欄はフレームでも完全遮断</li>
+                                    <li><strong>隔離 VM 模倣検証</strong>：オフライン VM 上での安全な動作検証と自己解釈パイプライン</li>
+                                </ul>
+                                <div class="artifact-actions">
+                                    <a href="tsubomi" class="btn btn-primary">✦ 紹介・進捗ステージへ</a>
+                                </div>
+                            </div>
+                        </article>
 
-                    <div class="exhibit-copy">
-                        <p class="exhibit-copy-meta">Android Launcher · Kotlin · Jetpack Compose</p>
-                        <h3>Madoiro（窓色）</h3>
-                        <p>時間帯で移ろう窓の光をテーマにしたミニマルで多機能な Android ホームアプリ。OKLab 補間による自然な光のグラデーションと高速な日本語あいまい検索を備えます。</p>
-                        <ul class="exhibit-specs">
-                            <li><strong>OKLab 時間帯パレット</strong> — 朝・昼・夕・夜の光を破綻ない彩度と明度で再現</li>
-                            <li><strong>最小権限 &amp; セーフモード</strong> — 予定・天気詳細シートと安心の復旧保護ガイドを搭載</li>
-                        </ul>
-                        <div class="exhibit-actions">
-                            <a href="https://github.com/featlis/madoiro" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">GitHub ↗</a>
-                            <a href="featlis-apps#madoiro" class="hairline-link">目録で見る →</a>
-                        </div>
-                    </div>
-                </article>
+                        <!-- Artifact 04: Phylona OS -->
+                        <article class="artifact-panel" role="tabpanel" id="gpanel-phylona" aria-labelledby="gtab-phylona" data-gem-panel="phylona" data-hue="violet" hidden>
+                            <div class="artifact-pedestal" style="--pedestal-glow: var(--c-violet-glow);">
+                                <span class="pedestal-stars" aria-hidden="true">✦ ✦ ✦</span>
+                                <div class="pedestal-orbit">
+                                    <span class="pedestal-monogram">Φ</span>
+                                </div>
+                                <div class="pedestal-chips">
+                                    <span class="pedestal-chip">UEFI A/B Slot</span>
+                                    <span class="pedestal-chip">AHCI / xHCI</span>
+                                    <span class="pedestal-chip">WireGuard</span>
+                                </div>
+                            </div>
+                            <div class="artifact-copy">
+                                <p class="artifact-copy-meta">◆ ARTIFACT 04 · CUSTOM SERVER OS · C · UEFI</p>
+                                <h3>Phylona OS</h3>
+                                <p>C言語でゼロから自作している個人用サーバー向け OS。UEFI ブートローダーからカーネル・ドライバ・WireGuard・GUI まで自前構築しています。</p>
+                                <ul class="artifact-specs">
+                                    <li><strong>スタンドアロン UEFI SSD インストーラ</strong>：A/B スロット・AHCI・DHCP・NIC 3系統・WireGuard</li>
+                                    <li><strong>実機起動確認済み</strong>：Dell Core i5 第9世代実機にて USB 起動から GUI 到達まで確認</li>
+                                </ul>
+                                <div class="artifact-actions">
+                                    <a href="featlis-apps#phylona" class="btn btn-primary">✦ アーカイブを見る</a>
+                                </div>
+                            </div>
+                        </article>
 
-                <!-- Plate 03: Project Tsubomi -->
-                <article class="exhibit-panel" role="tabpanel" id="ppanel-tsubomi" aria-labelledby="ptab-tsubomi" data-plate-panel="tsubomi" data-hue="mint" hidden>
-                    <div class="exhibit-frame">
-                        <div class="frame-top">
-                            <span>PLATE 03 · 3-LAYER OBSERVATION AI</span>
-                            <img src="assets/tsubomi/app-icon.webp" width="48" height="48" alt="Tsubomi アイコン" class="frame-icon" loading="lazy" decoding="async">
-                        </div>
-                        <div class="spec-diagram" aria-hidden="true">
-                            <div class="spec-node"><strong>DXGI</strong><span>画面フレーム</span></div>
-                            <div class="spec-node"><strong>Input</strong><span>低レベル操作</span></div>
-                            <div class="spec-node"><strong>UIA</strong><span>要素コンテキスト</span></div>
-                        </div>
+                        <!-- Artifact 05: BotDeck -->
+                        <article class="artifact-panel" role="tabpanel" id="gpanel-botdeck" aria-labelledby="gtab-botdeck" data-gem-panel="botdeck" data-hue="sakura" hidden>
+                            <div class="artifact-pedestal" style="--pedestal-glow: var(--c-amber-glow);">
+                                <span class="pedestal-stars" aria-hidden="true">✦ ✦ ✦</span>
+                                <div class="pedestal-orbit">
+                                    <span class="pedestal-monogram">BD</span>
+                                </div>
+                                <div class="pedestal-chips">
+                                    <span class="pedestal-chip">.NET 10 Avalonia</span>
+                                    <span class="pedestal-chip">Skia Fluent 2</span>
+                                    <span class="pedestal-chip">/health Monitor</span>
+                                </div>
+                            </div>
+                            <div class="artifact-copy">
+                                <p class="artifact-copy-meta">◆ ARTIFACT 05 · CROSS-PLATFORM GUI · AVALONIA</p>
+                                <h3>BotDeck</h3>
+                                <p>Windows・Linux・Android 対応の純ネイティブ Discord Bot 管理 GUI。Electron や WebView ゼロの Skia 描画で複数 Bot とリモート死活監視を一元管理。</p>
+                                <ul class="artifact-specs">
+                                    <li><strong>確実なプロセス制御</strong>：Win32 Job Object / Linux プロセスグループ制御</li>
+                                    <li><strong>モバイルコンパニオン</strong>：Tailscale / WireGuard 経由の死活監視＆再起動</li>
+                                </ul>
+                                <div class="artifact-actions">
+                                    <a href="featlis-apps#botdeck" class="btn btn-primary">✦ 概要を見る</a>
+                                </div>
+                            </div>
+                        </article>
                     </div>
-
-                    <div class="exhibit-copy">
-                        <p class="exhibit-copy-meta">Bottom-Up AI · .NET 9 WPF · Phase 3</p>
-                        <h3>Project Tsubomi</h3>
-                        <p>PC の操作と画面をそっと観察し、経験と長期記憶から少しずつ育っていくボトムアップ型 AI の実験プロジェクト。設定 GUI（S1）および Android レビューアプリ展開を進行中。</p>
-                        <ul class="exhibit-specs">
-                            <li><strong>安全マスク＆ローカル完結</strong> — パスワード欄・除外アプリはフレームでも黒塗り遮断</li>
-                            <li><strong>隔離 VM 模倣検証</strong> — オフライン VM での動作実験と根拠付き長期記憶ストア</li>
-                        </ul>
-                        <div class="exhibit-actions">
-                            <a href="tsubomi" class="btn btn-primary btn-sm">研究記録・進捗へ →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Plate 04: Phylona OS -->
-                <article class="exhibit-panel" role="tabpanel" id="ppanel-phylona" aria-labelledby="ptab-phylona" data-plate-panel="phylona" data-hue="pearl" hidden>
-                    <div class="exhibit-frame">
-                        <div class="frame-top">
-                            <span>PLATE 04 · CUSTOM SERVER OS ARCHITECTURE</span>
-                            <span>UEFI x86_64</span>
-                        </div>
-                        <div class="spec-diagram" aria-hidden="true">
-                            <div class="spec-node"><strong>Slot A/B</strong><span>SSD Installer</span></div>
-                            <div class="spec-node"><strong>AHCI + xHCI</strong><span>Real Hardware</span></div>
-                            <div class="spec-node"><strong>WireGuard</strong><span>NIC ×3 + Kill</span></div>
-                        </div>
-                    </div>
-
-                    <div class="exhibit-copy">
-                        <p class="exhibit-copy-meta">Custom OS · C Language · Private Repo</p>
-                        <h3>Phylona OS</h3>
-                        <p>C言語でゼロから自作している個人用サーバー向け OS。UEFI ブートローダーからカーネル・ドライバ・WireGuard・GUI まで一貫して自前構築しています。</p>
-                        <ul class="exhibit-specs">
-                            <li><strong>スタンドアロン UEFI SSD インストーラ</strong> — A/B スロット構成・DHCP・NIC 3系統・WireGuard</li>
-                            <li><strong>実機起動確認済み</strong> — Dell Core i5 第9世代実機で USB 起動・AHCI 認識から GUI 到達まで確認</li>
-                        </ul>
-                        <div class="exhibit-actions">
-                            <a href="featlis-apps#phylona" class="btn btn-primary btn-sm">目録で詳細を見る →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Plate 05: BotDeck -->
-                <article class="exhibit-panel" role="tabpanel" id="ppanel-botdeck" aria-labelledby="ptab-botdeck" data-plate-panel="botdeck" data-hue="sakura" hidden>
-                    <div class="exhibit-frame">
-                        <div class="frame-top">
-                            <span>PLATE 05 · PURE NATIVE SKIA MANAGER</span>
-                            <span>.NET 10 Avalonia</span>
-                        </div>
-                        <div class="spec-diagram" aria-hidden="true">
-                            <div class="spec-node"><strong>Desktop</strong><span>Win / Linux</span></div>
-                            <div class="spec-node"><strong>Android</strong><span>Companion</span></div>
-                            <div class="spec-node"><strong>/health</strong><span>Tailscale VPN</span></div>
-                        </div>
-                    </div>
-
-                    <div class="exhibit-copy">
-                        <p class="exhibit-copy-meta">Cross-Platform GUI · .NET 10 · Avalonia UI</p>
-                        <h3>BotDeck</h3>
-                        <p>Windows・Linux・Android 対応の純ネイティブ Discord Bot 管理 GUI。Electron や WebView を使わず Skia 描画の Fluent Design 2 で複数 Bot とリモート死活監視を一元管理します。</p>
-                        <ul class="exhibit-specs">
-                            <li><strong>確実なプロセス制御</strong> — Win32 Job Object / Linux プロセスグループ制御</li>
-                            <li><strong>リモート運用</strong> — Tailscale / WireGuard 経由のスマホ死活監視と再起動</li>
-                        </ul>
-                        <div class="exhibit-actions">
-                            <a href="featlis-apps#botdeck" class="btn btn-primary btn-sm">目録で概要を見る →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- 3-Column Sharp Hairline Museum Triptych -->
-                <div class="triptych-gallery reveal-block">
-                    <article class="gallery-col">
-                        <div>
-                            <span class="gallery-col-num">02</span>
-                            <h3>Madoiro（窓色）</h3>
-                            <p>OKLab 色空間で朝・昼・夕・夜の光を再現するミニマル Android ランチャー。</p>
-                        </div>
-                        <div>
-                            <p class="gallery-col-meta">Kotlin · Jetpack Compose</p>
-                            <a href="https://github.com/featlis/madoiro" target="_blank" rel="noopener noreferrer" class="hairline-link">GitHub ↗</a>
-                        </div>
-                    </article>
-                    <article class="gallery-col">
-                        <div>
-                            <span class="gallery-col-num">03</span>
-                            <h3>Project Tsubomi</h3>
-                            <p>3層観察と根拠付き長期記憶、隔離 VM 模倣から育つボトムアップ型 AI。</p>
-                        </div>
-                        <div>
-                            <p class="gallery-col-meta">.NET 9 WPF · Phase 3</p>
-                            <a href="tsubomi" class="hairline-link">研究記録 →</a>
-                        </div>
-                    </article>
-                    <article class="gallery-col">
-                        <div>
-                            <span class="gallery-col-num">04</span>
-                            <h3>Phylona OS &amp; More</h3>
-                            <p>C言語自作サーバー OS、BotDeck、EQuake-Monitor、MAA-Shader など全10作品。</p>
-                        </div>
-                        <div>
-                            <p class="gallery-col-meta">C · UEFI · GLSL · Python</p>
-                            <a href="featlis-apps" class="hairline-link">全10作品目録 →</a>
-                        </div>
-                    </article>
                 </div>
             </section>
 
-            <!-- SECTION 02: SWISS MUSEUM CATALOG ROWS (DISCORD BOTS — ZERO CARDS!) -->
+            <!-- SECTION 02: FACETED CRYSTAL QUEST GRID (DISCORD BOTS) -->
             <section data-optical-hue="sakura" aria-labelledby="sec-bots">
                 <div class="sec-head">
                     <div class="sec-head-left">
-                        <span class="sec-num">II.</span>
-                        <h2 id="sec-bots">Discord Bot 目録</h2>
-                        <span class="sec-en">Bot Catalog</span>
+                        <span class="sec-gem-idx">◆ 02</span>
+                        <h2 id="sec-bots">Discord Bot 群</h2>
+                        <span class="sec-en">DISCORD BOT MODULES</span>
                     </div>
-                    <a href="featlis-discordbot" class="hairline-link">Bot 配布ページへ →</a>
+                    <a href="featlis-discordbot" class="btn btn-sm">Bot 配布ページへ →</a>
                 </div>
 
-                <div class="catalog-list reveal-block">
-                    <div class="catalog-row">
-                        <span class="catalog-idx">01</span>
+                <div class="quest-grid">
+                    <article class="quest-card q-span-7" style="--q-color: var(--c-sakura);">
                         <div>
-                            <a href="twitter-translate-bot" class="catalog-title">TwitterTranslateBOT</a>
-                            <span class="catalog-sub">9 Commands · Quote · Flag Reaction</span>
+                            <div class="quest-top">
+                                <a href="twitter-translate-bot" class="quest-title">TwitterTranslateBOT</a>
+                                <span class="tag tag-sakura">◆ 主力 · 9コマンド</span>
+                            </div>
+                            <p class="quest-desc">X / Twitter リンク（引用ポスト含む）を自動翻訳。永続ボタン、国旗リアクション翻訳、右クリックコンテキストメニュー、多段バックエンド対応。</p>
+                            <div class="tag-row">
+                                <span class="tag">/translate</span>
+                                <span class="tag">/auto_translate</span>
+                                <span class="tag">🇯🇵 国旗リアクション</span>
+                                <span class="tag">引用対応</span>
+                            </div>
                         </div>
-                        <p class="catalog-desc">X / Twitter リンク（引用ポスト含む）を自動翻訳。永続ボタン・国旗リアクション・右クリック翻訳・多段バックエンドに対応。</p>
-                        <div class="catalog-links">
-                            <a href="twitter-translate-bot" class="hairline-link">詳細 →</a>
-                            <a href="https://github.com/featlis/TwitterTranslateBOTforDiscord" target="_blank" rel="noopener noreferrer" class="hairline-link">GitHub ↗</a>
+                        <div class="quest-actions">
+                            <a href="twitter-translate-bot" class="btn btn-primary btn-sm">✦ 使い方・導入</a>
+                            <a href="https://github.com/featlis/TwitterTranslateBOTforDiscord" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub ↗</a>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="catalog-row">
-                        <span class="catalog-idx">02</span>
+                    <article class="quest-card q-span-5" style="--q-color: var(--c-violet);">
                         <div>
-                            <a href="featlis-discordbot#ocr-translate" class="catalog-title">OCRTranslateforDiscord</a>
-                            <span class="catalog-sub">Indra ONNX · ~230ms/page · LaTeX Safe</span>
+                            <div class="quest-top">
+                                <a href="featlis-discordbot#ocr-translate" class="quest-title">OCRTranslateforDiscord</a>
+                                <span class="tag tag-indigo">◆ Indra ONNX</span>
+                            </div>
+                            <p class="quest-desc">英語論文・文書・数式画像を CPU ~230ms/page で高速 OCR し、LaTeX 数式を壊さず日本語翻訳。</p>
                         </div>
-                        <p class="catalog-desc">Discord 上の英語論文・文書・数式画像を CPU 高速 OCR し、LaTeX 数式を壊さず日本語翻訳。</p>
-                        <div class="catalog-links">
-                            <a href="https://github.com/featlis/OCRTranslateforDiscord" target="_blank" rel="noopener noreferrer" class="hairline-link">GitHub ↗</a>
+                        <div class="quest-actions">
+                            <a href="https://github.com/featlis/OCRTranslateforDiscord" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">GitHub ↗</a>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="catalog-row">
-                        <span class="catalog-idx">03</span>
+                    <article class="quest-card q-span-4" style="--q-color: var(--c-cyan);">
                         <div>
-                            <a href="find-trends" class="catalog-title">FindTrends</a>
-                            <span class="catalog-sub">Trend Collector · Time-Series Graph</span>
+                            <div class="quest-top">
+                                <a href="find-trends" class="quest-title">FindTrends</a>
+                                <span class="tag tag-accent">グラフ生成</span>
+                            </div>
+                            <p class="quest-desc">X のトレンドを自動収集し、急上昇ワードや時系列推移グラフをサーバーへ配信。</p>
                         </div>
-                        <p class="catalog-desc">X のトレンドを自動収集し、急上昇ワードや時系列推移グラフをサーバーへ配信。</p>
-                        <div class="catalog-links">
-                            <a href="find-trends" class="hairline-link">詳細 →</a>
-                            <a href="https://github.com/featlis/findtrends" target="_blank" rel="noopener noreferrer" class="hairline-link">GitHub ↗</a>
+                        <div class="quest-actions">
+                            <a href="find-trends" class="btn btn-sm">詳細 →</a>
+                            <a href="https://github.com/featlis/findtrends" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub ↗</a>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="catalog-row">
-                        <span class="catalog-idx">04</span>
+                    <article class="quest-card q-span-4" style="--q-color: var(--c-mint);">
                         <div>
-                            <a href="time-signal" class="catalog-title">TimeSignal</a>
-                            <span class="catalog-sub">NTP Precision · Hourly Chime</span>
+                            <div class="quest-top">
+                                <a href="time-signal" class="quest-title">TimeSignal</a>
+                                <span class="tag tag-mint">NTP 時報</span>
+                            </div>
+                            <p class="quest-desc">外部 NTP と同期して毎時00分ぴったりにメッセージを通知する精密時報 Bot。</p>
                         </div>
-                        <p class="catalog-desc">外部 NTP サーバーと同期し、指定時刻・毎時00分ぴったりにメッセージを通知する時報 Bot。</p>
-                        <div class="catalog-links">
-                            <a href="time-signal" class="hairline-link">詳細 →</a>
-                            <a href="https://github.com/featlis/timesignal" target="_blank" rel="noopener noreferrer" class="hairline-link">GitHub ↗</a>
+                        <div class="quest-actions">
+                            <a href="time-signal" class="btn btn-sm">詳細 →</a>
+                            <a href="https://github.com/featlis/timesignal" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub ↗</a>
                         </div>
-                    </div>
+                    </article>
 
-                    <div class="catalog-row">
-                        <span class="catalog-idx">05</span>
+                    <article class="quest-card q-span-4" style="--q-color: var(--c-amber);">
                         <div>
-                            <a href="print-tweet" class="catalog-title">PrintTweet</a>
-                            <span class="catalog-sub">High-Res Card · 3 Themes</span>
+                            <div class="quest-top">
+                                <a href="print-tweet" class="quest-title">PrintTweet</a>
+                                <span class="tag">画像カード化</span>
+                            </div>
+                            <p class="quest-desc">X / Twitter リンクを余白のない高精細画像カードとして Discord に貼り付け。</p>
                         </div>
-                        <p class="catalog-desc">投稿された X / Twitter リンクを余白のない高精細画像カードとして Discord に貼り付け。</p>
-                        <div class="catalog-links">
-                            <a href="print-tweet" class="hairline-link">詳細 →</a>
-                            <a href="https://github.com/featlis/printtweet" target="_blank" rel="noopener noreferrer" class="hairline-link">GitHub ↗</a>
+                        <div class="quest-actions">
+                            <a href="print-tweet" class="btn btn-sm">詳細 →</a>
+                            <a href="https://github.com/featlis/printtweet" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub ↗</a>
                         </div>
-                    </div>
+                    </article>
                 </div>
             </section>
 
-            <!-- SECTION 03: HAIRLINE MONOGRAPH SPLIT (CRAFT & LIVE GITHUB) -->
-            <section data-optical-hue="pearl" aria-labelledby="sec-craft">
+            <!-- SECTION 03: SKILL CONSTELLATION & LIVE GITHUB HUD -->
+            <section data-optical-hue="violet" aria-labelledby="sec-craft">
                 <div class="sec-head">
                     <div class="sec-head-left">
-                        <span class="sec-num">III.</span>
-                        <h2 id="sec-craft">技術領域と活動記録</h2>
-                        <span class="sec-en">Craft &amp; GitHub Pulse</span>
+                        <span class="sec-gem-idx">◆ 03</span>
+                        <h2 id="sec-craft">スキル &amp; GitHub HUD</h2>
+                        <span class="sec-en">SKILL MATRIX &amp; LIVE PULSE</span>
                     </div>
                 </div>
 
-                <div class="monograph-split reveal-block">
-                    <div class="mono-col">
-                        <span class="split-label">✦ Craft Index</span>
-                        <div class="filter-bar" data-filter-group="skills" role="group" aria-label="スキル絞り込み">
-                            <button type="button" class="on" data-filter="all" aria-pressed="true">すべて</button>
-                            <button type="button" data-filter="app" aria-pressed="false">アプリ・OS</button>
-                            <button type="button" data-filter="bot" aria-pressed="false">Bot・AI</button>
-                            <button type="button" data-filter="web" aria-pressed="false">Web・VR</button>
-                        </div>
-                        <div class="skill-group" data-group="skills" data-cat="app">
-                            <h3>デスクトップ・モバイル・OS</h3>
-                            <ul>
-                                <li>C# · .NET 10 · WPF · DWM Acrylic · Avalonia UI</li>
-                                <li>Kotlin · Jetpack Compose · OKLab Color</li>
-                                <li>C 言語 · UEFI · x86_64 カーネル・ドライバ</li>
-                            </ul>
-                        </div>
-                        <div class="skill-group" data-group="skills" data-cat="bot">
-                            <h3>Discord Bot・ローカル AI</h3>
-                            <ul>
-                                <li>Python · discord.py · ONNX Runtime (Indra OCR)</li>
-                                <li>DXGI / UIA 3層観察 · 隔離 VM 検証</li>
-                            </ul>
-                        </div>
-                        <div class="skill-group" data-group="skills" data-cat="web">
-                            <h3>Web・シェーダー・VR</h3>
-                            <ul>
-                                <li>HTML5 · CSS3 · WebGL GLSL · Vanilla JS</li>
-                                <li>VRChat ワールド・アバター · Shader 演出</li>
-                            </ul>
+                <div class="hud-split reveal-block">
+                    <div class="gem-shell">
+                        <div class="gem-frame">
+                            <span class="split-label">◆ SKILL CONSTELLATION</span>
+                            <div class="filter-bar" data-filter-group="skills" role="group" aria-label="スキル絞り込み">
+                                <button type="button" class="on" data-filter="all" aria-pressed="true">すべて</button>
+                                <button type="button" data-filter="app" aria-pressed="false">アプリ・OS</button>
+                                <button type="button" data-filter="bot" aria-pressed="false">Bot・AI</button>
+                                <button type="button" data-filter="web" aria-pressed="false">Web・VR</button>
+                            </div>
+                            <div class="skill-group" data-group="skills" data-cat="app">
+                                <h3>デスクトップ・モバイル・OS</h3>
+                                <ul>
+                                    <li>C# / .NET 10 / WPF / DWM Acrylic / Avalonia UI</li>
+                                    <li>Kotlin / Jetpack Compose / OKLab Color</li>
+                                    <li>C 言語 / UEFI / x86_64 カーネル・ドライバ</li>
+                                </ul>
+                            </div>
+                            <div class="skill-group" data-group="skills" data-cat="bot">
+                                <h3>Discord Bot・ローカル AI</h3>
+                                <ul>
+                                    <li>Python / discord.py / ONNX Runtime (Indra OCR)</li>
+                                    <li>DXGI・UIA 3層観察 / 隔離 VM 検証</li>
+                                </ul>
+                            </div>
+                            <div class="skill-group" data-group="skills" data-cat="web">
+                                <h3>Web・シェーダー・VR</h3>
+                                <ul>
+                                    <li>HTML5 / CSS3 / WebGL GLSL / Vanilla JS</li>
+                                    <li>VRChat ワールド・アバター / Shader 演出</li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="mono-col" id="ghConsole">
-                        <span class="split-label">✦ GitHub Live Pulse</span>
-                        <div class="gh-head">
-                            <div class="gh-handle">
-                                <span class="gh-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.02c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.15v3.19c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span>
-                                <div>
-                                    <strong>featlis</strong>
-                                    <span>github.com/featlis</span>
+                    <div class="gem-shell">
+                        <div class="gem-frame" id="ghConsole">
+                            <span class="split-label">◆ GITHUB LIVE TELEMETRY</span>
+                            <div class="gh-head">
+                                <div class="gh-handle">
+                                    <span class="gh-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.02c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.15v3.19c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span>
+                                    <div>
+                                        <strong>featlis</strong>
+                                        <span>github.com/featlis</span>
+                                    </div>
                                 </div>
+                                <a href="https://github.com/featlis" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Profile ↗</a>
                             </div>
-                            <a href="https://github.com/featlis" target="_blank" rel="noopener noreferrer" class="hairline-link">Profile ↗</a>
-                        </div>
 
-                        <div class="gh-metrics">
-                            <div class="gh-metric"><b id="ghRepoCount" data-count="28">28</b><span>PUBLIC REPOS</span></div>
-                            <div class="gh-metric"><b id="ghFollowers" data-count="24">24</b><span>FOLLOWERS</span></div>
-                            <div class="gh-metric"><b id="ghStars" data-count="7">7</b><span>STARS</span></div>
-                        </div>
+                            <div class="gh-metrics">
+                                <div class="gh-metric"><b id="ghRepoCount" data-count="28">28</b><span>REPOS</span></div>
+                                <div class="gh-metric"><b id="ghFollowers" data-count="24">24</b><span>FOLLOWERS</span></div>
+                                <div class="gh-metric"><b id="ghStars" data-count="7">7</b><span>STARS</span></div>
+                            </div>
 
-                        <div class="gh-lang-head"><span>LANGUAGE SPECTRUM</span><span>ORIGINAL REPOS</span></div>
-                        <div class="gh-lang-bar" id="ghLangBar" aria-label="公開リポジトリの言語比率">
-                            <span class="gh-lang-seg seg-0" style="width:42%;"></span>
-                            <span class="gh-lang-seg seg-1" style="width:24%;"></span>
-                            <span class="gh-lang-seg seg-2" style="width:16%;"></span>
-                            <span class="gh-lang-seg seg-3" style="width:10%;"></span>
-                            <span class="gh-lang-seg seg-4" style="width:8%;"></span>
-                        </div>
-                        <div class="gh-lang-legend" id="ghLangLegend">
-                            <span><i class="gh-lang-dot seg-0"></i>Python 42%</span>
-                            <span><i class="gh-lang-dot seg-1"></i>C# 24%</span>
-                            <span><i class="gh-lang-dot seg-2"></i>HTML/JS 16%</span>
-                            <span><i class="gh-lang-dot seg-3"></i>Kotlin 10%</span>
-                            <span><i class="gh-lang-dot seg-4"></i>C 8%</span>
-                        </div>
+                            <div class="gh-lang-head"><span>LANGUAGE SPECTRUM</span><span>ORIGINAL REPOS</span></div>
+                            <div class="gh-lang-bar" id="ghLangBar" aria-label="公開リポジトリの言語比率">
+                                <span class="gh-lang-seg seg-0" style="width:42%;"></span>
+                                <span class="gh-lang-seg seg-1" style="width:24%;"></span>
+                                <span class="gh-lang-seg seg-2" style="width:16%;"></span>
+                                <span class="gh-lang-seg seg-3" style="width:10%;"></span>
+                                <span class="gh-lang-seg seg-4" style="width:8%;"></span>
+                            </div>
+                            <div class="gh-lang-legend" id="ghLangLegend">
+                                <span><i class="gh-lang-dot seg-0"></i>Python 42%</span>
+                                <span><i class="gh-lang-dot seg-1"></i>C# 24%</span>
+                                <span><i class="gh-lang-dot seg-2"></i>HTML/JS 16%</span>
+                                <span><i class="gh-lang-dot seg-3"></i>Kotlin 10%</span>
+                                <span><i class="gh-lang-dot seg-4"></i>C 8%</span>
+                            </div>
 
-                        <div class="gh-repos" id="ghRecentRepos">
-                            <a class="gh-repo" href="https://github.com/featlis/madoiro" target="_blank" rel="noopener noreferrer">
-                                <span class="gh-repo-name">madoiro</span><span class="gh-lang-pill">Kotlin</span><span class="gh-repo-date">2026-12</span>
-                            </a>
-                            <a class="gh-repo" href="https://github.com/featlis/ClipFlyout" target="_blank" rel="noopener noreferrer">
-                                <span class="gh-repo-name">ClipFlyout</span><span class="gh-lang-pill">C#</span><span class="gh-repo-date">2026-11</span>
-                            </a>
-                            <a class="gh-repo" href="https://github.com/featlis/OCRTranslateforDiscord" target="_blank" rel="noopener noreferrer">
-                                <span class="gh-repo-name">OCRTranslateforDiscord</span><span class="gh-lang-pill">Python</span><span class="gh-repo-date">2026-11</span>
-                            </a>
-                            <a class="gh-repo" href="https://github.com/featlis/TwitterTranslateBOTforDiscord" target="_blank" rel="noopener noreferrer">
-                                <span class="gh-repo-name">TwitterTranslateBOTforDiscord</span><span class="gh-lang-pill">Python</span><span class="gh-repo-date">2026-10</span>
-                            </a>
+                            <div class="gh-repos" id="ghRecentRepos">
+                                <a class="gh-repo" href="https://github.com/featlis/madoiro" target="_blank" rel="noopener noreferrer">
+                                    <span class="gh-repo-name">madoiro</span><span class="gh-lang-pill">Kotlin</span><span class="gh-repo-date">2026-12</span>
+                                </a>
+                                <a class="gh-repo" href="https://github.com/featlis/ClipFlyout" target="_blank" rel="noopener noreferrer">
+                                    <span class="gh-repo-name">ClipFlyout</span><span class="gh-lang-pill">C#</span><span class="gh-repo-date">2026-11</span>
+                                </a>
+                                <a class="gh-repo" href="https://github.com/featlis/OCRTranslateforDiscord" target="_blank" rel="noopener noreferrer">
+                                    <span class="gh-repo-name">OCRTranslateforDiscord</span><span class="gh-lang-pill">Python</span><span class="gh-repo-date">2026-11</span>
+                                </a>
+                                <a class="gh-repo" href="https://github.com/featlis/TwitterTranslateBOTforDiscord" target="_blank" rel="noopener noreferrer">
+                                    <span class="gh-repo-name">TwitterTranslateBOTforDiscord</span><span class="gh-lang-pill">Python</span><span class="gh-repo-date">2026-10</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- SECTION 04: ART-BOOK COLOPHON (PROFILE, CONTACT & SPONSOR) -->
+            <!-- SECTION 04: CREATOR PROFILE & SPONSOR GEM BANNER -->
             <section data-optical-hue="mint" aria-labelledby="sec-about">
                 <div class="sec-head">
                     <div class="sec-head-left">
-                        <span class="sec-num">IV.</span>
-                        <h2 id="sec-about">奥付と連絡先</h2>
-                        <span class="sec-en">Colophon &amp; Contact</span>
+                        <span class="sec-gem-idx">◆ 04</span>
+                        <h2 id="sec-about">プロフィール &amp; コンタクト</h2>
+                        <span class="sec-en">CREATOR PROFILE</span>
                     </div>
                 </div>
 
-                <div class="colophon reveal-block">
-                    <div>
-                        <img src="https://raw.githubusercontent.com/SAWARATSUKI/KawaiiLogos/main/IamSeries/png/IamProgrammer!.png" width="192" height="96" alt="I am Programmer!" class="about-logo" decoding="async">
-                        <p class="placard-bio">普段使いの小さな便利道具から、低レイヤの OS 実装、ボトムアップ型 AI、VRChat の体験づくりまで、ジャンルを横断しながら「触って気持ちいい仕組み」を形にしています。不具合報告やコラボ相談はお気軽にどうぞ。</p>
-                        <div class="colophon-contacts">
-                            <a href="https://x.com/featlis" target="_blank" rel="noopener noreferrer" class="hairline-link">X / Twitter (@featlis) ↗</a>
-                            <a href="https://github.com/featlis" target="_blank" rel="noopener noreferrer" class="hairline-link">GitHub (@featlis) ↗</a>
-                            <button type="button" class="copy-btn" data-copy="featlis">Discord ID をコピー</button>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="sponsor-card">
-                            <div>
-                                <strong>GitHub Sponsors で開発を応援</strong>
-                                <span>オープンソースのツール・Discord Bot の開発と継続運用を支えていただけます。</span>
+                <div class="gem-shell reveal-block">
+                    <div class="gem-frame creator-split">
+                        <div>
+                            <img src="https://raw.githubusercontent.com/SAWARATSUKI/KawaiiLogos/main/IamSeries/png/IamProgrammer!.png" width="196" height="98" alt="I am Programmer!" class="about-logo" decoding="async">
+                            <p class="text-soft">普段使いの小さな便利ツールから、低レイヤの OS 実装、ボトムアップ型 AI、VRChat の体験づくりまで、ジャンルを横断しながら「触って気持ちいい仕組み」を形にしています。不具合報告やコラボ相談はお気軽にどうぞ。</p>
+                            <div class="contact-row">
+                                <a href="https://x.com/featlis" target="_blank" rel="noopener noreferrer" class="btn btn-sm">𝕏 @featlis ↗</a>
+                                <a href="https://github.com/featlis" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub @featlis ↗</a>
+                                <button type="button" class="copy-btn" data-copy="featlis">Discord ID をコピー</button>
                             </div>
-                            <a href="https://github.com/sponsors/featlis" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Sponsor ↗</a>
                         </div>
-                        <span class="split-label">✦ Archive Index</span>
-                        <div class="site-index-links">
-                            <a href="featlis-apps">アプリ・OS目録</a>
-                            <a href="clipflyout">ClipFlyout</a>
-                            <a href="tsubomi">Project Tsubomi</a>
-                            <a href="featlis-discordbot">Discord Bot</a>
-                            <a href="twitter-translate-bot">TwitterTranslateBOT</a>
-                            <a href="find-trends">FindTrends</a>
+
+                        <div>
+                            <div class="sponsor-card">
+                                <div>
+                                    <strong>GitHub Sponsors で開発を応援</strong>
+                                    <span>オープンソースのツール・Discord Bot の開発と継続運用を支えていただけます。</span>
+                                </div>
+                                <a href="https://github.com/sponsors/featlis" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">✦ Sponsor ↗</a>
+                            </div>
+                            <span class="split-label">◆ QUICK LINKS</span>
+                            <div class="tag-row">
+                                <a href="featlis-apps" class="tag">アプリ・OS一覧</a>
+                                <a href="clipflyout" class="tag tag-accent">ClipFlyout</a>
+                                <a href="featlis-apps#madoiro" class="tag tag-sakura">Madoiro</a>
+                                <a href="tsubomi" class="tag tag-mint">Tsubomi</a>
+                                <a href="featlis-discordbot" class="tag tag-indigo">Discord Bot</a>
+                                <a href="twitter-translate-bot" class="tag">TwitterTranslateBOT</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -537,23 +551,23 @@
         </main>
 
         <footer class="site-foot">
-            <p>&copy; <span id="year">2026</span> FEATLIS — NOCTURNE PRISM GALLERY</p>
+            <p>&copy; <span id="year">2026</span> FEATLIS — STELLAR PRISM ARCHIVE</p>
             <ul>
                 <li>Logo by <a href="https://github.com/SAWARATSUKI/KawaiiLogos" target="_blank" rel="noopener noreferrer">SAWARATSUKI</a> (CC BY-NC 4.0)</li>
-                <li>Fonts: Cormorant Garamond / Shippori Mincho / Zen Kaku Gothic New / JetBrains Mono</li>
+                <li>Fonts: Outfit / Zen Kaku Gothic New / JetBrains Mono (OFL)</li>
             </ul>
         </footer>
     </div>
 
-    <!-- Signature Floating Dark Liquid Glass Bottom Dock -->
+    <!-- Floating Bottom Liquid Glass Game Dock -->
     <nav class="dock-nav" aria-label="クイックナビゲーション">
         <a href="./" class="now" aria-current="page">
             <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-            <span>展示</span>
+            <span>HOME</span>
         </a>
         <a href="featlis-apps">
             <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-            <span>目録</span>
+            <span>WORKS</span>
         </a>
         <a href="clipflyout">
             <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="1.5"/><path d="M9 4V2h6v2"/></svg>
@@ -565,19 +579,19 @@
         </a>
         <a href="featlis-discordbot">
             <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/></svg>
-            <span>Bot</span>
+            <span>BOTS</span>
         </a>
         <span class="dock-sep" aria-hidden="true"></span>
-        <button type="button" id="dockSpectrumBtn" aria-label="光線スペクトルを切り替え">
+        <button type="button" id="dockSpectrumBtn" aria-label="宝石プリズム共鳴色を切り替え">
             <span class="dock-spectrum-dot" aria-hidden="true"></span>
-            <span>光線</span>
+            <span>共鳴光</span>
         </button>
     </nav>
 
     <dialog id="palette" aria-label="クイック移動パレット">
         <div class="palette-box">
             <div class="palette-head">
-                <input id="paletteInput" type="search" placeholder="作品・ページ・モードを検索..." autocomplete="off">
+                <input id="paletteInput" type="search" placeholder="ステージ・作品・モードを検索..." autocomplete="off">
                 <button type="button" class="palette-close" id="paletteClose">ESC</button>
             </div>
             <div class="palette-list" id="paletteList"></div>

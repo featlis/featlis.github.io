@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>404 Not Found — Featlis's Portfolio</title>
     <meta name="color-scheme" content="dark light">
-    <script>(function(){try{var d=document.documentElement,m=document.querySelector('meta[name="color-scheme"]'),s=localStorage.getItem("gallery_mode");if(s!=="porcelain"&&s!=="nocturne")s="nocturne";var t=s==="porcelain"?"light":"dark";d.setAttribute("data-mode",s);d.setAttribute("data-theme",t);if(m)m.content=t;}catch(e){}})();</script>
+    <script>(function(){try{var d=document.documentElement,m=document.querySelector('meta[name="color-scheme"]'),s=localStorage.getItem("prism_mode");if(s!=="daylight"&&s!=="nocturne")s="nocturne";var t=s==="daylight"?"light":"dark";d.setAttribute("data-mode",s);d.setAttribute("data-theme",t);if(m)m.content=t;}catch(e){}})();</script>
     <meta name="description" content="お探しのページが見つかりませんでした。">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Featlis's Portfolio">
@@ -14,11 +14,11 @@
     <meta property="og:image" content="https://featlis.github.io/assets/ogp.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://featlis.github.io/assets/ogp.png">
-    <link rel="icon" type="image/png" href="/favicon.png?v=7">
-    <link rel="apple-touch-icon" href="/favicon.png?v=7">
+    <link rel="icon" type="image/png" href="/favicon.png?v=8">
+    <link rel="apple-touch-icon" href="/favicon.png?v=8">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=JetBrains+Mono:wght@400;700&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -31,25 +31,25 @@
     </div>
     <div id="progressBar"></div>
 
-    <!-- Quiet Hairline Museum Masthead -->
-    <header class="gallery-header">
-        <div class="gallery-header-inner">
-            <a class="masthead-brand" href="/">
-                <span class="masthead-word">Featlis</span>
-                <span class="masthead-sub">星硝子の展覧室</span>
+    <!-- Top Crystal Game-HUD Bar -->
+    <header class="hud-bar">
+        <div class="hud-bar-inner">
+            <a class="hud-brand" href="/">
+                <span class="hud-crest" aria-hidden="true"><i></i></span>
+                <span class="hud-word">FEATLIS</span>
+                <span class="hud-rank">PRISM ARCHIVE</span>
             </a>
-            <nav class="masthead-nav" aria-label="主要ページ">
-                <a href="/">展示</a>
-                <a href="/featlis-apps">目録</a>
-                <a href="/clipflyout">ClipFlyout</a>
-                <a href="/tsubomi">Tsubomi</a>
-                <a href="/featlis-discordbot">Discord Bot</a>
+            <nav class="hud-nav" aria-label="主要ステージ">
+                <a href="/">HOME</a>
+                <a href="/featlis-apps">WORKS</a>
+                <a href="/clipflyout">CLIPFLYOUT</a>
+                <a href="/tsubomi">TSUBOMI</a>
+                <a href="/featlis-discordbot">BOTS</a>
             </nav>
-            <div class="masthead-tools">
-                <div class="mode-switch" role="group" aria-label="展覧室モード切替">
+            <div class="hud-tools">
+                <div class="mode-switch" role="group" aria-label="テーマ切替">
                     <button type="button" class="on" data-mode-btn="nocturne" aria-pressed="true">星夜</button>
-                    <span class="mode-sep" aria-hidden="true">/</span>
-                    <button type="button" data-mode-btn="porcelain" aria-pressed="false">白磁</button>
+                    <button type="button" data-mode-btn="daylight" aria-pressed="false">光彩</button>
                 </div>
                 <button class="tbtn" id="paletteBtn" type="button" aria-haspopup="dialog" aria-controls="palette">
                     <span class="kbd-desktop">Ctrl K</span><span class="kbd-mobile">検索</span>
@@ -82,11 +82,11 @@
     <nav class="dock-nav" aria-label="メインナビゲーション">
         <a href="/">
             <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-            <span>展示</span>
+            <span>HOME</span>
         </a>
         <a href="/featlis-apps">
             <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-            <span>目録</span>
+            <span>WORKS</span>
         </a>
         <a href="/clipflyout">
             <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2"/></svg>
@@ -98,12 +98,12 @@
         </a>
         <a href="/featlis-discordbot">
             <svg class="dock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="3"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/></svg>
-            <span>Bot</span>
+            <span>BOTS</span>
         </a>
         <span class="dock-sep" aria-hidden="true"></span>
         <button type="button" id="dockSpectrumBtn" aria-label="背景の光色を切り替え">
             <span class="dock-spectrum-dot" aria-hidden="true"></span>
-            <span>光線</span>
+            <span>共鳴光</span>
         </button>
     </nav>
 

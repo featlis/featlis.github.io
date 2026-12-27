@@ -1,16 +1,15 @@
 /* ============================================================
-   Featlis's Portfolio — Nocturne Prism Gallery Engine (v7.0 A×C)
-   - Default Nocturne Obsidian (星夜) <-> Porcelain Gallery (白磁)
-   - 4 Prism Light Filters (桜 / 蒼 / 若葉 / 白光)
-   - Editorial Plate Switcher (01–05) + Keyboard Navigation
-   - Live ClipFlyout Interactive Preview + Specular Liquid Glass
-   - Live GitHub Pulse + Ctrl+K Command Palette + PJAX
+   Featlis's Portfolio — Stellar Prism Jewel Game-UI Engine (v8.0)
+   - Default Starlight Jewel (星夜) <-> Crystal Daylight (光彩)
+   - 5-Gem Artifact Selector Stage (Game Character-Select style)
+   - Interactive Hero ClipFlyout Live Terminal + 3D Crystal Tilt
+   - 4-Gem Resonance Spectrum + VisionOS Specular Glass + PJAX
    ============================================================ */
 (function () {
     'use strict';
 
-    const HUE_CYCLE = [null, 'sakura', 'cyan', 'mint', 'pearl'];
-    const HUE_NAMES = { auto: '虹光', sakura: '桜光', cyan: '蒼光', mint: '若葉', pearl: '白光' };
+    const HUE_CYCLE = [null, 'sakura', 'cyan', 'mint', 'violet'];
+    const HUE_NAMES = { auto: '虹彩', sakura: '桜紅玉', cyan: '蒼水晶', mint: '翠玉', violet: '紫水晶' };
 
     let toastTimer = null;
     let clockTimer = null;
@@ -41,41 +40,38 @@
         return seg || 'index';
     }
 
-    /* ---------- Gallery Polarity: 星夜 (Nocturne Default) / 白磁 (Porcelain Light) ---------- */
+    /* ---------- Mode: 星夜 (Starlight Jewel Default) / 光彩 (Crystal Daylight) ---------- */
     function detectDefaultMode() {
-        const saved = getStorage(localStorage, 'gallery_mode');
-        if (saved === 'porcelain' || saved === 'nocturne') return saved;
-        // Default to Nocturne Obsidian (C) — user explicitly chose A×C with dark prism primary!
+        const saved = getStorage(localStorage, 'prism_mode');
+        if (saved === 'daylight' || saved === 'nocturne') return saved;
+        const preset = document.documentElement.getAttribute('data-mode');
+        if (preset === 'daylight' || preset === 'nocturne') return preset;
         return 'nocturne';
     }
 
     function applyMode(mode, persist = false) {
-        const valid = mode === 'porcelain' ? 'porcelain' : 'nocturne';
-        const theme = valid === 'porcelain' ? 'light' : 'dark';
+        const valid = mode === 'daylight' ? 'daylight' : 'nocturne';
+        const theme = valid === 'daylight' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-mode', valid);
         document.documentElement.setAttribute('data-theme', theme);
         const metaCS = document.querySelector('meta[name="color-scheme"]');
         if (metaCS) metaCS.content = theme;
-        if (persist) setStorage(localStorage, 'gallery_mode', valid);
+        if (persist) setStorage(localStorage, 'prism_mode', valid);
 
         document.querySelectorAll('[data-mode-btn]').forEach((btn) => {
             const on = btn.getAttribute('data-mode-btn') === valid;
             btn.classList.toggle('on', on);
             btn.setAttribute('aria-pressed', String(on));
         });
-
-        const metaEl = document.getElementById('metaMode');
-        if (metaEl) metaEl.textContent = valid === 'porcelain' ? '白磁ギャラリー' : '星夜の展覧室';
-
         if (window.OpticalBg) {
             window.OpticalBg.setMode(valid);
-            window.OpticalBg.pulse(0.75, 0.16);
+            window.OpticalBg.pulse(0.75, 0.15);
         }
     }
 
     function toggleMode() {
         const cur = document.documentElement.getAttribute('data-mode') || 'nocturne';
-        const next = cur === 'nocturne' ? 'porcelain' : 'nocturne';
+        const next = cur === 'nocturne' ? 'daylight' : 'nocturne';
         applyMode(next, true);
         return next;
     }
@@ -92,7 +88,7 @@
             window.OpticalBg.setHue(lockedHue);
             window.OpticalBg.pulse(0.5, 0.45);
         }
-        if (toast) showToast(`光線スペクトル：${HUE_NAMES[key] || '虹光'}`);
+        if (toast) showToast(`共鳴プリズム：${HUE_NAMES[key] || '虹彩'}`);
     }
 
     function initGlobalChrome() {
@@ -102,7 +98,7 @@
             if (mBtn) {
                 const target = mBtn.getAttribute('data-mode-btn');
                 applyMode(target, true);
-                showToast(target === 'porcelain' ? '白磁ギャラリーへ切替' : '星夜の展覧室へ切替');
+                showToast(target === 'daylight' ? '光彩モードへ切替' : '星夜ジュエルモードへ切替');
                 return;
             }
             const dockHue = e.target.closest('#dockSpectrumBtn');
@@ -113,15 +109,15 @@
         });
     }
 
-    /* ---------- Silky Light Veil PJAX Transition ---------- */
-    function fireVeil(onMidpoint) {
+    /* ---------- 2-Blade Crystal Cut-In PJAX Transition ---------- */
+    function fireCutIn(onMidpoint) {
         const layer = document.getElementById('slashLayer');
         if (!layer || isReduced()) { if (onMidpoint) onMidpoint(); return; }
         layer.classList.remove('is-slashing');
         void layer.offsetWidth;
         layer.classList.add('is-slashing');
-        setTimeout(() => { if (onMidpoint) onMidpoint(); }, 220);
-        setTimeout(() => { layer.classList.remove('is-slashing'); }, 560);
+        setTimeout(() => { if (onMidpoint) onMidpoint(); }, 210);
+        setTimeout(() => { layer.classList.remove('is-slashing'); }, 540);
     }
 
     /* ---------- Toast ---------- */
@@ -199,7 +195,7 @@
                 const ok = await copyText(text);
                 if (ok) {
                     btn.classList.add('copied');
-                    btn.textContent = 'コピー完了';
+                    btn.textContent = 'COPIED ✦';
                     showToast(`コピーしました: ${text}`);
                     setTimeout(() => { btn.classList.remove('copied'); btn.textContent = orig; }, 1600);
                 }
@@ -207,7 +203,7 @@
         });
     }
 
-    /* ---------- Hero Clock, Spectrum & ClipFlyout Interactive Plate ---------- */
+    /* ---------- Hero HUD Clock, Resonance Gems & ClipFlyout Live Terminal ---------- */
     function initHeroInteractive() {
         const clockEl = document.getElementById('clock');
         if (clockEl) {
@@ -229,10 +225,10 @@
         const demoOut = document.getElementById('cfDemoOutput');
         const demoLabel = document.getElementById('cfDemoType');
         const DEMO_DATA = {
-            color: { type: 'Color · HEX → HSL', out: 'hsl(331°, 100%, 74%) · Contrast AAA', hue: 'sakura' },
-            unix:  { type: 'Timestamp · Unix → JST', out: '2026-12-27 16:15:00 +09:00', hue: 'cyan' },
-            wsl:   { type: 'Path · Win → WSL', out: '/mnt/c/Users/featlis/Projects', hue: 'mint' },
-            ocr:   { type: 'Image · Windows OCR', out: '「光が透ける仕組みを、静かに編む。」', hue: 'pearl' }
+            color: { type: 'COLOR · HEX → HSL', out: 'hsl(326°, 100%, 73%) · Contrast AAA', hue: 'sakura' },
+            unix:  { type: 'TIMESTAMP · UNIX → JST', out: '2026-12-27 16:30:00 +09:00', hue: 'cyan' },
+            wsl:   { type: 'PATH · WIN → WSL', out: '/mnt/c/Users/featlis/Projects', hue: 'mint' },
+            ocr:   { type: 'IMAGE · WINDOWS OCR', out: '「宝石のように澄んだ道具と、育つ知性。」', hue: 'violet' }
         };
         demoBtns.forEach((btn) => {
             if (btn.dataset.demoBound === '1') return;
@@ -249,71 +245,84 @@
                 if (demoOut) demoOut.textContent = entry.out;
                 if (window.OpticalBg && !lockedHue) {
                     window.OpticalBg.setHue(entry.hue);
-                    window.OpticalBg.pulse(0.32, 0.56);
+                    window.OpticalBg.pulse(0.72, 0.36);
                 }
             });
         });
     }
 
-    /* ---------- Editorial Exhibition Plate Switcher (01–05) ---------- */
-    function initPlateSwitcher() {
-        const tabs = Array.from(document.querySelectorAll('[data-plate-tab]'));
-        const panels = Array.from(document.querySelectorAll('[data-plate-panel]'));
-        if (!tabs.length || !panels.length) return;
+    /* ---------- Game-Style 5-Gem Artifact Selector Stage ---------- */
+    function initArtifactSelector() {
+        const cards = Array.from(document.querySelectorAll('[data-gem-tab]'));
+        const stages = Array.from(document.querySelectorAll('[data-gem-panel]'));
+        if (!cards.length || !stages.length) return;
 
         const activate = (id, pulse = true) => {
-            tabs.forEach((t) => {
-                const on = t.getAttribute('data-plate-tab') === id;
-                t.classList.toggle('is-active', on);
-                t.setAttribute('aria-selected', String(on));
-                t.setAttribute('tabindex', on ? '0' : '-1');
+            cards.forEach((c) => {
+                const on = c.getAttribute('data-gem-tab') === id;
+                c.classList.toggle('is-active', on);
+                c.setAttribute('aria-selected', String(on));
+                c.setAttribute('tabindex', on ? '0' : '-1');
             });
             let activeHue = null;
-            panels.forEach((p) => {
-                const on = p.getAttribute('data-plate-panel') === id;
-                p.classList.toggle('is-active', on);
-                p.hidden = !on;
-                if (on) activeHue = p.getAttribute('data-hue');
+            stages.forEach((s) => {
+                const on = s.getAttribute('data-gem-panel') === id;
+                s.classList.toggle('is-active', on);
+                s.hidden = !on;
+                if (on) activeHue = s.getAttribute('data-hue');
             });
             if (pulse && window.OpticalBg && !lockedHue && activeHue) {
                 window.OpticalBg.setHue(activeHue);
-                window.OpticalBg.pulse(0.55, 0.52);
+                window.OpticalBg.pulse(0.50, 0.56);
             }
         };
 
-        tabs.forEach((tab, idx) => {
-            if (tab.dataset.tabBound === '1') return;
-            tab.dataset.tabBound = '1';
-            tab.addEventListener('click', () => activate(tab.getAttribute('data-plate-tab'), true));
-            tab.addEventListener('keydown', (e) => {
+        cards.forEach((card, idx) => {
+            if (card.dataset.gemBound === '1') return;
+            card.dataset.gemBound = '1';
+            card.addEventListener('click', () => activate(card.getAttribute('data-gem-tab'), true));
+            card.addEventListener('keydown', (e) => {
                 if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
                     e.preventDefault();
-                    const next = tabs[(idx + 1) % tabs.length];
-                    activate(next.getAttribute('data-plate-tab'), true);
+                    const next = cards[(idx + 1) % cards.length];
+                    activate(next.getAttribute('data-gem-tab'), true);
                     next.focus();
                 } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
                     e.preventDefault();
-                    const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
-                    activate(prev.getAttribute('data-plate-tab'), true);
+                    const prev = cards[(idx - 1 + cards.length) % cards.length];
+                    activate(prev.getAttribute('data-gem-tab'), true);
                     prev.focus();
                 }
             });
         });
     }
 
-    /* ---------- Specular Liquid Glass Pointer Reflection ---------- */
-    function initSpecularGlass() {
+    /* ---------- Specular Crystal Sheen & 3D Tilt ---------- */
+    function initCrystalPhysics() {
         if (isReduced()) return;
-        const els = document.querySelectorAll('.dock-nav, .exhibit-frame, .gallery-col, .catalog-row, .plate, .work-panel, .page-hero');
+        const els = document.querySelectorAll('.dock-nav, .gem-frame, .gem-card, .quest-card, .work-panel, .plate');
         els.forEach((el) => {
-            if (el.dataset.specBound === '1') return;
-            el.dataset.specBound = '1';
+            if (el.dataset.physBound === '1') return;
+            el.dataset.physBound = '1';
+            const tilt = el.hasAttribute('data-tilt');
             el.addEventListener('pointermove', (e) => {
                 const rect = el.getBoundingClientRect();
                 if (!rect.width || !rect.height) return;
-                el.style.setProperty('--mx', (((e.clientX - rect.left) / rect.width) * 100).toFixed(1) + '%');
-                el.style.setProperty('--my', (((e.clientY - rect.top) / rect.height) * 100).toFixed(1) + '%');
+                const px = (e.clientX - rect.left) / rect.width;
+                const py = (e.clientY - rect.top) / rect.height;
+                el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+                el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+                if (tilt) {
+                    el.style.setProperty('--rx', ((0.5 - py) * 5.0).toFixed(2) + 'deg');
+                    el.style.setProperty('--ry', ((px - 0.5) * 5.0).toFixed(2) + 'deg');
+                }
             }, { passive: true });
+            if (tilt) {
+                el.addEventListener('pointerleave', () => {
+                    el.style.setProperty('--rx', '0deg');
+                    el.style.setProperty('--ry', '0deg');
+                }, { passive: true });
+            }
         });
     }
 
@@ -357,7 +366,7 @@
     }
 
     function initReveal() {
-        const targets = document.querySelectorAll('.reveal-block, .work-panel');
+        const targets = document.querySelectorAll('.reveal-block, .quest-card, .work-panel');
         if (!targets.length || isReduced() || !('IntersectionObserver' in window)) return;
         const cutoff = window.innerHeight * 0.98;
         const pending = [];
@@ -401,7 +410,7 @@
         });
     }
 
-    /* ---------- Live GitHub Pulse ---------- */
+    /* ---------- Live GitHub Console ---------- */
     function renderGithubConsole(data) {
         const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
         setTxt('ghRepoCount', data.public_repos ?? 28);
@@ -459,7 +468,7 @@
 
     async function initGithubConsole() {
         if (!document.getElementById('ghConsole')) return;
-        const CACHE_KEY = 'gh_console_v7';
+        const CACHE_KEY = 'gh_console_v8';
         const cachedRaw = getStorage(sessionStorage, CACHE_KEY);
         if (cachedRaw) {
             try {
@@ -499,17 +508,17 @@
 
     function buildPaletteItems() {
         return [
-            { label: 'トップ（星硝子の展覧室）', kw: 'home top index トップ 展示', url: resolveAppUrl('./'), hint: 'PAGE' },
-            { label: 'アプリ・OS目録（全10作品）', kw: 'apps os madoiro phylona botdeck equake アプリ', url: resolveAppUrl('featlis-apps'), hint: 'PAGE' },
+            { label: 'HOME（星宝石ロビー）', kw: 'home top index トップ ホーム', url: resolveAppUrl('./'), hint: 'STAGE' },
+            { label: 'WORKS（全10作品アーカイブ）', kw: 'apps os madoiro phylona botdeck equake アプリ', url: resolveAppUrl('featlis-apps'), hint: 'STAGE' },
             { label: 'ClipFlyout v2.2（Windows 11）', kw: 'clipflyout clipboard ocr wsl fluent', url: resolveAppUrl('clipflyout'), hint: 'APP' },
             { label: 'Project Tsubomi（ボトムアップ型AI）', kw: 'tsubomi ai phase3 つぼみ', url: resolveAppUrl('tsubomi'), hint: 'AI' },
-            { label: 'Discord Bot 一覧（5種）', kw: 'discord bot list ボット', url: resolveAppUrl('featlis-discordbot'), hint: 'PAGE' },
+            { label: 'Discord Bot 一覧（5種）', kw: 'discord bot list ボット', url: resolveAppUrl('featlis-discordbot'), hint: 'STAGE' },
             { label: 'TwitterTranslateBOT', kw: 'twitter x translate bot 翻訳', url: resolveAppUrl('twitter-translate-bot'), hint: 'BOT' },
             { label: 'FindTrends（トレンド監視Bot）', kw: 'trends graph トレンド', url: resolveAppUrl('find-trends'), hint: 'BOT' },
             { label: 'TimeSignal（自動時報Bot）', kw: 'time signal 時報', url: resolveAppUrl('time-signal'), hint: 'BOT' },
             { label: 'PrintTweet（ツイート画像化Bot）', kw: 'print tweet 画像化', url: resolveAppUrl('print-tweet'), hint: 'BOT' },
-            { label: '展覧室モード切替（星夜 ⇄ 白磁）', kw: 'theme dark light nocturne porcelain 星夜 白磁', action: 'mode', hint: 'MODE' },
-            { label: '光線スペクトル切替（虹/桜/蒼/若葉/白光）', kw: 'color hue spectrum 桜 蒼 若葉 白光', action: 'hue', hint: 'PRISM' },
+            { label: 'テーマ切替（星夜ジュエル ⇄ 光彩）', kw: 'theme dark light nocturne daylight 星夜 光彩', action: 'mode', hint: 'MODE' },
+            { label: '共鳴プリズム切替（虹/桜/蒼/翠/紫）', kw: 'color hue spectrum 桜 蒼 若葉 紫', action: 'hue', hint: 'PRISM' },
             { label: 'GitHub (@featlis)', kw: 'github repo ソース', url: 'https://github.com/featlis', ext: true, hint: 'EXT' },
             { label: 'X / Twitter (@featlis)', kw: 'x twitter contact 連絡', url: 'https://x.com/featlis', ext: true, hint: 'EXT' },
             { label: 'GitHub Sponsors で応援', kw: 'sponsor 支援 応援', url: 'https://github.com/sponsors/featlis', ext: true, hint: 'EXT' }
@@ -519,7 +528,7 @@
     function runPaletteAction(action) {
         if (action === 'mode') {
             const next = toggleMode();
-            showToast(next === 'porcelain' ? '白磁ギャラリーへ切替' : '星夜の展覧室へ切替');
+            showToast(next === 'daylight' ? '光彩モードへ切替' : '星夜ジュエルモードへ切替');
         } else if (action === 'hue') {
             const idx = HUE_CYCLE.indexOf(lockedHue);
             setSpectrumHue(HUE_CYCLE[(idx + 1) % HUE_CYCLE.length], true);
@@ -610,7 +619,6 @@
         });
     }
 
-    /* ---------- Scroll UI & Active Nav ---------- */
     function updateScrollUi() {
         const bar = document.getElementById('progressBar');
         const h = document.documentElement.scrollHeight - window.innerHeight;
@@ -622,7 +630,7 @@
     function updateActiveNav(urlStr = location.href) {
         const curKey = normalizePath(new URL(urlStr, location.href).pathname);
         const botPages = ['featlis-discordbot', 'twitter-translate-bot', 'find-trends', 'time-signal', 'print-tweet'];
-        const navLinks = Array.from(document.querySelectorAll('.dock-nav a, .masthead-nav a'));
+        const navLinks = Array.from(document.querySelectorAll('.dock-nav a, .hud-nav a'));
         const hasMatch = navLinks.some((a) => {
             const targetKey = normalizePath(new URL(a.getAttribute('href') || './', location.href).pathname);
             return targetKey === curKey || (targetKey === 'featlis-discordbot' && botPages.includes(curKey));
@@ -641,7 +649,6 @@
         });
     }
 
-    /* ---------- Accordion Toggle (Tsubomi) ---------- */
     function syncAccordionBtn(accordion) {
         if (!accordion || !accordion.id) return;
         const btn = document.querySelector(`[command="--toggle-all"][commandfor="${accordion.id}"]`);
@@ -665,7 +672,6 @@
         }, true);
     }
 
-    /* ---------- Page Lifecycle & PJAX ---------- */
     function cleanupPage() {
         if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
         if (countObserver) { countObserver.disconnect(); countObserver = null; }
@@ -675,9 +681,9 @@
 
     function initPage() {
         initHeroInteractive();
-        initPlateSwitcher();
+        initArtifactSelector();
         initOpticalScroll();
-        initSpecularGlass();
+        initCrystalPhysics();
         initCounts();
         initFilters();
         initCopyButtons();
@@ -724,7 +730,7 @@
             const targetUrl = new URL(url, location.href);
             if (push) history.pushState({ url: targetUrl.href }, '', targetUrl.href);
 
-            fireVeil(() => {
+            fireCutIn(() => {
                 cleanupPage();
                 syncHeadMeta(doc);
                 document.body.className = doc.body.className;
