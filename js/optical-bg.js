@@ -1,7 +1,9 @@
 /* ============================================================
-   Featlis's Portfolio — Scroll-Choreographed Silk Ribbon Shader (v6.0)
-   Flowing 3-layer iridescent pastel ribbons + prism dispersion halo
-   + scroll-linked unfurl + crystal dust bokeh + click physical rings
+   Featlis's Portfolio — Nocturne Prism Filament Shader (v7.0 A×C)
+   Deep obsidian space illuminated by razor-silky iridescent sakura,
+   ice-cyan & pearl-mint light ribbons with subtle RGB dispersion,
+   starlight dust, scroll unfurl, pointer lens & click crystal rings.
+   Also adapts into a serene Porcelain Gallery watercolor veil in light mode.
    ============================================================ */
 (function () {
     'use strict';
@@ -10,34 +12,32 @@
     const canvas = document.getElementById('opticalCanvas');
     if (!canvas) return;
 
-    const SCENE_PALETTES = {
-        asa:  { light: 1.0, bg1: [0.988, 0.992, 1.00], bg2: [0.952, 0.962, 1.00], c1: [1.00, 0.54, 0.78], c2: [0.32, 0.80, 1.00], c3: [0.50, 0.94, 0.82] },
-        hiru: { light: 1.0, bg1: [0.968, 0.996, 1.00], bg2: [0.916, 0.976, 1.00], c1: [0.22, 0.78, 1.00], c2: [0.36, 0.92, 0.80], c3: [0.66, 0.70, 1.00] },
-        yuu:  { light: 1.0, bg1: [0.998, 0.974, 0.99], bg2: [0.988, 0.932, 0.97], c1: [1.00, 0.48, 0.74], c2: [0.72, 0.54, 1.00], c3: [1.00, 0.74, 0.58] },
-        yoru: { light: 0.0, bg1: [0.022, 0.028, 0.078], bg2: [0.062, 0.048, 0.148], c1: [1.00, 0.40, 0.72], c2: [0.22, 0.78, 1.00], c3: [0.64, 0.52, 1.00] }
+    // 2 gallery polarities: 星夜 (nocturne default) & 白磁 (porcelain light)
+    const MODE_PALETTES = {
+        nocturne: { light: 0.0, bg1: [0.018, 0.024, 0.058], bg2: [0.042, 0.030, 0.102], c1: [1.00, 0.36, 0.68], c2: [0.18, 0.78, 1.00], c3: [0.56, 0.44, 1.00] },
+        porcelain: { light: 1.0, bg1: [0.988, 0.990, 0.998], bg2: [0.958, 0.964, 0.988], c1: [1.00, 0.56, 0.78], c2: [0.34, 0.78, 1.00], c3: [0.46, 0.90, 0.80] }
     };
 
     const HUE_ACCENTS = {
-        cyan:   { c1: [0.24, 0.80, 1.00], c2: [0.58, 0.70, 1.00], c3: [0.44, 0.94, 0.84], nm: 472 },
-        sakura: { c1: [1.00, 0.50, 0.78], c2: [0.72, 0.60, 1.00], c3: [0.40, 0.84, 1.00], nm: 620 },
-        mint:   { c1: [0.34, 0.92, 0.78], c2: [0.32, 0.82, 1.00], c3: [1.00, 0.62, 0.84], nm: 520 },
-        indigo: { c1: [0.62, 0.54, 1.00], c2: [0.32, 0.80, 1.00], c3: [1.00, 0.56, 0.82], nm: 435 },
-        amber:  { c1: [1.00, 0.70, 0.46], c2: [1.00, 0.52, 0.76], c3: [0.54, 0.82, 1.00], nm: 585 }
+        sakura: { c1: [1.00, 0.34, 0.68], c2: [0.76, 0.46, 1.00], c3: [0.24, 0.80, 1.00], nm: 620 },
+        cyan:   { c1: [0.16, 0.78, 1.00], c2: [0.54, 0.62, 1.00], c3: [0.38, 0.94, 0.82], nm: 472 },
+        mint:   { c1: [0.28, 0.92, 0.76], c2: [0.20, 0.78, 1.00], c3: [0.96, 0.52, 0.78], nm: 520 },
+        pearl:  { c1: [0.92, 0.86, 1.00], c2: [0.64, 0.88, 1.00], c3: [1.00, 0.72, 0.88], nm: 445 }
     };
 
     const state = {
-        scene: document.documentElement.getAttribute('data-scene') || 'asa',
+        mode: document.documentElement.getAttribute('data-theme') === 'light' ? 'porcelain' : 'nocturne',
         hue: null,
-        light: 1.0, targetLight: 1.0,
-        bg1: [0.988, 0.992, 1.00], tbg1: [0.988, 0.992, 1.00],
-        bg2: [0.952, 0.962, 1.00], tbg2: [0.952, 0.962, 1.00],
-        c1: [1.00, 0.54, 0.78], tc1: [1.00, 0.54, 0.78],
-        c2: [0.32, 0.80, 1.00], tc2: [0.32, 0.80, 1.00],
-        c3: [0.50, 0.94, 0.82], tc3: [0.50, 0.94, 0.82],
-        mx: 0.60, my: 0.52, tmx: 0.60, tmy: 0.52,
+        light: 0.0, targetLight: 0.0,
+        bg1: [0.018, 0.024, 0.058], tbg1: [0.018, 0.024, 0.058],
+        bg2: [0.042, 0.030, 0.102], tbg2: [0.042, 0.030, 0.102],
+        c1: [1.00, 0.36, 0.68], tc1: [1.00, 0.36, 0.68],
+        c2: [0.18, 0.78, 1.00], tc2: [0.18, 0.78, 1.00],
+        c3: [0.56, 0.44, 1.00], tc3: [0.56, 0.44, 1.00],
+        mx: 0.62, my: 0.48, tmx: 0.62, tmy: 0.48,
         scroll: 0.0, tScroll: 0.0,
         rx: 0.5, ry: 0.5, rt: -10.0,
-        nm: 472,
+        nm: 445,
         start: performance.now(),
         paused: false
     };
@@ -45,7 +45,7 @@
     let gl = null, ctx2d = null, prog = null, locs = {}, hasGL = false;
 
     function syncTargets() {
-        const base = SCENE_PALETTES[state.scene] || SCENE_PALETTES.asa;
+        const base = MODE_PALETTES[state.mode] || MODE_PALETTES.nocturne;
         state.targetLight = base.light;
         state.tbg1 = base.bg1.slice();
         state.tbg2 = base.bg2.slice();
@@ -58,7 +58,7 @@
             state.tc1 = base.c1.slice();
             state.tc2 = base.c2.slice();
             state.tc3 = base.c3.slice();
-            state.nm = state.scene === 'yuu' ? 610 : state.scene === 'hiru' ? 488 : state.scene === 'yoru' ? 445 : 472;
+            state.nm = state.mode === 'porcelain' ? 488 : 445;
         }
         const el = document.getElementById('opticalNm');
         if (el) el.textContent = `${state.nm}nm`;
@@ -85,27 +85,29 @@
             uniform vec3 u_c2;
             uniform vec3 u_c3;
 
-            vec2 silkRibbon(vec2 p, float t, float freq, float phase, float yOff, float slope, float width) {
+            // Razor-silky prism light filament with wide ethereal bloom
+            vec2 prismStrand(vec2 p, float t, float freq, float phase, float yOff, float slope, float width) {
                 float curve = yOff
                     + p.x * slope
-                    + sin(p.x * freq + t * 0.40 + phase) * 0.21
-                    + cos(p.x * (freq * 1.70) - t * 0.28 + phase * 1.35) * 0.075;
+                    + sin(p.x * freq + t * 0.36 + phase) * 0.24
+                    + cos(p.x * (freq * 1.65) - t * 0.24 + phase * 1.4) * 0.07;
                 float d = abs(p.y - curve);
                 float core = exp(-pow(d / width, 2.0));
-                float aura = exp(-d * (2.5 / max(width * 8.2, 0.34)));
-                return vec2(core, aura);
+                float bloom = exp(-d * (2.9 / max(width * 10.0, 0.28)));
+                return vec2(core, bloom);
             }
 
-            float sparkle(vec2 uv, float t) {
-                vec2 g = uv * 15.0;
+            // Fine twinkling crystal stardust
+            float starDust(vec2 uv, float t) {
+                vec2 g = uv * 18.0;
                 vec2 id = floor(g);
                 vec2 gv = fract(g) - 0.5;
                 float h = fract(sin(dot(id, vec2(127.1, 311.7))) * 43758.5453);
-                if (h < 0.87) return 0.0;
-                vec2 off = vec2(sin(t * 0.55 + h * 18.0), cos(t * 0.48 + h * 24.0)) * 0.22;
-                float dist = length(gv - off);
-                float twinkle = 0.5 + 0.5 * sin(t * 2.1 + h * 40.0);
-                return smoothstep(0.085, 0.0, dist) * twinkle;
+                if (h < 0.89) return 0.0;
+                vec2 off = vec2(sin(t * 0.4 + h * 18.0), cos(t * 0.35 + h * 24.0)) * 0.20;
+                float d = length(gv - off);
+                float tw = 0.45 + 0.55 * sin(t * 2.0 + h * 44.0);
+                return smoothstep(0.075, 0.0, d) * tw;
             }
 
             void main() {
@@ -114,64 +116,67 @@
                 vec2 p = (uv - 0.5) * asp;
                 vec2 m = (u_mouse - 0.5) * asp;
 
-                // Scroll-linked graceful silk drift
-                float sc = u_scroll * 0.42;
-                vec2 ps = p + vec2(sc * 0.18, -sc * 0.28);
+                float sc = u_scroll * 0.45;
+                vec2 ps = p + vec2(sc * 0.16, -sc * 0.26);
 
-                // Magnetic liquid lens bend around pointer
+                // Pointer crystal refraction lens
                 vec2 dm = p - m;
                 float mDist = length(dm);
-                float lens = exp(-mDist * mDist * 4.0);
-                vec2 warped = ps - dm * lens * 0.14;
+                float lens = exp(-mDist * mDist * 4.4);
+                vec2 w = ps - dm * lens * 0.14;
 
-                // Click physical expanding light ring
+                // Click expanding light ring
                 vec2 dr = p - (u_ripple.xy - 0.5) * asp;
                 float rDist = length(dr);
                 float rt = u_time - u_ripple.z;
                 float ring = 0.0;
                 if (rt > 0.0 && rt < 3.2) {
-                    float front = rt * 0.64;
-                    float wave = sin((rDist - front) * 26.0) * exp(-abs(rDist - front) * 9.0) * exp(-rt * 1.15);
-                    warped += (rDist > 0.001 ? normalize(dr) * wave * 0.045 : vec2(0.0));
-                    ring = exp(-abs(rDist - front) * 24.0) * exp(-rt * 1.25);
+                    float front = rt * 0.65;
+                    float wave = sin((rDist - front) * 28.0) * exp(-abs(rDist - front) * 9.5) * exp(-rt * 1.15);
+                    w += (rDist > 0.001 ? normalize(dr) * wave * 0.042 : vec2(0.0));
+                    ring = exp(-abs(rDist - front) * 28.0) * exp(-rt * 1.2);
                 }
 
-                vec3 base = mix(u_bg1, u_bg2, smoothstep(0.0, 1.0, uv.y * 0.65 + uv.x * 0.35));
+                vec3 base = mix(u_bg1, u_bg2, smoothstep(0.0, 1.0, uv.y * 0.62 + uv.x * 0.38));
 
-                // 3 sweeping iridescent silk ribbons (RGB micro-dispersion on core!)
-                vec2 r1 = silkRibbon(warped, u_time + sc,        2.15, 0.3,  0.16, -0.22, 0.036);
-                vec2 r2 = silkRibbon(warped, u_time * 0.90 + sc, 1.85, 2.4, -0.05,  0.24, 0.044);
-                vec2 r3 = silkRibbon(warped, u_time * 1.08 + sc, 2.50, 4.6, -0.26, -0.14, 0.030);
+                // Sweeping fine prism filaments (distinctly sleeker & sharper than thick blobs!)
+                vec2 s1 = prismStrand(w, u_time + sc,        1.95, 0.2,  0.14, -0.26, 0.018);
+                vec2 s2 = prismStrand(w, u_time * 0.88 + sc, 1.72, 2.3, -0.06,  0.22, 0.022);
+                vec2 s3 = prismStrand(w, u_time * 1.12 + sc, 2.35, 4.4, -0.24, -0.14, 0.015);
 
-                vec3 col1 = mix(u_c1, u_c2, smoothstep(-0.75, 0.75, warped.x));
-                vec3 col2 = mix(u_c2, u_c3, smoothstep(-0.75, 0.75, -warped.x));
-                vec3 col3 = mix(u_c3, u_c1, smoothstep(-0.65, 0.65, warped.x));
+                // Chromatic micro-dispersion halo alongside main strand
+                vec2 s1r = prismStrand(w + vec2(0.0,  0.014), u_time + sc, 1.95, 0.2, 0.14, -0.26, 0.016);
+                vec2 s1b = prismStrand(w + vec2(0.0, -0.014), u_time + sc, 1.95, 0.2, 0.14, -0.26, 0.016);
 
-                float filament = pow(r1.x, 2.6) * 0.56 + pow(r2.x, 2.6) * 0.50 + pow(r3.x, 2.6) * 0.44;
-                float glints = sparkle(uv + vec2(u_time * 0.003, -u_time * 0.003 - sc * 0.06), u_time);
+                vec3 col1 = mix(u_c1, u_c2, smoothstep(-0.72, 0.72, w.x));
+                vec3 col2 = mix(u_c2, u_c3, smoothstep(-0.72, 0.72, -w.x));
+                vec3 col3 = mix(u_c3, u_c1, smoothstep(-0.65, 0.65, w.x));
 
-                // Light scenes: luminous porcelain silk + delicate watercolor ribbons
-                vec3 lightMix = base;
-                lightMix = mix(lightMix, mix(col1, vec3(1.0), 0.30), r1.y * 0.36);
-                lightMix = mix(lightMix, mix(col2, vec3(1.0), 0.28), r2.y * 0.34);
-                lightMix = mix(lightMix, mix(col3, vec3(1.0), 0.34), r3.y * 0.28);
-                lightMix += vec3(1.0) * filament * 0.50;
-                lightMix += mix(col1, vec3(1.0), 0.50) * ring * 0.40;
-                lightMix += vec3(1.0) * glints * 0.58;
+                float specCore = pow(s1.x, 2.2) * 0.75 + pow(s2.x, 2.2) * 0.65 + pow(s3.x, 2.2) * 0.55;
+                float dust = starDust(uv + vec2(u_time * 0.002, -u_time * 0.002 - sc * 0.05), u_time);
 
-                // Night scene: velvet deep sapphire + glowing sakura/aqua/lilac silk aurora
-                vec3 darkMix = base;
-                darkMix += col1 * (r1.y * 0.44 + r1.x * 0.48);
-                darkMix += col2 * (r2.y * 0.40 + r2.x * 0.44);
-                darkMix += col3 * (r3.y * 0.30 + r3.x * 0.36);
-                darkMix += vec3(0.98, 0.94, 1.0) * filament * 0.66;
-                darkMix += mix(u_c2, u_c1, 0.5) * lens * 0.14;
-                darkMix += mix(u_c1, vec3(1.0), 0.5) * ring * 0.56;
-                darkMix += mix(vec3(1.0), u_c2, 0.32) * glints * 0.76;
+                // Nocturne Obsidian Mode (Default C): dramatic dark jewel space + crisp glowing prism light!
+                vec3 darkCol = base;
+                darkCol += col1 * (s1.y * 0.40 + s1.x * 0.50);
+                darkCol += vec3(u_c1.r, 0.0, 0.0) * s1r.x * 0.24 + vec3(0.0, 0.12, u_c2.b) * s1b.x * 0.24;
+                darkCol += col2 * (s2.y * 0.32 + s2.x * 0.42);
+                darkCol += col3 * (s3.y * 0.24 + s3.x * 0.32);
+                darkCol += vec3(1.0, 0.97, 1.0) * specCore * 0.46;
+                darkCol += mix(u_c1, u_c2, 0.5) * lens * 0.10;
+                darkCol += mix(u_c1, vec3(1.0), 0.55) * ring * 0.62;
+                darkCol += mix(vec3(1.0), u_c2, 0.35) * dust * 0.78;
 
-                vec3 col = mix(darkMix, lightMix, u_light);
-                float rim = smoothstep(0.19, 0.12, mDist) - smoothstep(0.12, 0.07, mDist);
-                col += vec3(1.0) * rim * mix(0.16, 0.24, u_light);
+                // Porcelain Gallery Light Mode (A): pure white porcelain + whisper-delicate prism watercolor veil
+                vec3 lightCol = base;
+                lightCol = mix(lightCol, mix(col1, vec3(1.0), 0.42), s1.y * 0.30);
+                lightCol = mix(lightCol, mix(col2, vec3(1.0), 0.42), s2.y * 0.28);
+                lightCol = mix(lightCol, mix(col3, vec3(1.0), 0.46), s3.y * 0.22);
+                lightCol += vec3(1.0) * specCore * 0.42;
+                lightCol += mix(col1, vec3(1.0), 0.45) * ring * 0.32;
+
+                vec3 col = mix(darkCol, lightCol, u_light);
+                float rim = smoothstep(0.18, 0.11, mDist) - smoothstep(0.11, 0.06, mDist);
+                col += vec3(1.0) * rim * mix(0.14, 0.18, u_light);
 
                 gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
             }
@@ -203,11 +208,11 @@
 
     function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
-        const scale = 0.78 * dpr;
+        const scale = 0.80 * dpr;
         canvas.width = Math.max(1, Math.floor(window.innerWidth * scale));
         canvas.height = Math.max(1, Math.floor(window.innerHeight * scale));
         if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
-        if (reducedMql.matches) drawFrame(1.5);
+        if (reducedMql.matches) drawFrame(1.6);
     }
 
     function lerpVec3(cur, dst, f) {
@@ -252,11 +257,11 @@
             [state.c1, state.c2, state.c3].forEach((c, idx) => {
                 ctx2d.beginPath();
                 for (let x = 0; x <= w; x += 20) {
-                    const y = h * (0.28 + idx * 0.22) + Math.sin(x * 0.008 + t * 0.6 + idx * 2) * (h * 0.12);
+                    const y = h * (0.28 + idx * 0.22) + Math.sin(x * 0.008 + t * 0.6 + idx * 2) * (h * 0.14);
                     if (x === 0) ctx2d.moveTo(x, y); else ctx2d.lineTo(x, y);
                 }
-                ctx2d.strokeStyle = rgb(c, state.light > 0.5 ? 0.28 : 0.45);
-                ctx2d.lineWidth = Math.max(18, h * 0.06);
+                ctx2d.strokeStyle = rgb(c, state.light > 0.5 ? 0.24 : 0.45);
+                ctx2d.lineWidth = Math.max(8, h * 0.025);
                 ctx2d.stroke();
             });
         }
@@ -264,26 +269,26 @@
 
     function loop() {
         if (!state.paused && !reducedMql.matches) {
-            drawFrame((performance.now() - state.start) * 0.001 + 1.5);
+            drawFrame((performance.now() - state.start) * 0.001 + 1.6);
         }
         requestAnimationFrame(loop);
     }
 
     window.OpticalBg = {
-        setScene(scene) {
-            state.scene = SCENE_PALETTES[scene] ? scene : 'asa';
+        setMode(mode) {
+            state.mode = mode === 'porcelain' ? 'porcelain' : 'nocturne';
             syncTargets();
-            if (reducedMql.matches) drawFrame(1.5);
+            if (reducedMql.matches) drawFrame(1.6);
         },
         setHue(hue) {
             state.hue = HUE_ACCENTS[hue] ? hue : null;
             syncTargets();
-            if (reducedMql.matches) drawFrame(1.5);
+            if (reducedMql.matches) drawFrame(1.6);
         },
         pulse(nx = 0.5, ny = 0.5) {
             state.rx = nx;
             state.ry = 1.0 - ny;
-            state.rt = (performance.now() - state.start) * 0.001 + 1.5;
+            state.rt = (performance.now() - state.start) * 0.001 + 1.6;
         }
     };
 
@@ -293,8 +298,8 @@
         const ny = e.clientY / Math.max(window.innerHeight, 1);
         state.tmx = nx;
         state.tmy = 1.0 - ny;
-        document.documentElement.style.setProperty('--px', ((nx - 0.5) * 18).toFixed(1) + 'px');
-        document.documentElement.style.setProperty('--py', ((ny - 0.5) * 12).toFixed(1) + 'px');
+        document.documentElement.style.setProperty('--px', ((nx - 0.5) * 16).toFixed(1) + 'px');
+        document.documentElement.style.setProperty('--py', ((ny - 0.5) * 10).toFixed(1) + 'px');
     }, { passive: true });
 
     window.addEventListener('scroll', () => {
@@ -312,7 +317,7 @@
 
     document.addEventListener('visibilitychange', () => { state.paused = document.hidden; });
     window.addEventListener('resize', resize, { passive: true });
-    reducedMql.addEventListener('change', () => { if (reducedMql.matches) drawFrame(1.5); });
+    reducedMql.addEventListener('change', () => { if (reducedMql.matches) drawFrame(1.6); });
 
     hasGL = initGL();
     syncTargets();
@@ -323,6 +328,6 @@
     state.c2 = state.tc2.slice();
     state.c3 = state.tc3.slice();
     resize();
-    drawFrame(1.5);
+    drawFrame(1.6);
     requestAnimationFrame(loop);
 })();
