@@ -235,8 +235,14 @@ main:focus { outline: none; }
     top: var(--space-1);
     left: var(--space-1);
     z-index: 15;
-    pointer-events: none;
+    border: none;
+    background: transparent;
+    text-align: left;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    transition: background var(--dur-fast) var(--ease-std);
 }
+.desktop-stamp:hover { background: var(--win-card); }
 .desktop-stamp strong {
     display: block;
     font-family: var(--font-orrery);
@@ -542,9 +548,9 @@ main:focus { outline: none; }
     padding: var(--space-5);
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-3);
     overflow-y: auto;
-    max-height: 416px;
+    max-height: 500px;
 }
 .win11-window.is-maximized .win11-pane { max-height: none; }
 
@@ -720,6 +726,29 @@ main:focus { outline: none; }
     max-width: 1180px;
     margin: 0 auto;
     padding: var(--space-5) var(--space-6) var(--space-20);
+}
+.portfolio-below {
+    max-width: 1260px;
+    padding-top: var(--space-2);
+}
+.portfolio-sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+.pf-sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-4);
+}
+.pf-about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--space-6);
+    align-items: start;
 }
 .win11-app-window {
     width: 100%;
@@ -1353,7 +1382,8 @@ main:focus { outline: none; }
     .orrery-zone { min-height: 540px; }
     .subpage-wrap { padding: var(--space-4) var(--space-4) var(--space-20); }
     .with-sidebar,
-    .catalog-grid { grid-template-columns: 1fr; }
+    .catalog-grid,
+    .pf-about-grid { grid-template-columns: 1fr; }
     .side-nav { position: static; flex-direction: row; flex-wrap: wrap; }
     .side-nav a.active::before { left: var(--space-2); right: var(--space-2); top: auto; bottom: 2px; width: auto; height: 3px; }
     .tb-weather,

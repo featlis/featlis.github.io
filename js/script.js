@@ -195,9 +195,9 @@
         } catch { /* fallback to static data */ }
     }
 
-    /* ---------- Desktop Orrery + Inspector Window (index.html) ---------- */
-    let curWork = 'cf';
-    let curTab = 'overview';
+    /* ---------- Desktop Orrery + Portfolio Window (index.html) ---------- */
+    let curWork = null;
+    let curTab = 'home';
 
     function initDesktopStage() {
         const mainWin = document.getElementById('mainWin');
@@ -205,11 +205,63 @@
         const lens = document.getElementById('crystalLens');
         if (!mainWin || !pane || !lens) return;
 
+        function setPortfolioLens() {
+            curWork = null;
+            const stamp = document.getElementById('stampIdx');
+            if (stamp) stamp.textContent = 'HOME';
+            const lK = document.getElementById('lKicker');
+            const lE = document.getElementById('lEmblem');
+            const lT = document.getElementById('lTitle');
+            const lD = document.getElementById('lDesc');
+            const lBtn = document.getElementById('lensFocusWin');
+            if (lK) lK.textContent = 'PORTFOLIO · 2026';
+            if (lE) { lE.className = 'lens-emblem chip-home'; lE.style.color = '#ffffff'; lE.innerHTML = 'F'; }
+            if (lT) lT.textContent = 'Featlis';
+            if (lD) lD.textContent = '透き通る道具と、観察から育つ知性。アプリ・自作OS・AI・Discord Bot を制作しています。';
+            if (lBtn) lBtn.textContent = 'ポートフォリオを見る ▸';
+            lens.style.setProperty('--lens-ac', 'var(--accent)');
+            lens.style.setProperty('--lens-tint', 'rgba(186,230,253,0.52)');
+            lens.style.setProperty('--lens-tint-dark', 'rgba(56,189,248,0.34)');
+            lens.style.setProperty('--lens-glow', 'rgba(0,103,192,0.22)');
+
+            const tbIc = document.getElementById('tbIc');
+            const tbTitle = document.getElementById('tbTitle');
+            if (tbIc) { tbIc.className = 'win11-tb-ic chip-home'; tbIc.innerHTML = '✦'; }
+            if (tbTitle) tbTitle.textContent = "Featlis's Portfolio — ホーム";
+            document.querySelectorAll('[data-work]').forEach(el => el.classList.remove('on'));
+        }
+
         function renderPane() {
-            const w = WORKS[curWork];
             document.querySelectorAll('.w-nav-btn').forEach(b => b.classList.toggle('on', b.dataset.tab === curTab));
 
-            if (curTab === 'overview') {
+            if (curTab === 'home') {
+                const tbIc = document.getElementById('tbIc');
+                const tbTitle = document.getElementById('tbTitle');
+                if (tbIc) { tbIc.className = 'win11-tb-ic chip-home'; tbIc.innerHTML = '✦'; }
+                if (tbTitle) tbTitle.textContent = "Featlis's Portfolio — ホーム";
+                pane.innerHTML = `
+                    <div class="pane-head">
+                        <div class="pane-app-ic chip-home">F</div>
+                        <div><div class="pane-meta">PORTFOLIO · SOFTWARE / OS / AI / VR</div><h2>Featlis's Portfolio</h2></div>
+                    </div>
+                    <p class="pane-desc">Windows 11 ネイティブアクリルツールから、時間帯で光が移ろう Android ランチャー、観察から育つボトムアップ型 AI、C言語自作 OS、Discord Bot 群まで。「触って気持ちいい透明な仕組み」を個人制作しています。</p>
+                    <div class="gh-mini-grid">
+                        <div class="gh-mini-stat"><b>10</b><span>WORKS</span></div>
+                        <div class="gh-mini-stat"><b>5</b><span>BOTS</span></div>
+                        <div class="gh-mini-stat"><b id="homeRepoCount">${ghData.repos}</b><span>REPOS</span></div>
+                    </div>
+                    <div class="fluent-list">
+                        <a href="featlis-apps" class="fluent-card fluent-card-btn"><div><strong>アプリ・OS・ツール一覧</strong><small>ClipFlyout v2.2 / Madoiro / Project Tsubomi / Phylona OS / BotDeck 他</small></div><span class="fluent-badge">10 WORKS →</span></a>
+                        <a href="featlis-discordbot" class="fluent-card fluent-card-btn"><div><strong>Discord Bot 配布一覧</strong><small>TwitterTranslateBOT / Indra ONNX 数式OCR / FindTrends / TimeSignal / PrintTweet</small></div><span class="fluent-badge">5 BOTS →</span></a>
+                    </div>
+                    <div class="win-btn-row">
+                        <a href="#portfolio-all" class="w11-btn w11-btn-accent">ポートフォリオ全体 ↓</a>
+                        <a href="https://github.com/featlis" target="_blank" rel="noopener noreferrer" class="w11-btn">GitHub ↗</a>
+                        <a href="https://x.com/featlis" target="_blank" rel="noopener noreferrer" class="w11-btn">𝕏 @featlis ↗</a>
+                        <a href="https://github.com/sponsors/featlis" target="_blank" rel="noopener noreferrer" class="w11-btn">♥ Sponsor</a>
+                    </div>`;
+            } else if (curTab === 'work' && curWork && WORKS[curWork]) {
+                const w = WORKS[curWork];
                 pane.innerHTML = `
                     <div class="pane-head">
                         <div class="pane-app-ic" style="${w.bg ? 'background:' + w.bg : ''}">${w.emblem}</div>
@@ -222,7 +274,10 @@
                     <div class="win-btn-row">
                         <a href="${w.link}" class="w11-btn w11-btn-accent">詳細ページを開く →</a>
                         <a href="${w.gh}" target="_blank" rel="noopener noreferrer" class="w11-btn">GitHub ↗</a>
+                        <button type="button" class="w11-btn" id="backHomeTabBtn">← ポートフォリオへ</button>
                     </div>`;
+                const backBtn = document.getElementById('backHomeTabBtn');
+                if (backBtn) backBtn.addEventListener('click', () => { setPortfolioLens(); curTab = 'home'; renderPane(); });
             } else if (curTab === 'apps') {
                 const all = [
                     ['cf', 'ClipFlyout v2.2', 'Windows 11 DWM Acrylic 常駐変換・画像OCR', '.NET 10'],
@@ -297,15 +352,17 @@
             if (!w) return;
             curWork = key;
             const stamp = document.getElementById('stampIdx');
-            if (stamp) stamp.textContent = w.no;
+            if (stamp) stamp.textContent = `ORBIT ${w.no}/06`;
             const lK = document.getElementById('lKicker');
             const lE = document.getElementById('lEmblem');
             const lT = document.getElementById('lTitle');
             const lD = document.getElementById('lDesc');
+            const lBtn = document.getElementById('lensFocusWin');
             if (lK) lK.textContent = w.kicker;
-            if (lE) lE.innerHTML = w.emblem;
+            if (lE) { lE.className = 'lens-emblem'; lE.style.color = ''; lE.innerHTML = w.emblem; }
             if (lT) lT.textContent = w.title;
             if (lD) lD.textContent = w.short;
+            if (lBtn) lBtn.textContent = '詳細ウィンドウへ ▸';
             lens.style.setProperty('--lens-ac', w.ac);
             lens.style.setProperty('--lens-tint', w.tint);
             lens.style.setProperty('--lens-tint-dark', w.tintDark);
@@ -313,29 +370,38 @@
 
             const tbIc = document.getElementById('tbIc');
             const tbTitle = document.getElementById('tbTitle');
-            if (tbIc) tbIc.innerHTML = w.emblem;
-            if (tbTitle) tbTitle.textContent = `Featlis Archive — ${w.title}`;
+            if (tbIc) { tbIc.className = 'win11-tb-ic'; tbIc.innerHTML = w.emblem; }
+            if (tbTitle) tbTitle.textContent = `Featlis's Portfolio — ${w.title}`;
 
             document.querySelectorAll('[data-work]').forEach(el => {
-                const on = el.dataset.work === key;
-                el.classList.toggle('on', on);
-                if (el.classList.contains('tb-icon')) el.classList.toggle('running', on);
+                el.classList.toggle('on', el.dataset.work === key);
             });
 
             if (openWin) {
                 mainWin.classList.remove('is-hidden');
-                curTab = 'overview';
+                curTab = 'work';
                 renderPane();
             }
         }
 
-        // Mobile pills mirror
+        // Mobile pills mirror (includes Portfolio Home pill first!)
         const mobPills = document.getElementById('orbMobilePills');
         if (mobPills && !mobPills.children.length) {
+            const homeP = document.createElement('button');
+            homeP.type = 'button';
+            homeP.className = 'm-orb-pill on';
+            homeP.textContent = '✦ ホーム';
+            homeP.addEventListener('click', () => {
+                setPortfolioLens();
+                curTab = 'home';
+                renderPane();
+                mobPills.querySelectorAll('.m-orb-pill').forEach(p => p.classList.toggle('on', p === homeP));
+            });
+            mobPills.appendChild(homeP);
             Object.entries(WORKS).forEach(([k, w]) => {
                 const mp = document.createElement('button');
                 mp.type = 'button';
-                mp.className = 'm-orb-pill' + (k === curWork ? ' on' : '');
+                mp.className = 'm-orb-pill';
                 mp.dataset.work = k;
                 mp.textContent = `${w.no} ${w.title.split(' ')[0]}`;
                 mobPills.appendChild(mp);
@@ -354,41 +420,63 @@
             });
         });
 
+        const stampBtn = document.getElementById('stampHomeBtn');
+        if (stampBtn) {
+            stampBtn.addEventListener('click', () => {
+                mainWin.classList.remove('is-hidden');
+                setPortfolioLens();
+                curTab = 'home';
+                renderPane();
+            });
+        }
+
         const focusBtn = document.getElementById('lensFocusWin');
         if (focusBtn) {
             focusBtn.addEventListener('click', () => {
                 mainWin.classList.remove('is-hidden');
                 renderPane();
+                mainWin.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             });
         }
         document.querySelectorAll('.w-nav-btn').forEach(b => {
             b.addEventListener('click', () => {
                 curTab = b.dataset.tab;
+                if (curTab === 'home') setPortfolioLens();
                 renderPane();
             });
         });
 
-        // ClipFlyout Live Acrylic Chips
-        const CF = {
-            hex: ['COLOR · HEX → HSL', 'hsl(326°, 100%, 73%) · Contrast AAA'],
-            unix: ['UNIX EPOCH → JST', '2026-12-27 16:02:00 JST (Sunday)'],
-            wsl: ['WIN PATH → WSL', '/mnt/c/Projects · Ready to paste'],
-            ocr: ['ON-DEVICE OCR · 190ms', '「ClipFlyout v2.2 — Native Acrylic Utility」']
+        // Quick Launch Chips (Secondary utility window)
+        const QL = {
+            portfolio: ['FEATLIS · PRISM DESKTOP PORTFOLIO', '左の天体儀メダル or 上のチップ選択で各作品の詳細を即表示 · Ctrl+K で全ページ検索'],
+            cf: ['CLIPFLYOUT v2.2 · #FF74C6 → HSL / OCR', 'hsl(326°, 100%, 73%) · Contrast AAA · 18データ型自動変換 & Windows OCR'],
+            madoiro: ['MADOIRO（窓色）· ANDROID OKLAB LAUNCHER', '朝・昼・夕・夜の窓の光パレット · 日本語あいまい検索 · 次の一手エンジン'],
+            tsubomi: ['PROJECT TSUBOMI · BOTTOM-UP AI PHASE 3', 'DXGI / UIA 3層観察 · 根拠付き長期記憶 · 隔離 VM 検証 & Android 連携'],
+            phylona: ['PHYLONA OS · C / UEFI x86_64 SERVER OS', 'A/B SSD インストーラ · AHCI / 3 NIC · WireGuard + キルスイッチ · 実機起動済']
         };
-        document.querySelectorAll('.cf-chip').forEach(b => {
+        document.querySelectorAll('.cf-chip[data-ql]').forEach(b => {
             b.addEventListener('click', () => {
-                document.querySelectorAll('.cf-chip').forEach(x => x.classList.remove('on'));
+                document.querySelectorAll('.cf-chip[data-ql]').forEach(x => x.classList.remove('on'));
                 b.classList.add('on');
-                const [k, v] = CF[b.dataset.cf] || CF.hex;
+                const key = b.dataset.ql;
+                const [k, v] = QL[key] || QL.portfolio;
                 const kEl = document.getElementById('cfKind');
                 const oEl = document.getElementById('cfOut');
                 if (kEl) kEl.textContent = k;
                 if (oEl) oEl.textContent = v;
+                if (key === 'portfolio') { setPortfolioLens(); curTab = 'home'; renderPane(); }
+                else if (WORKS[key]) { selectWork(key, true); }
             });
         });
 
-        selectWork(curWork, true);
-        loadGitHubTelemetry(() => { if (curTab === 'skills') renderPane(); });
+        setPortfolioLens();
+        curTab = 'home';
+        renderPane();
+        loadGitHubTelemetry(() => {
+            const rc = document.getElementById('homeRepoCount');
+            if (rc) rc.textContent = String(ghData.repos);
+            if (curTab === 'skills') renderPane();
+        });
     }
 
     /* ---------- Windows 11 Caption Controls & Titlebar Drag ---------- */
